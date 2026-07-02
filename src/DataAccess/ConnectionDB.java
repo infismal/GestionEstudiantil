@@ -11,7 +11,7 @@ public class ConnectionDB {
     // revisa si el método ya tiene una conexión abierta
     public static Connection connect() {
         try {
-        	if(conn == null) {
+        	if(conn == null || conn.isClosed()) {
         		conn = DriverManager.getConnection(URL);
         		System.out.println("Conexión exitosa a la base de datos.");
         	}

@@ -112,30 +112,6 @@ public class StudentDTO {
 		ModifiedDate = modifiedDate;
 	}
 
-	public double[] getMathGrades() {
-		return mathGrades;
-	}
-
-	public void setMathGrades(double[] mathGrades) {
-		this.mathGrades = mathGrades;
-	}
-
-	public double[] getLanguageGrades() {
-		return languageGrades;
-	}
-
-	public void setLanguageGrades(double[] languageGrades) {
-		this.languageGrades = languageGrades;
-	}
-
-	public double[] getPhysicGrades() {
-		return physicGrades;
-	}
-
-	public void setPhysicGrades(double[] physicGrades) {
-		this.physicGrades = physicGrades;
-	}
-
 	@Override
     public String toString() {
         return getClass().getName()

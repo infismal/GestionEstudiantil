@@ -8,9 +8,6 @@ import java.util.List;
 
 public class StudentDAO implements IDAO<StudentDTO> {
 	
-
-
-
 	// método revisado funcional create
     @Override
     public boolean create(StudentDTO st) throws Exception {

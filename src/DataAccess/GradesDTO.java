@@ -1,66 +1,74 @@
 package DataAccess;
 
-import java.util.List;
+import java.util.Arrays;
+public class GradesDTO {
 
-public class GradesDTO{
-	
-	//datos de las notas dentro de la DB
-	private float[] gradesOfMate;
-	private float[] gradesOfPhysic;
-	private float[] gradesOfAlgebra;
-	private float[] gradesOfQuimic;
-	
-	private int idStudent;
-	public int getIdStudent() {
-		return idStudent;
-	}
+    private int idStudent;
 
-	public void setIdStudent(int idStudent) {
-		this.idStudent = idStudent;
-	}
+    private float[] gradesOfMate;
+    private float[] gradesOfPhysic;
+    private float[] gradesOfAlgebra;
+    private float[] gradesOfQuimic;
 
-	public float[] getGradesOfMate() {
-		return gradesOfMate;
-	}
+    public GradesDTO() {
+    }
 
-	public void setGradesOfMate(float[] gradesOfMate) {
-		this.gradesOfMate = gradesOfMate;
-	}
+    public GradesDTO(int idStudent, float[] gradesOfMate, float[] gradesOfPhysic,
+                     float[] gradesOfAlgebra, float[] gradesOfQuimic) {
+        this.idStudent = idStudent;
+        this.gradesOfMate = gradesOfMate;
+        this.gradesOfPhysic = gradesOfPhysic;
+        this.gradesOfAlgebra = gradesOfAlgebra;
+        this.gradesOfQuimic = gradesOfQuimic;
+    }
 
-	public float[] getGradesOfPhysic() {
-		return gradesOfPhysic;
-	}
+    public int getIdStudent() {
+        return idStudent;
+    }
 
-	public void setGradesOfPhysic(float[] gradesOfPhysic) {
-		this.gradesOfPhysic = gradesOfPhysic;
-	}
+    public void setIdStudent(int idStudent) {
+        this.idStudent = idStudent;
+    }
 
-	public float[] getGradesOfAlgebra() {
-		return gradesOfAlgebra;
-	}
+    public float[] getGradesOfMate() {
+        return gradesOfMate;
+    }
 
-	public void setGradesOfAlgebra(float[] gradesOfAlgebra) {
-		this.gradesOfAlgebra = gradesOfAlgebra;
-	}
+    public void setGradesOfMate(float[] gradesOfMate) {
+        this.gradesOfMate = gradesOfMate;
+    }
 
-	public float[] getGradesOfQuimic() {
-		return gradesOfQuimic;
-	}
+    public float[] getGradesOfPhysic() {
+        return gradesOfPhysic;
+    }
 
-	public void setGradesOfQuimic(float[] gradesOfQuimic) {
-		this.gradesOfQuimic = gradesOfQuimic;
-	}
+    public void setGradesOfPhysic(float[] gradesOfPhysic) {
+        this.gradesOfPhysic = gradesOfPhysic;
+    }
 
-	
-	public GradesDTO(int idStudent,String nameOfSubject, float[] grades) {
-		this.idStudent = idStudent;
-		switch(nameOfSubject) {
-		case "Matemática" -> this.gradesOfMate = grades;
-		case "Física" -> this.gradesOfPhysic = grades;
-		case "Algebra" -> this.gradesOfAlgebra = grades;
-		case "Química" -> this.gradesOfQuimic = grades;
-		default -> throw new IllegalArgumentException("Materia no Válida: " + nameOfSubject);
-		}
-	}
+    public float[] getGradesOfAlgebra() {
+        return gradesOfAlgebra;
+    }
 
+    public void setGradesOfAlgebra(float[] gradesOfAlgebra) {
+        this.gradesOfAlgebra = gradesOfAlgebra;
+    }
+
+    public float[] getGradesOfQuimic() {
+        return gradesOfQuimic;
+    }
+
+    public void setGradesOfQuimic(float[] gradesOfQuimic) {
+        this.gradesOfQuimic = gradesOfQuimic;
+    }
+    
+    @Override
+    public String toString() {
+        return getClass().getName()
+        + "\n IdStudent        : " + getIdStudent()
+        + "\n GradesOfMate     : " + Arrays.toString(getGradesOfMate())
+        + "\n GradesOfPhysic   : " + Arrays.toString(getGradesOfPhysic())
+        + "\n GradesOfAlgebra  : " + Arrays.toString(getGradesOfAlgebra())
+        + "\n GradesOfQuimic   : " + Arrays.toString(getGradesOfQuimic());
+    }
 }

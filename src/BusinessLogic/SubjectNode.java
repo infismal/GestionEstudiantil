@@ -11,19 +11,12 @@ public class SubjectNode {
 		this.idStudent = idStudent;
 	}
 
-	public String[] getSubjectNames() {
-		return subjectNames;
-	}
 
-	public void setSubjectNames(String[] subjectNames) {
-		this.subjectNames = subjectNames;
-	}
-
-	public int[][] getGrades() {
+	public float[] getGrades() {
 		return grades;
 	}
 
-	public void setGrades(int[][] grades) {
+	public void setGrades(float[] grades) {
 		this.grades = grades;
 	}
 
@@ -43,20 +36,14 @@ public class SubjectNode {
 		this.right = right;
 	}
 
-	private String[] subjectNames;
-	private int[][] grades;
+	private float[]grades;
 	private SubjectNode left;
 	private SubjectNode right;
 	
-	public SubjectNode (int idStudent, String[] subjectsNames, int[] Grades) {
+	public SubjectNode (int idStudent,float[] Grades) {
 		this.left = null;
 		this.right = null;
 		this.idStudent = idStudent;
-		this.grades = new int[subjectsNames.length][5];
-		for (int i = 0; i < subjectsNames.length; i++) {
-			for (int j = 0; j < Grades.length; j++) {
-				grades[i][j] = Grades[j];
-			}
-		}
+		this.grades = Grades;
 	}
 }
