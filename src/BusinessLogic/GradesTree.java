@@ -2,7 +2,7 @@ package BusinessLogic;
 
 import DataAccess.GradesDTO;
 import DataAccess.GradesDAO;
-public class StudentTreeMate {
+public class GradesTree {
 	private SubjectNode root;
 	public SubjectNode getRoot() {
 		return root;
@@ -23,7 +23,7 @@ public class StudentTreeMate {
 	private GradesDAO dao;
 
 	
-    public StudentTreeMate() {
+    public GradesTree() {
         root = null;
         dao = new GradesDAO();
         }
@@ -36,26 +36,29 @@ public class StudentTreeMate {
     
     // INSERT NODE FROM USER
     public int insertNodeFromUser(GradesDTO grades) throws Exception {
-    		root = insertRec(root,grades.getIdStudent(), grades.getGradesOfMate());
+    		root = insertRec(root,grades.getIdStudent(), grades.getGradesOfMate(), grades.getGradesOfPhysic(),
+    				grades.getGradesOfAlgebra(),grades.getGradesOfQuimic());
     		dao.create(grades);
        	return grades.getIdStudent();
     }
     //INSERT NODE FROM DB
     public int insertNodeFromDB(GradesDTO grades) throws Exception {
-		root = insertRec(root,grades.getIdStudent(), grades.getGradesOfMate());
+		root = insertRec(root,grades.getIdStudent(), grades.getGradesOfMate(), grades.getGradesOfPhysic(),
+				grades.getGradesOfAlgebra(),grades.getGradesOfQuimic());
    	return grades.getIdStudent();
 }
 // cambiado para usar private en variables
-    private SubjectNode insertRec(SubjectNode actual, int newIdStudent, float[] grades) {
+    private SubjectNode insertRec(SubjectNode actual, int newIdStudent, float[] gradesMath,
+    		float[] gradesPhysic, float[] gradesAlgebra, float[] gradesQuimic) {
 
         if (actual == null) {
-            return new SubjectNode(newIdStudent,grades);
+            return new SubjectNode(newIdStudent,gradesMath,gradesPhysic,gradesAlgebra,gradesQuimic);
         }
 
         if (newIdStudent < actual.getIdStudent()) {
-            actual.setLeft(insertRec(actual.getLeft(), newIdStudent,grades));
+            actual.setLeft(insertRec(actual.getLeft(), newIdStudent,gradesMath,gradesPhysic,gradesAlgebra,gradesQuimic));
         } else if (newIdStudent > actual.getIdStudent()) {
-            actual.setRight(insertRec(actual.getRight(), newIdStudent,grades));
+            actual.setRight(insertRec(actual.getRight(), newIdStudent,gradesMath,gradesPhysic,gradesAlgebra,gradesQuimic));
         }
 
         return actual;
@@ -121,7 +124,10 @@ public class StudentTreeMate {
         			// CASO 3: Dos hijos
         			SubjectNode lowerNode = getLowerNode(actual.getRight());
         			actual.setIdStudent(lowerNode.getIdStudent());
-        			actual.setGrades(lowerNode.getGrades());
+        			actual.setGradesMath(lowerNode.getGradesMath());
+        			actual.setGradesAlgebra(lowerNode.getGradesAlgebra());
+        			actual.setGradesPhysic(lowerNode.getGradesPhysic());
+        			actual.setGradesQuimic(lowerNode.getGradesQuimic());
         			actual.setRight(deleteRec(actual.getRight(), lowerNode.getIdStudent()));
         	}
         }
@@ -140,11 +146,28 @@ public class StudentTreeMate {
     public void inOrder(SubjectNode node) {
     	if(node != null) {
     		inOrder(node.getLeft());
-    		IO.print("ID: " + node.getIdStudent() + " | NOTAS: ");
-    		for (int i = 0; i < node.getGrades().length; i++) {
-    		    IO.print(node.getGrades()[i] + " ");
+    		IO.println("ID: " + node.getIdStudent() + " | NOTAS: ");
+    		IO.print("Matemática: ");
+    		for (int i = 0; i < node.getGradesMath().length; i++) {
+    		    IO.print(node.getGradesMath()[i] + " ");
     		}
     		IO.println();
+    		IO.print("Fisica: ");
+    		for (int i = 0; i < node.getGradesPhysic().length; i++) {
+    		    IO.print(node.getGradesPhysic()[i] + " ");
+    		}
+    		IO.println();
+    		IO.print("Algebra: ");
+    		for (int i = 0; i < node.getGradesAlgebra().length; i++) {
+    		    IO.print(node.getGradesAlgebra()[i] + " ");
+    		}
+    		IO.println();
+    		IO.print("Química: ");
+    		for (int i = 0; i < node.getGradesQuimic().length; i++) {
+    		    IO.print(node.getGradesQuimic()[i] + " ");
+    		}
+    		IO.println();
+    		
     		inOrder(node.getRight());
     	}
     }

@@ -3,21 +3,51 @@ package BusinessLogic;
 public class SubjectNode {
 
 	private int idStudent;
+	private float[]gradesMath;
+	private float[]gradesPhysic;
+	private float[]gradesAlgebra;
+	private float[]gradesQuimic;
+	private SubjectNode left;
+	private SubjectNode right;
+	public float[] getGradesMath() {
+		return gradesMath;
+	}
+
+	public void setGradesMath(float[] gradesMath) {
+		this.gradesMath = gradesMath;
+	}
+
+	public float[] getGradesPhysic() {
+		return gradesPhysic;
+	}
+
+	public void setGradesPhysic(float[] gradesPhysic) {
+		this.gradesPhysic = gradesPhysic;
+	}
+
+	public float[] getGradesAlgebra() {
+		return gradesAlgebra;
+	}
+
+	public void setGradesAlgebra(float[] gradesAlgebra) {
+		this.gradesAlgebra = gradesAlgebra;
+	}
+
+	public float[] getGradesQuimic() {
+		return gradesQuimic;
+	}
+
+	public void setGradesQuimic(float[] gradesQuimic) {
+		this.gradesQuimic = gradesQuimic;
+	}
+
+	
 	public int getIdStudent() {
 		return idStudent;
 	}
 
 	public void setIdStudent(int idStudent) {
 		this.idStudent = idStudent;
-	}
-
-
-	public float[] getGrades() {
-		return grades;
-	}
-
-	public void setGrades(float[] grades) {
-		this.grades = grades;
 	}
 
 	public SubjectNode getLeft() {
@@ -35,15 +65,14 @@ public class SubjectNode {
 	public void setRight(SubjectNode right) {
 		this.right = right;
 	}
-
-	private float[]grades;
-	private SubjectNode left;
-	private SubjectNode right;
 	
-	public SubjectNode (int idStudent,float[] Grades) {
+	public SubjectNode (int idStudent,float[] gradesMath,float[] gradesPhysic, float[]gradesAlgebra, float[]gradesQuimic) {
 		this.left = null;
 		this.right = null;
 		this.idStudent = idStudent;
-		this.grades = Grades;
+		this.gradesMath = gradesMath;
+		this.gradesPhysic = gradesPhysic;
+		this.gradesAlgebra = gradesAlgebra;
+		this.gradesQuimic = gradesQuimic;
 	}
 }

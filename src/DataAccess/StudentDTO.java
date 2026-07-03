@@ -7,7 +7,7 @@ public class StudentDTO {
     private String 	Name		  ;
     private String 	LastName	  ;
     private Integer IdCard		  ;
-    private String 	Carrer  ;
+    private String 	Career  ;
     private String 	Faculty		  ;
     private String  State         ; 
     private String  CreationDate  ; 
@@ -24,7 +24,7 @@ public class StudentDTO {
 		Name = name;
 		LastName = lastName;
 		IdCard = idCard;
-		Carrer = program;
+		Career = program;
 		Faculty = faculty;
 		State = state;
 		CreationDate = creationDate;
@@ -36,7 +36,7 @@ public class StudentDTO {
         this.Name = name;
         this.LastName = lastName;
         this.IdCard = idCard;
-        this.Carrer = program;
+        this.Career = program;
         this.Faculty = faculty;
     }
 
@@ -73,11 +73,11 @@ public class StudentDTO {
 	}
 	
 	public String getCareer() {
-		return Carrer;
+		return Career;
 	}
 
 	public void setCareer(String career) {
-		Carrer = career;
+		Career = career;
 	}
 
 	public String getFaculty() {

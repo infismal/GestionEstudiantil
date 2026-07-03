@@ -1,5 +1,5 @@
 import BusinessLogic.StudentList;
-import BusinessLogic.StudentTreeMate;
+import BusinessLogic.GradesTree;
 import DataAccess.StudentDAO;
 import DataAccess.GradesDAO;
 import DataAccess.StudentDTO;
@@ -9,7 +9,7 @@ public class app {
 
 	void main() {
 		StudentList sl = new StudentList();
-		StudentTreeMate stm = new StudentTreeMate();
+		GradesTree stm = new GradesTree();
 		StudentDAO sd = new StudentDAO();
 		GradesDAO gd = new GradesDAO();
 		
