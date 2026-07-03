@@ -157,12 +157,12 @@ public class GradesTree {
     		    IO.print(node.getGradesPhysic()[i] + " ");
     		}
     		IO.println();
-    		IO.print("Algebra: ");
+    		IO.print("Álgebra: ");
     		for (int i = 0; i < node.getGradesAlgebra().length; i++) {
     		    IO.print(node.getGradesAlgebra()[i] + " ");
     		}
     		IO.println();
-    		IO.print("Química: ");
+ 	IO.print("Química: ");
     		for (int i = 0; i < node.getGradesQuimic().length; i++) {
     		    IO.print(node.getGradesQuimic()[i] + " ");
     		}
