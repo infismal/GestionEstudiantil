@@ -1,14 +1,15 @@
 package BusinessLogic;
+import DataAccess.GradesDTO;
 
-public class SubjectNode {
+public class TreeNode {
 
 	private int idStudent;
 	private float[]gradesMath;
 	private float[]gradesPhysic;
 	private float[]gradesAlgebra;
 	private float[]gradesQuimic;
-	private SubjectNode left;
-	private SubjectNode right;
+	private TreeNode left;
+	private TreeNode right;
 	public float[] getGradesMath() {
 		return gradesMath;
 	}
@@ -50,29 +51,29 @@ public class SubjectNode {
 		this.idStudent = idStudent;
 	}
 
-	public SubjectNode getLeft() {
+	public TreeNode getLeft() {
 		return left;
 	}
 
-	public void setLeft(SubjectNode left) {
+	public void setLeft(TreeNode left) {
 		this.left = left;
 	}
 
-	public SubjectNode getRight() {
+	public TreeNode getRight() {
 		return right;
 	}
 
-	public void setRight(SubjectNode right) {
+	public void setRight(TreeNode right) {
 		this.right = right;
 	}
 	
-	public SubjectNode (int idStudent,float[] gradesMath,float[] gradesPhysic, float[]gradesAlgebra, float[]gradesQuimic) {
+	public TreeNode (StudentClass sc) {
 		this.left = null;
 		this.right = null;
-		this.idStudent = idStudent;
-		this.gradesMath = gradesMath;
-		this.gradesPhysic = gradesPhysic;
-		this.gradesAlgebra = gradesAlgebra;
-		this.gradesQuimic = gradesQuimic;
+		this.idStudent = sc.getIdStudent();
+		this.gradesMath = sc.getGradesOfMath();
+		this.gradesPhysic = sc.getGradesOfPhysic();
+		this.gradesAlgebra = sc.getGradesOfAlgebra();
+		this.gradesQuimic = sc.getGradesOfQuimic();
 	}
 }

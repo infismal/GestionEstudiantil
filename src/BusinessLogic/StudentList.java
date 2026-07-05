@@ -18,20 +18,20 @@ public class StudentList {
 	
 	public boolean isEmpty() {return Top == null;}
 	
-	public void insert(StudentDTO myDto) {
+	public void insert(StudentClass sc) {
 		
 		if(isEmpty())
 		{
-			Top = Bottom = new StudentNode(myDto);
+			Top = Bottom = new StudentNode(sc);
 			count++;
 			return;
 		}
 			
-		Bottom = Bottom.Next = new StudentNode(myDto);
+		Bottom = Bottom.Next = new StudentNode(sc);
 		count++;
 		
 	}
-	public void updateStudent(Integer idCard, StudentDTO student) {   
+	public void updateStudent(Integer idCard, StudentClass student) {   
 		
 	// Is necessary to replace strings types with enum ones in order not to mess up things when modifying ._.
 		
@@ -43,9 +43,16 @@ public class StudentList {
 		
 		while(aux != null)
 		{
-			if(idCard.equals(aux.getStudentDTO().getIdCard()))
+			if(idCard.equals(aux.getIdCard()))
 			{
-				aux.setStudentDTO(student);
+				aux.setIdStudent(student.getIdStudent());
+				aux.setName(student.getName());
+				aux.setLastName(student.getLastName());
+				aux.setIdCard(student.getIdCard());
+				aux.setCareer(student.getCareer());
+				aux.setState(student.getState());
+				aux.setCreationDate(student.getCreationDate());
+				aux.setModifiedDate(student.getModifiedDate());
 				return;
 			}
 			
@@ -55,7 +62,7 @@ public class StudentList {
 		throw new IllegalArgumentException("Estudiante no encontrado");
 	}
 	
-	public StudentDTO search(Integer idCard) throws Exception {  // just some linear search
+	public int search(Integer idCard) throws Exception {  // just some linear search
 		
 		if (idCard == null)
 			throw new IllegalArgumentException("La cédula no puede ser nula.");
@@ -64,8 +71,8 @@ public class StudentList {
 		
 		while(aux != null)
 		{
-			if(idCard.equals(aux.getStudentDTO().getIdCard()))
-				return aux.getStudentDTO();
+			if(idCard.equals(aux.getIdCard()))
+				return aux.getIdStudent();
 			
 			aux = aux.Next;
 		}
@@ -90,15 +97,15 @@ public class StudentList {
 		return list;
 		
 	}
-	public void delete(Integer idCard) throws Exception {
+	public void delete(Integer id) throws Exception {
 		
-		if (idCard == null)
+		if (id == null)
 			throw new IllegalArgumentException("La cédula no puede ser nula.");
 		
 		if(isEmpty())
 			throw new Exception("No se encuentra registrado ningún estudiante");
 		
-		if(Top.getStudentDTO().getIdCard().equals(idCard))
+		if(Top.getIdStudent() == id)
 		{
 			if(Top == Bottom)
 			{
@@ -116,7 +123,7 @@ public class StudentList {
 		
 		while(aux != null)
 		{
-			if(aux.getStudentDTO().getIdCard().equals(idCard))
+			if(aux.getIdStudent() == id)
 			{
 				prev.Next = aux.Next;
 				count--;
@@ -144,25 +151,24 @@ public class StudentList {
 		StudentNode aux = Top;
 
 		while (aux != null) {
-		    StudentDTO student = aux.getStudentDTO();
 
-		    sb.append("---------------\n")
+		    sb.append("-------------------------------\n")
 		      .append("Estudiante:\t")
-		      .append(student.getName())
+		      .append(aux.getName())
 		      .append(" ")
-		      .append(student.getLastName())
+		      .append(aux.getLastName())
 		      .append("\n")
 		      .append("Facultad:\t")
-		      .append(student.getFaculty())
+		      .append(aux.getFaculty())
 		      .append("\n")
 		      .append("Carrera:\t")
-		      .append(student.getCareer())
+		      .append(aux.getCareer())
 		      .append("\n")
 		      .append("Código Único del Estudiante:\t")
-		      .append(student.getIdStudent())
+		      .append(aux.getIdStudent())
 		      .append("\n")
 		      .append("Num de Cédula del Estudiante:\t")
-		      .append(student.getIdCard())
+		      .append(aux.getIdCard())
 		      .append("\n");
 
 		    aux = aux.Next;

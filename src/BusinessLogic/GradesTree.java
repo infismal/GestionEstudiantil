@@ -3,12 +3,12 @@ package BusinessLogic;
 import DataAccess.GradesDTO;
 import DataAccess.GradesDAO;
 public class GradesTree {
-	private SubjectNode root;
-	public SubjectNode getRoot() {
+	private TreeNode root;
+	public TreeNode getRoot() {
 		return root;
 	}
 
-	public void setRoot(SubjectNode root) {
+	public void setRoot(TreeNode root) {
 		this.root = root;
 	}
 
@@ -35,30 +35,26 @@ public class GradesTree {
     
     
     // INSERT NODE FROM USER
-    public int insertNodeFromUser(GradesDTO grades) throws Exception {
-    		root = insertRec(root,grades.getIdStudent(), grades.getGradesOfMate(), grades.getGradesOfPhysic(),
-    				grades.getGradesOfAlgebra(),grades.getGradesOfQuimic());
-    		dao.create(grades);
-       	return grades.getIdStudent();
+    public int insertNodeFromUser(StudentClass student) throws Exception {
+    		root = insertRec(root,student);
+       	return student.getIdStudent();
     }
     //INSERT NODE FROM DB
-    public int insertNodeFromDB(GradesDTO grades) throws Exception {
-		root = insertRec(root,grades.getIdStudent(), grades.getGradesOfMate(), grades.getGradesOfPhysic(),
-				grades.getGradesOfAlgebra(),grades.getGradesOfQuimic());
-   	return grades.getIdStudent();
+    public int insertNodeFromDB(StudentClass student) throws Exception {
+		root = insertRec(root,student);
+   	return student.getIdStudent();
 }
 // cambiado para usar private en variables
-    private SubjectNode insertRec(SubjectNode actual, int newIdStudent, float[] gradesMath,
-    		float[] gradesPhysic, float[] gradesAlgebra, float[] gradesQuimic) {
+    private TreeNode insertRec(TreeNode actual, StudentClass sc) {
 
         if (actual == null) {
-            return new SubjectNode(newIdStudent,gradesMath,gradesPhysic,gradesAlgebra,gradesQuimic);
+            return new TreeNode(sc);
         }
 
-        if (newIdStudent < actual.getIdStudent()) {
-            actual.setLeft(insertRec(actual.getLeft(), newIdStudent,gradesMath,gradesPhysic,gradesAlgebra,gradesQuimic));
-        } else if (newIdStudent > actual.getIdStudent()) {
-            actual.setRight(insertRec(actual.getRight(), newIdStudent,gradesMath,gradesPhysic,gradesAlgebra,gradesQuimic));
+        if (sc.getIdStudent() < actual.getIdStudent()) {
+            actual.setLeft(insertRec(actual.getLeft(), sc));
+        } else if (sc.getIdStudent() > actual.getIdStudent()) {
+            actual.setRight(insertRec(actual.getRight(), sc));
         }
 
         return actual;
@@ -70,7 +66,7 @@ public class GradesTree {
         return searchRec(root, idStudent);
     }
 
-    private boolean searchRec(SubjectNode actual, int wantedIdStudent) {
+    private boolean searchRec(TreeNode actual, int wantedIdStudent) {
 
         if (actual == null) {
             return false;
@@ -89,12 +85,11 @@ public class GradesTree {
 
     
     // DELETE
-    public int deleteNode(int idStudent) {
-        root = deleteRec(root, idStudent);
-        return idStudent;
+    public void deleteNode(int id)throws Exception {
+        root = deleteRec(root, id);
     }
 
-    private SubjectNode deleteRec(SubjectNode actual, int idStudentToDlt) {
+    private TreeNode deleteRec(TreeNode actual, int idStudentToDlt) {
         if (actual == null) {
             return null;
         }
@@ -122,7 +117,7 @@ public class GradesTree {
         			}
 
         			// CASO 3: Dos hijos
-        			SubjectNode lowerNode = getLowerNode(actual.getRight());
+        			TreeNode lowerNode = getLowerNode(actual.getRight());
         			actual.setIdStudent(lowerNode.getIdStudent());
         			actual.setGradesMath(lowerNode.getGradesMath());
         			actual.setGradesAlgebra(lowerNode.getGradesAlgebra());
@@ -136,14 +131,14 @@ public class GradesTree {
     }
 
     // GET THE LOWER ID STUDENT FROM THE RIGHT SUBTREE
-    private SubjectNode getLowerNode(SubjectNode rightSubTree) {
+    private TreeNode getLowerNode(TreeNode rightSubTree) {
         while (rightSubTree.getLeft() != null) {
             rightSubTree = rightSubTree.getLeft();
         }
         return rightSubTree;
     }
     
-    public void inOrder(SubjectNode node) {
+    public void inOrder(TreeNode node) {
     	if(node != null) {
     		inOrder(node.getLeft());
     		IO.println("ID: " + node.getIdStudent() + " | NOTAS: ");

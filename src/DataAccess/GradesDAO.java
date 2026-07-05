@@ -1,12 +1,12 @@
 package DataAccess;
 
 import java.sql.Connection;
+import BusinessLogic.StudentClass;
 import java.sql.PreparedStatement;
 import java.util.List;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
-
 public class GradesDAO implements IDAO<GradesDTO> {
 
 	@Override
@@ -68,15 +68,15 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	                rs.getFloat("Quimic5")
 	            };
 
-	            GradesDTO dto = new GradesDTO();
+	            GradesDTO sc = new GradesDTO();
 
-	            dto.setIdStudent(idGrade);
-	            dto.setGradesOfMate(mate);
-	            dto.setGradesOfPhysic(physic);
-	            dto.setGradesOfAlgebra(algebra);
-	            dto.setGradesOfQuimic(quimic);
+	            sc.setIdStudent(idGrade);
+	            sc.setGradesOfMath(mate);
+	            sc.setGradesOfPhysic(physic);
+	            sc.setGradesOfAlgebra(algebra);
+	            sc.setGradesOfQuimic(quimic);
 
-	            list.add(dto);
+	            list.add(sc);
 	        }
 	    }
 
@@ -95,7 +95,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	    		+ "VALUES (?,?,?,?,?,?)";
 
 	    try (Connection conn = ConnectionDB.connect()) {
-	        insertGrades(conn, queryMate, object.getIdStudent(), object.getGradesOfMate());
+	        insertGrades(conn, queryMate, object.getIdStudent(), object.getGradesOfMath());
 	        insertGrades(conn, queryPhysic, object.getIdStudent(), object.getGradesOfPhysic());
 	        insertGrades(conn, queryAlgebra, object.getIdStudent(), object.getGradesOfAlgebra());
 	        insertGrades(conn, queryQuimic, object.getIdStudent(), object.getGradesOfQuimic());
@@ -125,8 +125,10 @@ public class GradesDAO implements IDAO<GradesDTO> {
 			pt.executeUpdate();
 		}
 	}
+
 	@Override
-	public boolean update(GradesDTO object) throws Exception {
+	public boolean update(GradesDTO entity) throws Exception {
+		// TODO Auto-generated method stub
 		return false;
 	}
 
@@ -137,7 +139,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		String queryQuimic 	= "UPDATE Quimic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		try(Connection conn = ConnectionDB.connect()){
 			switch(subject) {
-			case "Mates" -> updateGrades(conn,queryMates,object.getIdStudent(),object.getGradesOfMate());
+			case "Mates" -> updateGrades(conn,queryMates,object.getIdStudent(),object.getGradesOfMath());
 			case "Physic" -> updateGrades(conn,queryPhysic,object.getIdStudent(),object.getGradesOfPhysic());
 			case "Algebra" -> updateGrades(conn,queryAlgebra,object.getIdStudent(),object.getGradesOfAlgebra());
 			case "Quimic" -> updateGrades(conn,queryQuimic,object.getIdStudent(),object.getGradesOfQuimic());
@@ -159,10 +161,14 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		}
 	}
 	public boolean delete(GradesDTO object,String subject) throws Exception {
-		String queryMates 	= "UPDATE Mate SET State = 'X' WHERE IdGrade = ?";
-		String queryPhysic 	= "UPDATE Physic SET State = 'X' WHERE IdGrade = ?";
-		String queryAlgebra = "UPDATE Algebra SET State = 'X' WHERE IdGrade = ?";
-		String queryQuimic 	= "UPDATE Quimic SET State = 'X' WHERE IdGrade = ?";
+		String queryMates 	= "UPDATE Mate SET State = 'X', ModifiedDate = datetime('now','localtime')"
+				+ " WHERE IdGrade = ?";
+		String queryPhysic 	= "UPDATE Physic SET State = 'X', ModifiedDate = datetime('now','localtime')"
+				+ " WHERE IdGrade = ?";
+		String queryAlgebra = "UPDATE Algebra SET State = 'X', ModifiedDate = datetime('now','localtime')"
+				+ " WHERE IdGrade = ?";
+		String queryQuimic 	= "UPDATE Quimic SET State = 'X', ModifiedDate = datetime('now','localtime')"
+				+ " WHERE IdGrade = ?";
 		try(Connection conn = ConnectionDB.connect()){
 			switch(subject) {
 			case "Mates" -> deleteGrades(conn,queryMates,object.getIdStudent());
