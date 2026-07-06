@@ -17,7 +17,7 @@ CREATE TABLE Student (
     ,ModifiedDate   DATETIME    NOT NULL DEFAULT (datetime('now','localtime'))
 );
 
-CREATE TABLE Mate(
+CREATE TABLE Math(
 	IdGrade INTEGER REFERENCES Student(IdStudent)
 	,Grade1 REAL DEFAULT '0'
 	,Grade2 REAL DEFAULT '0'

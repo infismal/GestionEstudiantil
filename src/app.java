@@ -13,6 +13,7 @@ public class app {
 		GradesDAO gd = new GradesDAO();
 		StudentList sl = new StudentList();
 		StudentDAO sd = new StudentDAO();
+		Float[] x = {0.0f,0.0f,0.0f,0.0f};
 		
 		try {
 			List<StudentDTO> lista = sd.readAll();
@@ -25,9 +26,11 @@ public class app {
 			IO.println(sl.toString());
 			stm.inOrder(stm.getRoot());
 			StudentClass sc = new StudentClass();
-			sc.deleteStudent(23, sl, stm);
-			IO.println("=================================");
+			sc.updateStudent(sl, stm, 22,"Math",x);
+			IO.println("==================");
 			IO.println(sl.toString());
+			stm.inOrder(stm.getRoot());
+			
 			stm.inOrder(stm.getRoot());
 		} catch (Exception e) {
 			e.printStackTrace();

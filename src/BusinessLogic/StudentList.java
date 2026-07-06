@@ -31,11 +31,11 @@ public class StudentList {
 		count++;
 		
 	}
-	public void updateStudent(Integer idCard, StudentClass student) {   
+	public void updateStudent(Integer idCard, String date) {   
 		
 	// Is necessary to replace strings types with enum ones in order not to mess up things when modifying ._.
 		
-		if (idCard == null || student == null) {
+		if (idCard == null || date.equals(null)){
 	        throw new IllegalArgumentException("Datos inválidos");
 	    }
 		
@@ -43,16 +43,9 @@ public class StudentList {
 		
 		while(aux != null)
 		{
-			if(idCard.equals(aux.getIdCard()))
+			if(idCard.equals(aux.getIdStudent()))
 			{
-				aux.setIdStudent(student.getIdStudent());
-				aux.setName(student.getName());
-				aux.setLastName(student.getLastName());
-				aux.setIdCard(student.getIdCard());
-				aux.setCareer(student.getCareer());
-				aux.setState(student.getState());
-				aux.setCreationDate(student.getCreationDate());
-				aux.setModifiedDate(student.getModifiedDate());
+				aux.setModifiedDate(date);
 				return;
 			}
 			
@@ -169,7 +162,11 @@ public class StudentList {
 		      .append("\n")
 		      .append("Num de Cédula del Estudiante:\t")
 		      .append(aux.getIdCard())
-		      .append("\n");
+		      .append("\n")
+		      .append("Fecha de Modificación: ")
+		      .append(aux.getModifiedDate());
+		    
+		    
 
 		    aux = aux.Next;
 		}

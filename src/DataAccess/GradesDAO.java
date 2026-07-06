@@ -36,7 +36,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	        while (rs.next()) {
 	            int idGrade = rs.getInt("IdGrade");
 
-	            float[] mate = {
+	            Float[] mate = {
 	                rs.getFloat("Mate1"),
 	                rs.getFloat("Mate2"),
 	                rs.getFloat("Mate3"),
@@ -44,7 +44,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	                rs.getFloat("Mate5")
 	            };
 
-	            float[] physic = {
+	            Float[] physic = {
 	                rs.getFloat("Physic1"),
 	                rs.getFloat("Physic2"),
 	                rs.getFloat("Physic3"),
@@ -52,7 +52,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	                rs.getFloat("Physic5")
 	            };
 
-	            float[] algebra = {
+	            Float[] algebra = {
 	                rs.getFloat("Algebra1"),
 	                rs.getFloat("Algebra2"),
 	                rs.getFloat("Algebra3"),
@@ -60,7 +60,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	                rs.getFloat("Algebra5")
 	            };
 
-	            float[] quimic = {
+	            Float[] quimic = {
 	                rs.getFloat("Quimic1"),
 	                rs.getFloat("Quimic2"),
 	                rs.getFloat("Quimic3"),
@@ -104,7 +104,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	    return true;
 	}
 
-	private void insertGrades(Connection conn, String query, int idStudent, float[] grades) throws Exception {
+	private void insertGrades(Connection conn, String query, int idStudent, Float[] grades) throws Exception {
 		try (PreparedStatement pt = conn.prepareStatement(query)) {
 			pt.setInt(1, idStudent);
 			
@@ -115,7 +115,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 			pt.executeUpdate();
 		}
 	}
-	private void updateGrades(Connection conn, String query, int idStudent, float[] grades) throws Exception {
+	private void updateGrades(Connection conn, String query, int idStudent, Float[] grades) throws Exception {
 		try (PreparedStatement pt = conn.prepareStatement(query)) {
 			pt.setInt(6, idStudent);
 			for (int i = 0; i < grades.length; i++) {
@@ -132,17 +132,17 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		return false;
 	}
 
-	public boolean update(GradesDTO object,String subject) throws Exception {
+	public boolean update(int id,String subject, Float[] grades) throws Exception {
 		String queryMates 	= "UPDATE Mate SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryPhysic 	= "UPDATE Physic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryAlgebra = "UPDATE Algebra SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryQuimic 	= "UPDATE Quimic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		try(Connection conn = ConnectionDB.connect()){
 			switch(subject) {
-			case "Mates" -> updateGrades(conn,queryMates,object.getIdStudent(),object.getGradesOfMath());
-			case "Physic" -> updateGrades(conn,queryPhysic,object.getIdStudent(),object.getGradesOfPhysic());
-			case "Algebra" -> updateGrades(conn,queryAlgebra,object.getIdStudent(),object.getGradesOfAlgebra());
-			case "Quimic" -> updateGrades(conn,queryQuimic,object.getIdStudent(),object.getGradesOfQuimic());
+			case "Math" -> updateGrades(conn,queryMates,id,grades);
+			case "Physic" -> updateGrades(conn,queryPhysic,id,grades);
+			case "Algebra" -> updateGrades(conn,queryAlgebra,id,grades);
+			case "Quimic" -> updateGrades(conn,queryQuimic,id,grades);
 			default -> throw new IllegalArgumentException("Materia no válida: " + subject);
 		}
 		}

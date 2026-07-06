@@ -62,18 +62,18 @@ public class GradesTree {
 
     
     // SEARCH
-    public boolean findNode(int idStudent) {
+    public TreeNode findNode(int idStudent) {
         return searchRec(root, idStudent);
     }
 
-    private boolean searchRec(TreeNode actual, int wantedIdStudent) {
+    private TreeNode searchRec(TreeNode actual, int wantedIdStudent) {
 
         if (actual == null) {
-            return false;
+            return null;
         }
 
         if (actual.getIdStudent() == wantedIdStudent) {
-            return true;
+            return actual;
         }
 
         if (wantedIdStudent < actual.getIdStudent()) {
@@ -165,5 +165,21 @@ public class GradesTree {
     		
     		inOrder(node.getRight());
     	}
+    }
+    
+    public void update(int idStudent, Float[] grades, String subject) throws Exception {
+    	TreeNode nodeModified = findNode(idStudent);
+    	switch (subject) {
+		case "Math" -> nodeModified.setGradesMath(grades);
+		
+		case "Algebra" -> nodeModified.setGradesAlgebra(grades);
+		
+		case "Physic" -> nodeModified.setGradesPhysic(grades);
+		
+		case "Quimic" -> nodeModified.setGradesQuimic(grades);
+		
+		default ->
+		throw new IllegalArgumentException("No existe la materia." );
+		}
     }
 }

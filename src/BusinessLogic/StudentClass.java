@@ -16,10 +16,10 @@ public class StudentClass {
 	 private String  State; 
 	 private String  CreationDate; 
 	 private String  ModifiedDate;
-	 private float[] gradesOfMath;
-	 private float[] gradesOfPhysic;
-	 private float[] gradesOfAlgebra;
-	 private float[] gradesOfQuimic;
+	 private Float[] gradesOfMath;
+	 private Float[] gradesOfPhysic;
+	 private Float[] gradesOfAlgebra;
+	 private Float[] gradesOfQuimic;
 	 
 	 private GradesDAO gradesDAO;
 	 private StudentDAO studentDAO;
@@ -80,28 +80,28 @@ public class StudentClass {
 	 public void setModifiedDate(String modifiedDate) {
 		 ModifiedDate = modifiedDate;
 	 }
-	 public float[] getGradesOfMath() {
+	 public Float[] getGradesOfMath() {
 		 return gradesOfMath;
 	 }
-	 public void setGradesOfMath(float[] gradesOfMate) {
+	 public void setGradesOfMath(Float[] gradesOfMate) {
 		 this.gradesOfMath = gradesOfMate;
 	 }
-	 public float[] getGradesOfPhysic() {
+	 public Float[] getGradesOfPhysic() {
 		 return gradesOfPhysic;
 	 }
-	 public void setGradesOfPhysic(float[] gradesOfPhysic) {
+	 public void setGradesOfPhysic(Float[] gradesOfPhysic) {
 		 this.gradesOfPhysic = gradesOfPhysic;
 	 }
-	 public float[] getGradesOfAlgebra() {
+	 public Float[] getGradesOfAlgebra() {
 		 return gradesOfAlgebra;
 	 }
-	 public void setGradesOfAlgebra(float[] gradesOfAlgebra) {
+	 public void setGradesOfAlgebra(Float[] gradesOfAlgebra) {
 		 this.gradesOfAlgebra = gradesOfAlgebra;
 	 }
-	 public float[] getGradesOfQuimic() {
+	 public Float[] getGradesOfQuimic() {
 		 return gradesOfQuimic;
 	 }
-	 public void setGradesOfQuimic(float[] gradesOfQuimic) {
+	 public void setGradesOfQuimic(Float[] gradesOfQuimic) {
 		 this.gradesOfQuimic = gradesOfQuimic;
 	 }
 	 
@@ -165,5 +165,16 @@ public class StudentClass {
 		 grades.deleteNode(id);
 		 studentDAO.delete(id);
 		 gradesDAO.delete(id);
+	 }
+	 
+	 public void updateStudent(StudentList list,GradesTree grades, int id, String subject, Float[] subjectGrades) throws Exception {
+		 studentDAO.update(id);
+		 String newDate = studentDAO.updateDate(id);
+		 IO.println(newDate);
+		 gradesDAO.update(id, subject, subjectGrades);
+		 list.updateStudent(id, newDate);
+		 grades.update(id, subjectGrades, subject);
+		 
+		 
 	 }
 }

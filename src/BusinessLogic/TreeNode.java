@@ -4,41 +4,41 @@ import DataAccess.GradesDTO;
 public class TreeNode {
 
 	private int idStudent;
-	private float[]gradesMath;
-	private float[]gradesPhysic;
-	private float[]gradesAlgebra;
-	private float[]gradesQuimic;
+	private Float[]gradesMath;
+	private Float[]gradesPhysic;
+	private Float[]gradesAlgebra;
+	private Float[]gradesQuimic;
 	private TreeNode left;
 	private TreeNode right;
-	public float[] getGradesMath() {
+	public Float[] getGradesMath() {
 		return gradesMath;
 	}
 
-	public void setGradesMath(float[] gradesMath) {
+	public void setGradesMath(Float[] gradesMath) {
 		this.gradesMath = gradesMath;
 	}
 
-	public float[] getGradesPhysic() {
+	public Float[] getGradesPhysic() {
 		return gradesPhysic;
 	}
 
-	public void setGradesPhysic(float[] gradesPhysic) {
+	public void setGradesPhysic(Float[] gradesPhysic) {
 		this.gradesPhysic = gradesPhysic;
 	}
 
-	public float[] getGradesAlgebra() {
+	public Float[] getGradesAlgebra() {
 		return gradesAlgebra;
 	}
 
-	public void setGradesAlgebra(float[] gradesAlgebra) {
+	public void setGradesAlgebra(Float[] gradesAlgebra) {
 		this.gradesAlgebra = gradesAlgebra;
 	}
 
-	public float[] getGradesQuimic() {
+	public Float[] getGradesQuimic() {
 		return gradesQuimic;
 	}
 
-	public void setGradesQuimic(float[] gradesQuimic) {
+	public void setGradesQuimic(Float[] gradesQuimic) {
 		this.gradesQuimic = gradesQuimic;
 	}
 
