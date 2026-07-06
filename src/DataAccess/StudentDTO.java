@@ -7,16 +7,12 @@ public class StudentDTO {
     private String 	Name		  ;
     private String 	LastName	  ;
     private Integer IdCard		  ;
-    private String 	Program		  ;
+    private String 	Career  ;
     private String 	Faculty		  ;
     private String  State         ; 
     private String  CreationDate  ; 
     private String  ModifiedDate  ;
-    
- 
-    private double[] mathGrades = new double[5]; // Tomé como ejemplo 5 notas
-    private double[] languageGrades = new double[5];
-    private double[] physicGrades = new double[5];
+   
 
 	// Constructor vacío
     public StudentDTO() {}
@@ -28,7 +24,7 @@ public class StudentDTO {
 		Name = name;
 		LastName = lastName;
 		IdCard = idCard;
-		Program = program;
+		Career = program;
 		Faculty = faculty;
 		State = state;
 		CreationDate = creationDate;
@@ -40,7 +36,7 @@ public class StudentDTO {
         this.Name = name;
         this.LastName = lastName;
         this.IdCard = idCard;
-        this.Program = program;
+        this.Career = program;
         this.Faculty = faculty;
     }
 
@@ -76,12 +72,12 @@ public class StudentDTO {
 		IdCard = idCard;
 	}
 	
-	public String getProgram() {
-		return Program;
+	public String getCareer() {
+		return Career;
 	}
 
-	public void setProgram(String program) {
-		Program = program;
+	public void setCareer(String career) {
+		Career = career;
 	}
 
 	public String getFaculty() {
@@ -116,30 +112,6 @@ public class StudentDTO {
 		ModifiedDate = modifiedDate;
 	}
 
-	public double[] getMathGrades() {
-		return mathGrades;
-	}
-
-	public void setMathGrades(double[] mathGrades) {
-		this.mathGrades = mathGrades;
-	}
-
-	public double[] getLanguageGrades() {
-		return languageGrades;
-	}
-
-	public void setLanguageGrades(double[] languageGrades) {
-		this.languageGrades = languageGrades;
-	}
-
-	public double[] getPhysicGrades() {
-		return physicGrades;
-	}
-
-	public void setPhysicGrades(double[] physicGrades) {
-		this.physicGrades = physicGrades;
-	}
-
 	@Override
     public String toString() {
         return getClass().getName()
@@ -147,7 +119,7 @@ public class StudentDTO {
         + "\n Name        : "+ getName          ()
         + "\n LastName      : "+ getLastName        ()
         + "\n IdCard        : "+ getIdCard          ()
-        + "\n Program        : "+ getProgram()
+        + "\n Program        : "+ getCareer()
         + "\n Faculty        : "+ getFaculty()
         + "\n State        : "+ getState          ()
         + "\n CreationDate : "+ getCreationDate   ()
