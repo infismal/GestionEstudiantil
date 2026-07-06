@@ -1,6 +1,8 @@
 package Criteria;
 
-import DataAccess.StudentDTO;
+import BusinessLogic.StudentClass;
+
+// import DataAccess.StudentDTO;
 
 public class AndCriteria implements Criterion {
 
@@ -12,7 +14,7 @@ public class AndCriteria implements Criterion {
 	}
 	
 	@Override
-	public boolean conditionIsSatisfied(StudentDTO myStudent) {
+	public boolean conditionIsSatisfied(StudentClass myStudent) {
 		
 		for(Criterion c : criteria) {
 		

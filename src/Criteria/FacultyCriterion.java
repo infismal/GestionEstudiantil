@@ -1,6 +1,8 @@
 package Criteria;
 
-import DataAccess.StudentDTO;
+import BusinessLogic.StudentClass;
+//import DataAccess.StudentDTO;
+
 
 public class FacultyCriterion implements Criterion{
 
@@ -13,7 +15,7 @@ public class FacultyCriterion implements Criterion{
 	
 	
 	@Override
-	public boolean conditionIsSatisfied(StudentDTO myStudent) {
+	public boolean conditionIsSatisfied(StudentClass myStudent) {
 		
 		return myStudent.getFaculty().equals(faculty);
 	}

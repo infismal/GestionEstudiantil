@@ -1,15 +1,21 @@
 package Criteria;
 
-import DataAccess.StudentDTO;
+import BusinessLogic.StudentClass;
+// import DataAccess.StudentDTO;
 
 public class equalOrLessCriterion implements Criterion {
 
+	private Integer referenceValue;
 	
+	public equalOrLessCriterion(Integer referenceValue) {
+		
+		this.referenceValue = referenceValue;
+	}
 	
 	@Override
-	public boolean conditionIsSatisfied(StudentDTO myStudent) {
-		// TODO Auto-generated method stub
-		return false;
+	public boolean conditionIsSatisfied(StudentClass myStudent) {
+		
+		return myStudent.getIdCard().equals(referenceValue) || myStudent.getIdCard().compareTo(referenceValue) < 0;
 	}
 
 }

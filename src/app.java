@@ -24,11 +24,11 @@ public class app {
 			}
 			IO.println(sl.toString());
 			stm.inOrder(stm.getRoot());
-			StudentClass sc = new StudentClass();
-			sc.deleteStudent(23, sl, stm);
-			IO.println("=================================");
-			IO.println(sl.toString());
-			stm.inOrder(stm.getRoot());
+//			StudentClass sc = new StudentClass();
+//			sc.deleteStudent(23, sl, stm);
+//			IO.println("=================================");
+//			IO.println(sl.toString());
+//			stm.inOrder(stm.getRoot());
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

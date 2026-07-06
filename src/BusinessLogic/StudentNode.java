@@ -109,6 +109,24 @@ public class StudentNode {
 		this.ModifiedDate = Student.getModifiedDate();
 	}
 	
+	protected StudentClass getStudentClass() {
+		
+		StudentClass  myStudent = new StudentClass();
+		
+		myStudent.setIdStudent(IdStudent);
+		myStudent.setName(Name);
+		myStudent.setLastName(LastName);
+		myStudent.setIdCard(IdCard);
+		myStudent.setCareer(Career);
+		myStudent.setFaculty(Faculty);
+		myStudent.setState(State);
+		myStudent.setCreationDate(CreationDate);
+		myStudent.setModifiedDate(ModifiedDate);
+		
+		return myStudent;
+		
+	}
+	
 	
 	
 }

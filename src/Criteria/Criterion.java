@@ -1,8 +1,9 @@
 package Criteria;
-import DataAccess.StudentDTO;
+// import DataAccess.StudentDTO;
+import BusinessLogic.StudentClass;
 
 public  interface Criterion {
 
-	boolean conditionIsSatisfied(StudentDTO myStudent);
+	boolean conditionIsSatisfied(StudentClass myStudent);
 	
 }

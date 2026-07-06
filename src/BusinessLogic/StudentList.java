@@ -88,8 +88,10 @@ public class StudentList {
 		
 		while(aux != null) {
 			
-			if(myCriterion.conditionIsSatisfied(aux.getStudentDTO()))
-				list.insert(aux.getStudentDTO());
+			StudentClass myStudent = aux.getStudentClass();
+			
+			if(myCriterion.conditionIsSatisfied(myStudent))
+				list.insert(myStudent);
 			
 			aux = aux.Next;
 		}
