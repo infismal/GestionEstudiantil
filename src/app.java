@@ -30,8 +30,6 @@ public class app {
 			IO.println("==================");
 			IO.println(sl.toString());
 			stm.inOrder(stm.getRoot());
-			
-			stm.inOrder(stm.getRoot());
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

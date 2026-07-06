@@ -163,8 +163,12 @@ public class StudentList {
 		      .append("Num de Cédula del Estudiante:\t")
 		      .append(aux.getIdCard())
 		      .append("\n")
+		      .append("Fecha de Creación: ")
+		      .append(aux.getCreationDate())
+		      .append("\n")
 		      .append("Fecha de Modificación: ")
-		      .append(aux.getModifiedDate());
+		      .append(aux.getModifiedDate())
+		      .append("\n");
 		    
 		    
 
