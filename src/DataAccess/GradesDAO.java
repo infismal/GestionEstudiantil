@@ -22,7 +22,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	            a.Grade1 AS Algebra1, a.Grade2 AS Algebra2, a.Grade3 AS Algebra3, a.Grade4 AS Algebra4, a.Grade5 AS Algebra5,
 	            q.Grade1 AS Quimic1, q.Grade2 AS Quimic2, q.Grade3 AS Quimic3, q.Grade4 AS Quimic4, q.Grade5 AS Quimic5
 
-	        FROM Mate m
+	        FROM Math m
 	        INNER JOIN Physic p ON m.IdGrade = p.IdGrade
 	        INNER JOIN Algebra a ON m.IdGrade = a.IdGrade
 	        INNER JOIN Quimic q ON m.IdGrade = q.IdGrade
@@ -85,7 +85,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 
 	@Override
 	public boolean create(GradesDTO object) throws Exception {
-	    String queryMate 	= "INSERT INTO Mate (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
+	    String queryMate 	= "INSERT INTO Math (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 	    		+ "VALUES (?,?,?,?,?,?)";
 	    String queryPhysic 	= "INSERT INTO Physic (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 	    		+ "VALUES (?,?,?,?,?,?)";
@@ -133,7 +133,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	}
 
 	public boolean update(int id,String subject, Float[] grades) throws Exception {
-		String queryMates 	= "UPDATE Mate SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
+		String queryMates 	= "UPDATE Math SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryPhysic 	= "UPDATE Physic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryAlgebra = "UPDATE Algebra SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryQuimic 	= "UPDATE Quimic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
@@ -161,7 +161,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		}
 	}
 	public boolean delete(GradesDTO object,String subject) throws Exception {
-		String queryMates 	= "UPDATE Mate SET State = 'X', ModifiedDate = datetime('now','localtime')"
+		String queryMates 	= "UPDATE Math SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
 		String queryPhysic 	= "UPDATE Physic SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";

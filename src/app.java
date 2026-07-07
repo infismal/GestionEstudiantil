@@ -5,6 +5,7 @@ import DataAccess.StudentDAO;
 import DataAccess.GradesDAO;
 import DataAccess.StudentDTO;
 import DataAccess.GradesDTO;
+import BusinessLogic.LeaderBoard;
 import java.util.List;
 public class app {
 
@@ -13,7 +14,7 @@ public class app {
 		GradesDAO gd = new GradesDAO();
 		StudentList sl = new StudentList();
 		StudentDAO sd = new StudentDAO();
-		Float[] x = {0.0f,0.0f,0.0f,0.0f};
+		LeaderBoard lb = new LeaderBoard();
 		
 		try {
 			List<StudentDTO> lista = sd.readAll();
@@ -23,13 +24,12 @@ public class app {
 				sl.insert(sc);
 				stm.insertNodeFromDB(sc);
 			}
-			IO.println(sl.toString());
-			stm.inOrder(stm.getRoot());
-			StudentClass sc = new StudentClass();
-			sc.updateStudent(sl, stm, 22,"Math",x);
-			IO.println("==================");
-			IO.println(sl.toString());
-			stm.inOrder(stm.getRoot());
+//			IO.println(sl.toString());
+//			stm.inOrderPrint(stm.getRoot());
+			float[][] top = lb.mediaGrades(sl, stm, "Math");
+			for (int i = 0; i < top[1].length; i++) {
+				IO.println("Estudiante: " + top[0][i] + " Promedio: " + top[1][i]);
+			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

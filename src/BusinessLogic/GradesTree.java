@@ -1,7 +1,8 @@
 package BusinessLogic;
 
-import DataAccess.GradesDTO;
 import DataAccess.GradesDAO;
+import java.util.List;
+import java.util.ArrayList;
 public class GradesTree {
 	private TreeNode root;
 	public TreeNode getRoot() {
@@ -138,9 +139,9 @@ public class GradesTree {
         return rightSubTree;
     }
     
-    public void inOrder(TreeNode node) {
+    public void inOrderPrint(TreeNode node) {
     	if(node != null) {
-    		inOrder(node.getLeft());
+    		inOrderPrint(node.getLeft());
     		IO.println("ID: " + node.getIdStudent() + " | NOTAS: ");
     		IO.print("Matemática: ");
     		for (int i = 0; i < node.getGradesMath().length; i++) {
@@ -163,8 +164,38 @@ public class GradesTree {
     		}
     		IO.println();
     		
-    		inOrder(node.getRight());
+    		inOrderPrint(node.getRight());
     	}
+    }
+    
+    public List<StudentGrades> inOrderGetGrades(TreeNode node, String subject, List<StudentGrades> grades) {
+    	StudentGrades temp;
+        if (node == null) {
+            return grades;
+        }
+        inOrderGetGrades(node.getLeft(), subject, grades);
+        switch(subject) {
+            case "Math" -> {
+            	temp = new StudentGrades(node.getGradesMath(),node.getIdStudent());
+            	grades.add(temp);
+            }
+            case "Algebra" -> {
+            	temp = new StudentGrades(node.getGradesAlgebra(),node.getIdStudent());
+            	grades.add(temp);
+            }
+            case "Quimic" -> {
+            	temp = new StudentGrades(node.getGradesQuimic(),node.getIdStudent());
+            	grades.add(temp);
+            }
+            case "Physic" -> {
+            	temp = new StudentGrades(node.getGradesPhysic(),node.getIdStudent());
+            	grades.add(temp);
+            }
+            default -> throw new IllegalArgumentException("Materia inválida");
+        }
+        inOrderGetGrades(node.getRight(), subject, grades);
+
+        return grades;
     }
     
     public void update(int idStudent, Float[] grades, String subject) throws Exception {

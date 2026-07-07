@@ -175,6 +175,5 @@ public class StudentClass {
 		 list.updateStudent(id, newDate);
 		 grades.update(id, subjectGrades, subject);
 		 
-		 
 	 }
 }

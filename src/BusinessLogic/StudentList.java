@@ -55,17 +55,17 @@ public class StudentList {
 		throw new IllegalArgumentException("Estudiante no encontrado");
 	}
 	
-	public int search(Integer idCard) throws Exception {  // just some linear search
+	public String search(Integer id) throws Exception {  // just some linear search
 		
-		if (idCard == null)
+		if (id == null)
 			throw new IllegalArgumentException("La cédula no puede ser nula.");
 		   
 		StudentNode aux = Top;
 		
 		while(aux != null)
 		{
-			if(idCard.equals(aux.getIdCard()))
-				return aux.getIdStudent();
+			if(id.equals(aux.getIdStudent()))
+				return aux.getName();
 			
 			aux = aux.Next;
 		}
