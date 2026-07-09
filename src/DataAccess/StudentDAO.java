@@ -14,7 +14,8 @@ public class StudentDAO implements IDAO<StudentDTO> {
 		try(Connection conn = ConnectionDB.connect(); PreparedStatement stmt = conn.prepareStatement(query);){
 			stmt.setInt(1, id);
 			ResultSet rs = stmt.executeQuery();
-			return rs.getString("ModifiedDate");
+			if (rs.next()) return rs.getString("ModifiedDate");
+			return null;
 		}
 	}
 	

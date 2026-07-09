@@ -15,7 +15,9 @@ public class StudentList {
 	}
 	
 	public int getCount() {return count;}
-	
+
+	public StudentNode getTop() {return Top;}
+
 	public boolean isEmpty() {return Top == null;}
 	
 	public void insert(StudentClass sc) {
@@ -35,7 +37,7 @@ public class StudentList {
 		
 	// Is necessary to replace strings types with enum ones in order not to mess up things when modifying ._.
 		
-		if (idCard == null || date.equals(null)){
+		if (idCard == null || date == null){
 	        throw new IllegalArgumentException("Datos inválidos");
 	    }
 		
@@ -133,6 +135,59 @@ public class StudentList {
 		
 	}
 	
+	public StudentNode[] toArray() {
+		StudentNode[] array = new StudentNode[count];
+		StudentNode aux = Top;
+		for (int i = 0; i < count; i++) {
+			array[i] = aux;
+			aux = aux.Next;
+		}
+		return array;
+	}
+
+	public StudentNode binarySearch(int id) {
+		StudentNode[] array = toArray();
+		SortedMethod.bubbleSort(array);
+
+		int left = 0, right = array.length - 1;
+		while (left <= right) {
+			int mid = left + (right - left) / 2;
+			if (array[mid].getIdStudent() == id)
+				return array[mid];
+			if (array[mid].getIdStudent() < id)
+				left = mid + 1;
+			else
+				right = mid - 1;
+		}
+		return null;
+	}
+
+	public String compareSearches(int id) {
+		long startLinear, endLinear, startBinary, endBinary;
+
+		startLinear = System.nanoTime();
+		try {
+			search(id);
+		} catch (Exception e) {}
+		endLinear = System.nanoTime();
+
+		startBinary = System.nanoTime();
+		binarySearch(id);
+		endBinary = System.nanoTime();
+
+		long timeLinear = endLinear - startLinear;
+		long timeBinary = endBinary - startBinary;
+
+		StringBuilder sb = new StringBuilder();
+		sb.append("=== Comparación de búsquedas para ID: ").append(id).append(" ===\n");
+		sb.append("Lineal:  ").append(timeLinear).append(" ns\n");
+		sb.append("Binaria: ").append(timeBinary).append(" ns\n");
+		if (timeBinary > 0)
+			sb.append("La binaria fue ").append(timeLinear / timeBinary).append("x más rápida");
+
+		return sb.toString();
+	}
+
 	@Override
 	public String toString() {
 		
