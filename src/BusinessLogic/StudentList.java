@@ -25,7 +25,10 @@ public class StudentList {
 		return Top == null;
 	}
 
-	public void insert(StudentClass sc) {
+	public void insert(StudentClass sc) throws Exception {
+		if (sc == null) {
+			throw new IllegalArgumentException("No se puede insertar un estudiante nulo");
+		}
 
 		if (isEmpty()) {
 			Top = Bottom = new StudentNode(sc);
@@ -35,16 +38,15 @@ public class StudentList {
 
 		Bottom = Bottom.Next = new StudentNode(sc);
 		count++;
-
 	}
 
-	public void updateStudent(Integer idCard, String date) {
-
-		// Is necessary to replace strings types with enum ones in order not to mess up
-		// things when modifying ._.
-
+	public void updateStudent(Integer idCard, String date) throws Exception {
 		if (idCard == null || date == null) {
 			throw new IllegalArgumentException("Datos inválidos");
+		}
+
+		if (isEmpty()) {
+			throw new Exception("No hay estudiantes registrados");
 		}
 
 		StudentNode aux = Top;
@@ -58,48 +60,28 @@ public class StudentList {
 			aux = aux.Next;
 		}
 
-		throw new IllegalArgumentException("Estudiante no encontrado");
+		throw new Exception("Estudiante no encontrado");
 	}
 
-	public String search(Integer id) throws Exception { // just some linear search
-
-		if (id == null)
-			throw new IllegalArgumentException("La cédula no puede ser nula.");
-
-		StudentNode aux = Top;
-
-		while (aux != null) {
-			if (id.equals(aux.getIdStudent()))
-				return aux.getName();
-
-			aux = aux.Next;
+	public StudentList search(Criterion myCriterion) throws Exception {
+		if (myCriterion == null) {
+			throw new IllegalArgumentException("El criterio no puede ser nulo");
 		}
 
-		throw new Exception("El estudiante buscado no se encuentra registrado");
-	}
-
-	public StudentList search(Criterion myCriterion) { // need to use strategy ??
-
 		StudentList list = new StudentList();
-
 		StudentNode aux = Top;
 
 		while (aux != null) {
-
 			StudentClass myStudent = aux.getStudentClass();
-
 			if (myCriterion.conditionIsSatisfied(myStudent))
 				list.insert(myStudent);
-
 			aux = aux.Next;
 		}
 
 		return list;
-
 	}
 
 	public void delete(Integer id) throws Exception {
-
 		if (id == null)
 			throw new IllegalArgumentException("La cédula no puede ser nula.");
 
@@ -134,10 +116,13 @@ public class StudentList {
 		}
 
 		throw new Exception("El estudiante requerido no se encuentra registrado");
-
 	}
 
-	public StudentNode[] toArray() {
+	public StudentNode[] toArray() throws Exception {
+		if (isEmpty()) {
+			return new StudentNode[0];
+		}
+
 		StudentNode[] array = new StudentNode[count];
 		StudentNode aux = Top;
 		for (int i = 0; i < count; i++) {
@@ -147,7 +132,11 @@ public class StudentList {
 		return array;
 	}
 
-	public StudentNode binarySearch(int id) {
+	public StudentNode binarySearch(int id) throws Exception {
+		if (isEmpty()) {
+			return null;
+		}
+
 		StudentNode[] array = toArray();
 		SortedMethod.bubbleSort(array);
 
@@ -164,13 +153,17 @@ public class StudentList {
 		return null;
 	}
 
-	public String compareSearches(int id) {
+	public String compareSearches(int id) throws Exception {
+		if (isEmpty()) {
+			return "No hay estudiantes para comparar";
+		}
+
 		long startLinear, endLinear, startBinary, endBinary;
+		StudentNode[] array = toArray();
 
 		startLinear = System.nanoTime();
-		try {
-			search(id);
-		} catch (Exception e) {
+		for (int i = 0; i < array.length; i++) {
+			if (array[i].getIdStudent() == id) break;
 		}
 		endLinear = System.nanoTime();
 
@@ -193,16 +186,13 @@ public class StudentList {
 
 	@Override
 	public String toString() {
-
 		if (isEmpty())
 			return "Actualmente no hay estudiantes registrados";
 
 		StringBuilder sb = new StringBuilder();
-
 		StudentNode aux = Top;
 
 		while (aux != null) {
-
 			sb.append("-------------------------------\n")
 					.append("Estudiante:\t")
 					.append(aux.getName())
@@ -232,7 +222,5 @@ public class StudentList {
 		}
 
 		return sb.toString();
-
 	}
-
 }

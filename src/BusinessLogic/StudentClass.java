@@ -211,14 +211,6 @@ public class StudentClass {
 		grades.update(id, subjectGrades, subject);
 	}
 
-	public void registerGrades(int id, String subject, Float[] newGrades, GradesTree tree) throws Exception {
-		TreeNode node = tree.findNode(id);
-		if (node == null) throw new Exception("Estudiante no encontrado");
-
-		gradesDAO.update(id, subject, newGrades);
-		tree.update(id, newGrades, subject);
-	}
-
 	public void updateGrades(int id, String subject, Float[] newGrades, StudentList list, GradesTree tree)
 			throws Exception {
 		TreeNode node = tree.findNode(id);

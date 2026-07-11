@@ -9,15 +9,13 @@ public class ConnectionDB {
     private static Connection conn = null;
 
     // revisa si el método ya tiene una conexión abierta
-    public static Connection connect() {
+    public static Connection connect() throws Exception {
         try {
-        	if(conn == null || conn.isClosed()) {
-        		conn = DriverManager.getConnection(URL);
-        		System.out.println("Conexión exitosa a la base de datos.");
-        	}
-        	return conn;
+            if (conn == null || conn.isClosed()) {
+                conn = DriverManager.getConnection(URL);
+            }
+            return conn;
         } catch (SQLException e) {
-            System.out.println("Error al conectar: " + e.getMessage());
         }
         return conn;
     }
