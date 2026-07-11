@@ -17,6 +17,10 @@ public class StudentList {
 		return count;
 	}
 
+	public StudentNode getTop() {
+		return Top;
+	}
+
 	public boolean isEmpty() {
 		return Top == null;
 	}
@@ -34,27 +38,20 @@ public class StudentList {
 
 	}
 
-	public void updateStudent(Integer id, StudentClass student) {
+	public void updateStudent(Integer idCard, String date) {
 
 		// Is necessary to replace strings types with enum ones in order not to mess up
 		// things when modifying ._.
 
-		if (id == null || student == null) {
+		if (idCard == null || date == null) {
 			throw new IllegalArgumentException("Datos inválidos");
 		}
 
 		StudentNode aux = Top;
 
 		while (aux != null) {
-			if (id.equals(aux.getIdStudent())) {
-				aux.setIdStudent(student.getIdStudent());
-				aux.setName(student.getName());
-				aux.setLastName(student.getLastName());
-				aux.setIdCard(student.getIdCard());
-				aux.setCareer(student.getCareer());
-				aux.setState(student.getState());
-				aux.setCreationDate(student.getCreationDate());
-				aux.setModifiedDate(student.getModifiedDate());
+			if (idCard.equals(aux.getIdStudent())) {
+				aux.setModifiedDate(date);
 				return;
 			}
 
@@ -64,16 +61,16 @@ public class StudentList {
 		throw new IllegalArgumentException("Estudiante no encontrado");
 	}
 
-	public int search(Integer idCard) throws Exception { // just some linear search
+	public String search(Integer id) throws Exception { // just some linear search
 
-		if (idCard == null)
+		if (id == null)
 			throw new IllegalArgumentException("La cédula no puede ser nula.");
 
 		StudentNode aux = Top;
 
 		while (aux != null) {
-			if (idCard.equals(aux.getIdCard()))
-				return aux.getIdStudent();
+			if (id.equals(aux.getIdStudent()))
+				return aux.getName();
 
 			aux = aux.Next;
 		}
@@ -140,6 +137,60 @@ public class StudentList {
 
 	}
 
+	public StudentNode[] toArray() {
+		StudentNode[] array = new StudentNode[count];
+		StudentNode aux = Top;
+		for (int i = 0; i < count; i++) {
+			array[i] = aux;
+			aux = aux.Next;
+		}
+		return array;
+	}
+
+	public StudentNode binarySearch(int id) {
+		StudentNode[] array = toArray();
+		SortedMethod.bubbleSort(array);
+
+		int left = 0, right = array.length - 1;
+		while (left <= right) {
+			int mid = left + (right - left) / 2;
+			if (array[mid].getIdStudent() == id)
+				return array[mid];
+			if (array[mid].getIdStudent() < id)
+				left = mid + 1;
+			else
+				right = mid - 1;
+		}
+		return null;
+	}
+
+	public String compareSearches(int id) {
+		long startLinear, endLinear, startBinary, endBinary;
+
+		startLinear = System.nanoTime();
+		try {
+			search(id);
+		} catch (Exception e) {
+		}
+		endLinear = System.nanoTime();
+
+		startBinary = System.nanoTime();
+		binarySearch(id);
+		endBinary = System.nanoTime();
+
+		long timeLinear = endLinear - startLinear;
+		long timeBinary = endBinary - startBinary;
+
+		StringBuilder sb = new StringBuilder();
+		sb.append("=== Comparación de búsquedas para ID: ").append(id).append(" ===\n");
+		sb.append("Lineal:  ").append(timeLinear).append(" ns\n");
+		sb.append("Binaria: ").append(timeBinary).append(" ns\n");
+		if (timeBinary > 0)
+			sb.append("La binaria fue ").append(timeLinear / timeBinary).append("x más rápida");
+
+		return sb.toString();
+	}
+
 	@Override
 	public String toString() {
 
@@ -169,6 +220,12 @@ public class StudentList {
 					.append("\n")
 					.append("Num de Cédula del Estudiante:\t")
 					.append(aux.getIdCard())
+					.append("\n")
+					.append("Fecha de Creación: ")
+					.append(aux.getCreationDate())
+					.append("\n")
+					.append("Fecha de Modificación: ")
+					.append(aux.getModifiedDate())
 					.append("\n");
 
 			aux = aux.Next;

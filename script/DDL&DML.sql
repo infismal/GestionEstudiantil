@@ -1,7 +1,7 @@
 -- database: /SistemaGestionEstudiantil/dataBase/estudiante.sqlite
 
 DROP TABLE IF EXISTS Student;
-DROP TABLE IF EXISTS Mate;
+DROP TABLE IF EXISTS Math;
 DROP TABLE IF EXISTS Physic;
 DROP TABLE IF EXISTS Algebra;
 DROP TABLE IF EXISTS Quimic;
@@ -17,7 +17,7 @@ CREATE TABLE Student (
     ,ModifiedDate   DATETIME    NOT NULL DEFAULT (datetime('now','localtime'))
 );
 
-CREATE TABLE Mate(
+CREATE TABLE Math(
 	IdGrade INTEGER REFERENCES Student(IdStudent)
 	,Grade1 REAL DEFAULT '0'
 	,Grade2 REAL DEFAULT '0'
@@ -59,7 +59,7 @@ INSERT INTO Student (IdStudent,Name, LastName, IdCard, Career, Faculty, State) V
 (22,'Pedro', 'Ruiz', 1700001111, 'Redes y Telecomunicaciones','Sistemas', 'A'),
 (23,'Maria', 'Gomez', 1722223333, 'Ingeniería de Software','Sistemas', 'A');
 
-INSERT INTO Mate (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) VALUES
+INSERT INTO Math (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) VALUES
 (20,9.5,10,8.5,10,7.7),
 (21,9.5,10,8.5,10,7.7),
 (22,9.5,10,8.5,10,7.7),
@@ -80,7 +80,7 @@ INSERT INTO Quimic (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) VALUES
 (22,9.5,10,8.5,10,7.7),
 (23,9.5,10,8.5,10,7.7);
 
-SELECT * FROM Mate;
+SELECT * FROM Math;
 SELECT * FROM Physic;
 SELECT * FROM Algebra;
 SELECT * FROM Quimic;

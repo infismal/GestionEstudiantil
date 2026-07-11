@@ -6,10 +6,10 @@ public class GradesDTO {
 
     private int idStudent;
 
-    private float[] gradesOfMath;
-    private float[] gradesOfPhysic;
-    private float[] gradesOfAlgebra;
-    private float[] gradesOfQuimic;
+    private Float[] gradesOfMath;
+    private Float[] gradesOfPhysic;
+    private Float[] gradesOfAlgebra;
+    private Float[] gradesOfQuimic;
 
     public GradesDTO() {
     }
@@ -25,12 +25,12 @@ public class GradesDTO {
         this.gradesOfAlgebra = sc.getGradesOfAlgebra();
         this.gradesOfQuimic = sc.getGradesOfQuimic();
     }
-    private void validateGrades(float[] grades) throws Exception {
+    private void validateGrades(Float[] grades) throws Exception {
         if (grades == null || grades.length != 5) {
             throw new IllegalArgumentException("Las notas deben tener exactamente 5 valores.");
         }
 
-        for (float grade : grades) {
+        for (Float grade : grades) {
             if (grade < 0 || grade > 10) {
                 throw new IllegalArgumentException("Las notas deben estar entre 0 y 10.");
             }
@@ -44,35 +44,35 @@ public class GradesDTO {
         this.idStudent = idStudent;
     }
 
-    public float[] getGradesOfMath() {
+    public Float[] getGradesOfMath() {
         return gradesOfMath;
     }
 
-    public void setGradesOfMath(float[] gradesOfMate) {
+    public void setGradesOfMath(Float[] gradesOfMate) {
         this.gradesOfMath = gradesOfMate;
     }
 
-    public float[] getGradesOfPhysic() {
+    public Float[] getGradesOfPhysic() {
         return gradesOfPhysic;
     }
 
-    public void setGradesOfPhysic(float[] gradesOfPhysic) {
+    public void setGradesOfPhysic(Float[] gradesOfPhysic) {
         this.gradesOfPhysic = gradesOfPhysic;
     }
 
-    public float[] getGradesOfAlgebra() {
+    public Float[] getGradesOfAlgebra() {
         return gradesOfAlgebra;
     }
 
-    public void setGradesOfAlgebra(float[] gradesOfAlgebra) {
+    public void setGradesOfAlgebra(Float[] gradesOfAlgebra) {
         this.gradesOfAlgebra = gradesOfAlgebra;
     }
 
-    public float[] getGradesOfQuimic() {
+    public Float[] getGradesOfQuimic() {
         return gradesOfQuimic;
     }
 
-    public void setGradesOfQuimic(float[] gradesOfQuimic) {
+    public void setGradesOfQuimic(Float[] gradesOfQuimic) {
         this.gradesOfQuimic = gradesOfQuimic;
     }
     

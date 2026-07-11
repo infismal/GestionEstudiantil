@@ -6,6 +6,19 @@ import java.util.List;
 
 public class StudentDAO implements IDAO<StudentDTO> {
 	
+	
+	
+	
+	public String updateDate(int id) throws Exception {
+		String query = "SELECT ModifiedDate FROM Student WHERE IdStudent = ? AND State = 'A'";
+		try(Connection conn = ConnectionDB.connect(); PreparedStatement stmt = conn.prepareStatement(query);){
+			stmt.setInt(1, id);
+			ResultSet rs = stmt.executeQuery();
+			if (rs.next()) return rs.getString("ModifiedDate");
+			return null;
+		}
+	}
+	
 	// método revisado funcional create
     @Override
     public boolean create(StudentDTO st) throws Exception {
@@ -46,18 +59,20 @@ public class StudentDAO implements IDAO<StudentDTO> {
         } 
         return lista;
     }
-// funciona update
-    @Override
-    public boolean update(StudentDTO st) throws Exception {
-        String sql = "UPDATE Student SET Name = ?, LastName = ?, IdCard = ?, Career = ?, Faculty = ?, ModifiedDate = datetime('now','localtime') WHERE IdStudent = ?";
+    
+    
+@Override
+	public boolean update(StudentDTO entity) throws Exception {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	// funciona update
+    public boolean update(int id) throws Exception {
+        String sql = "UPDATE Student SET ModifiedDate = datetime('now','localtime') WHERE IdStudent = ?";
         try (Connection conn = ConnectionDB.connect();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, st.getName());
-            stmt.setString(2, st.getLastName());
-            stmt.setInt(3, st.getIdCard());       
-            stmt.setString(4, st.getCareer());   
-            stmt.setString(5, st.getFaculty());  
-            stmt.setInt(6, st.getIdStudent());
+        	stmt.setInt(1, id);
             return stmt.executeUpdate() > 0;
         } 
     }
