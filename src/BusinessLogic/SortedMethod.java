@@ -36,7 +36,7 @@ public class SortedMethod {
 		}
 	}
 
-	public static void quickSort(int[] array, int left, int right) {
+	public static void quickSort(StudentNode[] array, int left, int right) {
 
 	    if (left < right) {
 
@@ -49,25 +49,25 @@ public class SortedMethod {
 	}
 
 
-	private static int partition(int[] array, int left, int right) {
+	private static int partition(StudentNode[] array, int left, int right) {
 
-	    int pivot = array[right];
+	    int pivot = array[right].getIdStudent();
 
 	    int i = left - 1;
 
 	    for (int j = left; j < right; j++) {
 
-	        if (array[j] <= pivot) {
+	        if (array[j].getIdStudent() <= pivot) {
 
 	            i++;
 
-	            int aux = array[i];
+	            StudentNode aux = array[i];
 	            array[i] = array[j];
 	            array[j] = aux;
 	        }
 	    }
 
-	    int aux = array[i + 1];
+	    StudentNode aux = array[i + 1];
 	    array[i + 1] = array[right];
 	    array[right] = aux;
 

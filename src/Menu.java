@@ -80,7 +80,10 @@ public class Menu {
 			case 7 -> consultGrades();
 			case 8 -> showAverages();
 			case 9 -> IO.println(reports.generalRanking(list, tree));
-			case 10 -> sortStudents();
+			case 10 -> {
+				sortStudents();
+				quickSortStudents();
+			}
 			case 11 -> searchStudentBinary();
 			case 12 -> tree.inOrderPrint(tree.getRoot());
 			case 0 -> {}
@@ -192,6 +195,17 @@ public class Menu {
 		SortedMethod.bubbleSort(array);
 		long end = System.nanoTime();
 		IO.println("Ordenados por bubble sort en " + (end - start) + " ns:");
+		for (int i = 0; i < array.length; i++) {
+			IO.println(array[i].getIdStudent() + " - " + array[i].getName() + " " + array[i].getLastName());
+		}
+	}
+	
+	private void quickSortStudents() {
+		StudentNode[] array = list.toArray();
+		long start = System.nanoTime();
+		SortedMethod.quickSort(array, 0, array.length-1);
+		long end = System.nanoTime();
+		IO.println("Ordenados por Quicksort en " + (end - start) + " ns:");
 		for (int i = 0; i < array.length; i++) {
 			IO.println(array[i].getIdStudent() + " - " + array[i].getName() + " " + array[i].getLastName());
 		}
