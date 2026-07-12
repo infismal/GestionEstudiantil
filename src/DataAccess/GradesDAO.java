@@ -35,7 +35,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 			while (rs.next()) {
 				int idGrade = rs.getInt("IdGrade");
 
-				Float[] mate = {
+				Float[] math = {
 						rs.getFloat("Mate1"),
 						rs.getFloat("Mate2"),
 						rs.getFloat("Mate3"),
@@ -59,7 +59,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 						rs.getFloat("Algebra5")
 				};
 
-				Float[] quimic = {
+				Float[] chemistry = {
 						rs.getFloat("Quimic1"),
 						rs.getFloat("Quimic2"),
 						rs.getFloat("Quimic3"),
@@ -70,10 +70,10 @@ public class GradesDAO implements IDAO<GradesDTO> {
 				GradesDTO sc = new GradesDTO();
 
 				sc.setIdStudent(idGrade);
-				sc.setGradesOfMath(mate);
+				sc.setGradesOfMath(math);
 				sc.setGradesOfPhysic(physic);
 				sc.setGradesOfAlgebra(algebra);
-				sc.setGradesOfQuimic(quimic);
+				sc.setGradesOfChemistry(chemistry);
 
 				list.add(sc);
 			}
@@ -84,20 +84,20 @@ public class GradesDAO implements IDAO<GradesDTO> {
 
 	@Override
 	public boolean create(GradesDTO object) throws Exception {
-		String queryMate = "INSERT INTO Math (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
+		String queryMath = "INSERT INTO Math (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 				+ "VALUES (?,?,?,?,?,?)";
 		String queryPhysic = "INSERT INTO Physic (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 				+ "VALUES (?,?,?,?,?,?)";
 		String queryAlgebra = "INSERT INTO Algebra (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 				+ "VALUES (?,?,?,?,?,?)";
-		String queryQuimic = "INSERT INTO Quimic (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
+		String queryChemistry = "INSERT INTO Quimic (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 				+ "VALUES (?,?,?,?,?,?)";
 
 		try (Connection conn = ConnectionDB.connect()) {
-			insertGrades(conn, queryMate, object.getIdStudent(), object.getGradesOfMath());
+			insertGrades(conn, queryMath, object.getIdStudent(), object.getGradesOfMath());
 			insertGrades(conn, queryPhysic, object.getIdStudent(), object.getGradesOfPhysic());
 			insertGrades(conn, queryAlgebra, object.getIdStudent(), object.getGradesOfAlgebra());
-			insertGrades(conn, queryQuimic, object.getIdStudent(), object.getGradesOfQuimic());
+			insertGrades(conn, queryChemistry, object.getIdStudent(), object.getGradesOfChemistry());
 		}
 
 		return true;
@@ -133,16 +133,16 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	}
 
 	public boolean update(int id, String subject, Float[] grades) throws Exception {
-		String queryMates = "UPDATE Math SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
+		String queryMath = "UPDATE Math SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryPhysic = "UPDATE Physic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryAlgebra = "UPDATE Algebra SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
-		String queryQuimic = "UPDATE Quimic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
+		String queryChemistry = "UPDATE Quimic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		try (Connection conn = ConnectionDB.connect()) {
 			switch (subject) {
-				case "Math" -> updateGrades(conn, queryMates, id, grades);
+				case "Math" -> updateGrades(conn, queryMath, id, grades);
 				case "Physic" -> updateGrades(conn, queryPhysic, id, grades);
 				case "Algebra" -> updateGrades(conn, queryAlgebra, id, grades);
-				case "Quimic" -> updateGrades(conn, queryQuimic, id, grades);
+				case "Quimic" -> updateGrades(conn, queryChemistry, id, grades);
 				default -> throw new IllegalArgumentException("Materia no válida: " + subject);
 			}
 		}
@@ -163,20 +163,20 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	}
 
 	public boolean delete(GradesDTO object, String subject) throws Exception {
-		String queryMates = "UPDATE Math SET State = 'X', ModifiedDate = datetime('now','localtime')"
+		String queryMath = "UPDATE Math SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
 		String queryPhysic = "UPDATE Physic SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
 		String queryAlgebra = "UPDATE Algebra SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
-		String queryQuimic = "UPDATE Quimic SET State = 'X', ModifiedDate = datetime('now','localtime')"
+		String queryChemistry = "UPDATE Quimic SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
 		try (Connection conn = ConnectionDB.connect()) {
 			switch (subject) {
-				case "Math" -> deleteGrades(conn, queryMates, object.getIdStudent());
+				case "Math" -> deleteGrades(conn, queryMath, object.getIdStudent());
 				case "Physic" -> deleteGrades(conn, queryPhysic, object.getIdStudent());
 				case "Algebra" -> deleteGrades(conn, queryAlgebra, object.getIdStudent());
-				case "Quimic" -> deleteGrades(conn, queryQuimic, object.getIdStudent());
+				case "Quimic" -> deleteGrades(conn, queryChemistry, object.getIdStudent());
 				default -> throw new IllegalArgumentException("Materia no válida: " + subject);
 			}
 		}

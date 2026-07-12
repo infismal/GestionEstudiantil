@@ -7,19 +7,19 @@ import DataAccess.StudentDAO;
 
 public class StudentClass {
 
-	private Integer IdStudent;
-	private String Name;
-	private String LastName;
-	private Integer IdCard;
-	private String Career;
-	private String Faculty;
-	private String State;
-	private String CreationDate;
-	private String ModifiedDate;
+	private Integer idStudent;
+	private String name;
+	private String lastName;
+	private Integer idCard;
+	private String career;
+	private String faculty;
+	private String state;
+	private String creationDate;
+	private String modifiedDate;
 	private Float[] gradesOfMath;
 	private Float[] gradesOfPhysic;
 	private Float[] gradesOfAlgebra;
-	private Float[] gradesOfQuimic;
+	private Float[] gradesOfChemistry;
 
 	private GradesDAO gradesDAO;
 	private StudentDAO studentDAO;
@@ -28,83 +28,83 @@ public class StudentClass {
 	private GradesDTO gradesDTO;
 
 	public Integer getIdStudent() {
-		return IdStudent;
+		return idStudent;
 	}
 
 	public void setIdStudent(Integer idStudent) {
-		IdStudent = idStudent;
+		this.idStudent = idStudent;
 	}
 
 	public String getName() {
-		return Name;
+		return name;
 	}
 
 	public void setName(String name) {
-		Name = name;
+		this.name = name;
 	}
 
 	public String getLastName() {
-		return LastName;
+		return lastName;
 	}
 
 	public void setLastName(String lastName) {
-		LastName = lastName;
+		this.lastName = lastName;
 	}
 
 	public Integer getIdCard() {
-		return IdCard;
+		return idCard;
 	}
 
 	public void setIdCard(Integer idCard) {
-		IdCard = idCard;
+		this.idCard = idCard;
 	}
 
 	public String getCareer() {
-		return Career;
+		return career;
 	}
 
 	public void setCareer(String career) {
-		Career = career;
+		this.career = career;
 	}
 
 	public String getFaculty() {
-		return Faculty;
+		return faculty;
 	}
 
 	public void setFaculty(String faculty) {
-		Faculty = faculty;
+		this.faculty = faculty;
 	}
 
 	public String getState() {
-		return State;
+		return state;
 	}
 
 	public void setState(String state) {
-		State = state;
+		this.state = state;
 	}
 
 	public String getCreationDate() {
-		return CreationDate;
+		return creationDate;
 	}
 
 	public void setCreationDate(String creationDate) {
-		CreationDate = creationDate;
+		this.creationDate = creationDate;
 	}
 
 	public String getModifiedDate() {
-		return ModifiedDate;
+		return modifiedDate;
 	}
 
 	public void setModifiedDate(String modifiedDate) {
-		ModifiedDate = modifiedDate;
+		this.modifiedDate = modifiedDate;
 	}
 
 	public Float[] getGradesOfMath() {
 		return gradesOfMath;
 	}
 
-	public void setGradesOfMath(Float[] gradesOfMate) {
-		this.gradesOfMath = gradesOfMate;
+	public void setGradesOfMath(Float[] gradesOfMath) {
+		this.gradesOfMath = gradesOfMath;
 	}
 
 	public Float[] getGradesOfPhysic() {
@@ -123,12 +123,12 @@ public class StudentClass {
 		this.gradesOfAlgebra = gradesOfAlgebra;
 	}
 
-	public Float[] getGradesOfQuimic() {
-		return gradesOfQuimic;
+	public Float[] getGradesOfChemistry() {
+		return gradesOfChemistry;
 	}
 
-	public void setGradesOfQuimic(Float[] gradesOfQuimic) {
-		this.gradesOfQuimic = gradesOfQuimic;
+	public void setGradesOfChemistry(Float[] gradesOfChemistry) {
+		this.gradesOfChemistry = gradesOfChemistry;
 	}
 
 	public GradesDAO getGradesDAO() {
@@ -164,18 +164,18 @@ public class StudentClass {
 	}
 
 	public StudentClass(StudentDTO student, GradesDTO grades) {
-		this.IdStudent = student.getIdStudent();
-		this.Name = student.getName();
-		this.LastName = student.getLastName();
-		this.IdCard = student.getIdCard();
-		this.Career = student.getCareer();
-		this.Faculty = student.getFaculty();
-		this.CreationDate = student.getCreationDate();
-		this.ModifiedDate = student.getModifiedDate();
+		this.idStudent = student.getIdStudent();
+		this.name = student.getName();
+		this.lastName = student.getLastName();
+		this.idCard = student.getIdCard();
+		this.career = student.getCareer();
+		this.faculty = student.getFaculty();
+		this.creationDate = student.getCreationDate();
+		this.modifiedDate = student.getModifiedDate();
 		this.gradesOfMath = grades.getGradesOfMath();
 		this.gradesOfPhysic = grades.getGradesOfPhysic();
 		this.gradesOfAlgebra = grades.getGradesOfAlgebra();
-		this.gradesOfQuimic = grades.getGradesOfQuimic();
+		this.gradesOfChemistry = grades.getGradesOfChemistry();
 		this.studentDAO = new StudentDAO();
 		this.gradesDAO = new GradesDAO();
 		this.studentDTO = student;
@@ -236,7 +236,7 @@ public class StudentClass {
 		sb.append("\nÁlgebra:     ");
 		for (float g : node.getGradesAlgebra()) sb.append(g).append(" ");
 		sb.append("\nQuímica:     ");
-		for (float g : node.getGradesQuimic()) sb.append(g).append(" ");
+		for (float g : node.getGradesChemistry()) sb.append(g).append(" ");
 		return sb.toString();
 	}
 }

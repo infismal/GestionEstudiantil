@@ -2,12 +2,12 @@ package Enumerable;
 
 public enum Faculty {
 
-    CIENCIAS(1, "Ciencias"),
-    CIENCIAS_ADMINISTRATIVAS(2, "Ciencias Administrativas"),
-    CIVIL_Y_AMBIENTAL(3, "Civil y Ambiental"),
-    MECANICA(4, "Mecánica"),
-    QUIMICA(5, "Química"),
-    SISTEMAS(6, "Sistemas");
+    SCIENCES(1, "Ciencias"),
+    ADMINISTRATIVE_SCIENCES(2, "Ciencias Administrativas"),
+    CIVIL_AND_ENVIRONMENTAL(3, "Civil y Ambiental"),
+    MECHANICAL(4, "Mecánica"),
+    CHEMISTRY(5, "Química"),
+    SYSTEMS(6, "Sistemas");
 
     private final int value;
     private final String displayName;

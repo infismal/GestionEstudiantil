@@ -169,8 +169,8 @@ public class Reports {
 			for (float g : node.getGradesAlgebra()) sum += g;
 			count++;
 		}
-		if (node.getGradesQuimic() != null) {
-			for (float g : node.getGradesQuimic()) sum += g;
+		if (node.getGradesChemistry() != null) {
+			for (float g : node.getGradesChemistry()) sum += g;
 			count++;
 		}
 

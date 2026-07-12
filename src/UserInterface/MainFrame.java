@@ -41,11 +41,11 @@ public class MainFrame extends JFrame {
 			JOptionPane.showMessageDialog(this, "Error al cargar datos: " + e.getMessage());
 		}
 
-		JPanel panelBotones = new JPanel();
-		panelBotones.setLayout(new GridLayout(12, 1, 10, 10));
-		panelBotones.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		JPanel buttonsPanel = new JPanel();
+		buttonsPanel.setLayout(new GridLayout(12, 1, 10, 10));
+		buttonsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-		String[] opciones = {
+		String[] options = {
 			"Registrar estudiante",
 			"Mostrar estudiantes",
 			"Buscar estudiante",
@@ -59,14 +59,14 @@ public class MainFrame extends JFrame {
 			"Reportes"
 		};
 
-		for (int i = 0; i < opciones.length; i++) {
+		for (int i = 0; i < options.length; i++) {
 			int index = i + 1;
-			JButton btn = new JButton(opciones[i]);
-			btn.addActionListener(e -> ejecutarOpcion(index));
-			panelBotones.add(btn);
+			JButton btn = new JButton(options[i]);
+			btn.addActionListener(e -> executeOption(index));
+			buttonsPanel.add(btn);
 		}
 
-		add(panelBotones, BorderLayout.CENTER);
+		add(buttonsPanel, BorderLayout.CENTER);
 	}
 
 	private void loadData() throws Exception {
@@ -82,7 +82,7 @@ public class MainFrame extends JFrame {
 	}
 
 	// Seleccionar estudiante de una lista visual
-	private StudentNode seleccionarEstudiante() throws Exception {
+	private StudentNode selectStudent() throws Exception {
 		if (list.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "No hay estudiantes registrados");
 			return null;
@@ -108,68 +108,68 @@ public class MainFrame extends JFrame {
 	}
 
 	// Obtener facultades únicas
-	private String[] getFacultades() {
-		Set<String> facultades = new HashSet<>();
+	private String[] getFaculties() {
+		Set<String> faculties = new HashSet<>();
 		StudentNode aux = list.getTop();
 		while (aux != null) {
-			facultades.add(aux.getFaculty());
+			faculties.add(aux.getFaculty());
 			aux = aux.getNext();
 		}
-		return facultades.toArray(new String[0]);
+		return faculties.toArray(new String[0]);
 	}
 
 	// Obtener carreras únicas
-	private String[] getCarreras() {
-		Set<String> carreras = new HashSet<>();
+	private String[] getCareers() {
+		Set<String> careers = new HashSet<>();
 		StudentNode aux = list.getTop();
 		while (aux != null) {
-			carreras.add(aux.getCareer());
+			careers.add(aux.getCareer());
 			aux = aux.getNext();
 		}
-		return carreras.toArray(new String[0]);
+		return careers.toArray(new String[0]);
 	}
 
 	// Seleccionar facultad de lista
-	private String seleccionarFacultad() throws Exception {
-		String[] facultades = getFacultades();
-		if (facultades.length == 0) {
+	private String selectFaculty() throws Exception {
+		String[] faculties = getFaculties();
+		if (faculties.length == 0) {
 			JOptionPane.showMessageDialog(this, "No hay facultades registradas");
 			return null;
 		}
 		String selected = (String) JOptionPane.showInputDialog(this, "Seleccione facultad:",
-			"Facultad", JOptionPane.QUESTION_MESSAGE, null, facultades, facultades[0]);
+			"Facultad", JOptionPane.QUESTION_MESSAGE, null, faculties, faculties[0]);
 		return selected;
 	}
 
 	// Seleccionar carrera de lista
-	private String seleccionarCarrera() throws Exception {
-		String[] carreras = getCarreras();
-		if (carreras.length == 0) {
+	private String selectCareer() throws Exception {
+		String[] careers = getCareers();
+		if (careers.length == 0) {
 			JOptionPane.showMessageDialog(this, "No hay carreras registradas");
 			return null;
 		}
 		String selected = (String) JOptionPane.showInputDialog(this, "Seleccione carrera:",
-			"Carrera", JOptionPane.QUESTION_MESSAGE, null, carreras, carreras[0]);
+			"Carrera", JOptionPane.QUESTION_MESSAGE, null, careers, careers[0]);
 		return selected;
 	}
 
 	// Obtener facultades y carreras de la EPN
-	private Map<String, String[]> getFacultadesCarrerasEPN() {
-		Map<String, String[]> mapa = new HashMap<>();
-		mapa.put("Ciencias", new String[]{"Economía", "Física", "Matemática", "Matemática Aplicada"});
-		mapa.put("Ciencias Administrativas", new String[]{"Administración de Empresas", "Ingeniería de la Producción"});
-		mapa.put("Geología y Petróleos", new String[]{"Geología", "Petróleos"});
-		mapa.put("Ingeniería Civil y Ambiental", new String[]{"Ingeniería Ambiental", "Ingeniería Civil"});
-		mapa.put("Ingeniería Eléctrica y Electrónica", new String[]{"Electricidad", "Electrónica y Automatización", "Tecnologías de la Información", "Telecomunicaciones"});
-		mapa.put("Ingeniería Mecánica", new String[]{"Materiales", "Mecánica", "Mecatrónica"});
-		mapa.put("Ingeniería Química y Agroindustria", new String[]{"Agroindustria", "Ingeniería Química"});
-		mapa.put("Ingeniería de Sistemas", new String[]{"Computación", "Ciencia de Datos e Inteligencia Artificial", "Software", "Sistemas de Información"});
-		return mapa;
+	private Map<String, String[]> getFacultiesCareersEPN() {
+		Map<String, String[]> map = new HashMap<>();
+		map.put("Ciencias", new String[]{"Economía", "Física", "Matemática", "Matemática Aplicada"});
+		map.put("Ciencias Administrativas", new String[]{"Administración de Empresas", "Ingeniería de la Producción"});
+		map.put("Geología y Petróleos", new String[]{"Geología", "Petróleos"});
+		map.put("Ingeniería Civil y Ambiental", new String[]{"Ingeniería Ambiental", "Ingeniería Civil"});
+		map.put("Ingeniería Eléctrica y Electrónica", new String[]{"Electricidad", "Electrónica y Automatización", "Tecnologías de la Información", "Telecomunicaciones"});
+		map.put("Ingeniería Mecánica", new String[]{"Materiales", "Mecánica", "Mecatrónica"});
+		map.put("Ingeniería Química y Agroindustria", new String[]{"Agroindustria", "Ingeniería Química"});
+		map.put("Ingeniería de Sistemas", new String[]{"Computación", "Ciencia de Datos e Inteligencia Artificial", "Software", "Sistemas de Información"});
+		return map;
 	}
 
 	// Pedir entero de forma segura
-	private int pedirEntero(String mensaje) throws Exception {
-		String input = JOptionPane.showInputDialog(mensaje);
+	private int requestInteger(String message) throws Exception {
+		String input = JOptionPane.showInputDialog(message);
 		if (input == null || input.trim().isEmpty()) {
 			throw new Exception("El campo no puede estar vacío");
 		}
@@ -180,44 +180,44 @@ public class MainFrame extends JFrame {
 		}
 	}
 
-	private void ejecutarOpcion(int opcion) {
+	private void executeOption(int option) {
 		try {
-			switch (opcion) {
-				case 1 -> registrarEstudiante();
-				case 2 -> mostrarEstudiantes();
-				case 3 -> buscarEstudiante();
-				case 4 -> eliminarEstudiante();
-				case 5 -> modificarNota();
-				case 6 -> consultarNotas();
-				case 7 -> calcularPromedio();
-				case 8 -> ordenarEstudiantes();
-				case 9 -> compararBusquedas();
-				case 10 -> mostrarArbol();
-				case 11 -> mostrarReportes();
+			switch (option) {
+				case 1 -> registerStudent();
+				case 2 -> showStudents();
+				case 3 -> searchStudent();
+				case 4 -> deleteStudent();
+				case 5 -> updateGrade();
+				case 6 -> consultGrades();
+				case 7 -> calculateAverage();
+				case 8 -> sortStudents();
+				case 9 -> compareSearches();
+				case 10 -> showTree();
+				case 11 -> showReports();
 			}
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
 		}
 	}
 
-	private void registrarEstudiante() throws Exception {
+	private void registerStudent() throws Exception {
 		JTextField idField = new JTextField();
 		JTextField nameField = new JTextField();
 		JTextField lastNameField = new JTextField();
 		JTextField idCardField = new JTextField();
 
-		Map<String, String[]> facultadesCarreras = getFacultadesCarrerasEPN();
-		String[] facultades = facultadesCarreras.keySet().toArray(new String[0]);
+		Map<String, String[]> facultiesCareers = getFacultiesCareersEPN();
+		String[] faculties = facultiesCareers.keySet().toArray(new String[0]);
 
-		JComboBox<String> facultadCombo = new JComboBox<>(facultades);
-		JComboBox<String> carreraCombo = new JComboBox<>(facultadesCarreras.get(facultades[0]));
+		JComboBox<String> facultyCombo = new JComboBox<>(faculties);
+		JComboBox<String> careerCombo = new JComboBox<>(facultiesCareers.get(faculties[0]));
 
-		facultadCombo.addActionListener(e -> {
-			String facultadSeleccionada = (String) facultadCombo.getSelectedItem();
-			String[] carreras = facultadesCarreras.get(facultadSeleccionada);
-			carreraCombo.removeAllItems();
-			for (String c : carreras) {
-				carreraCombo.addItem(c);
+		facultyCombo.addActionListener(e -> {
+			String selectedFaculty = (String) facultyCombo.getSelectedItem();
+			String[] careers = facultiesCareers.get(selectedFaculty);
+			careerCombo.removeAllItems();
+			for (String c : careers) {
+				careerCombo.addItem(c);
 			}
 		});
 
@@ -226,8 +226,8 @@ public class MainFrame extends JFrame {
 			"Nombre:", nameField,
 			"Apellido:", lastNameField,
 			"Cédula:", idCardField,
-			"Facultad:", facultadCombo,
-			"Carrera:", carreraCombo
+			"Facultad:", facultyCombo,
+			"Carrera:", careerCombo
 		};
 
 		int option = JOptionPane.showConfirmDialog(null, message, "Registrar Estudiante", JOptionPane.OK_CANCEL_OPTION);
@@ -235,8 +235,8 @@ public class MainFrame extends JFrame {
 			int id = Integer.parseInt(idField.getText());
 			int idCard = Integer.parseInt(idCardField.getText());
 
-			String career = carreraCombo.getSelectedItem().toString();
-			String faculty = facultadCombo.getSelectedItem().toString();
+			String career = careerCombo.getSelectedItem().toString();
+			String faculty = facultyCombo.getSelectedItem().toString();
 
 			StudentDTO sDto = new StudentDTO(id, nameField.getText(), lastNameField.getText(), idCard, career, faculty);
 			GradesDTO gDto = new GradesDTO();
@@ -244,7 +244,7 @@ public class MainFrame extends JFrame {
 			gDto.setGradesOfMath(new Float[]{0f, 0f, 0f, 0f, 0f});
 			gDto.setGradesOfPhysic(new Float[]{0f, 0f, 0f, 0f, 0f});
 			gDto.setGradesOfAlgebra(new Float[]{0f, 0f, 0f, 0f, 0f});
-			gDto.setGradesOfQuimic(new Float[]{0f, 0f, 0f, 0f, 0f});
+			gDto.setGradesOfChemistry(new Float[]{0f, 0f, 0f, 0f, 0f});
 
 			StudentClass sc = new StudentClass(sDto, gDto);
 			sc.createStudent(list, tree);
@@ -253,7 +253,7 @@ public class MainFrame extends JFrame {
 		}
 	}
 
-	private void mostrarEstudiantes() throws Exception {
+	private void showStudents() throws Exception {
 		String content = reports.report1(list);
 		JTextArea textArea = new JTextArea(content);
 		textArea.setEditable(false);
@@ -263,22 +263,22 @@ public class MainFrame extends JFrame {
 		JOptionPane.showMessageDialog(this, scrollPane, "Lista de Estudiantes", JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	private void buscarEstudiante() throws Exception {
-		String[] opciones = {"Por facultad", "Por carrera"};
-		int tipo = JOptionPane.showOptionDialog(null, "Seleccione tipo de búsqueda:", "Buscar Estudiante",
-			JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
+	private void searchStudent() throws Exception {
+		String[] options = {"Por facultad", "Por carrera"};
+		int type = JOptionPane.showOptionDialog(null, "Seleccione tipo de búsqueda:", "Buscar Estudiante",
+			JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
-		if (tipo < 0) return;
+		if (type < 0) return;
 
 		Criterion criterion = null;
-		switch (tipo) {
+		switch (type) {
 			case 0 -> {
-				String faculty = seleccionarFacultad();
+				String faculty = selectFaculty();
 				if (faculty == null) return;
 				criterion = new FacultyCriterion(faculty);
 			}
 			case 1 -> {
-				String career = seleccionarCarrera();
+				String career = selectCareer();
 				if (career == null) return;
 				criterion = new ProgramCriterion(career);
 			}
@@ -297,8 +297,8 @@ public class MainFrame extends JFrame {
 		}
 	}
 
-	private void eliminarEstudiante() throws Exception {
-		StudentNode selected = seleccionarEstudiante();
+	private void deleteStudent() throws Exception {
+		StudentNode selected = selectStudent();
 		if (selected == null) return;
 
 		StudentClass sc = new StudentClass();
@@ -307,8 +307,8 @@ public class MainFrame extends JFrame {
 		JOptionPane.showMessageDialog(this, "Estudiante eliminado exitosamente.");
 	}
 
-	private void modificarNota() throws Exception {
-		StudentNode selected = seleccionarEstudiante();
+	private void updateGrade() throws Exception {
+		StudentNode selected = selectStudent();
 		if (selected == null) return;
 
 		TreeNode node = tree.findNode(selected.getIdStudent());
@@ -317,9 +317,9 @@ public class MainFrame extends JFrame {
 			return;
 		}
 
-		String[] materias = {"Matemática", "Física", "Álgebra", "Química"};
+		String[] subjects = {"Matemática", "Física", "Álgebra", "Química"};
 		int subjectOpt = JOptionPane.showOptionDialog(null, "Seleccione materia:", "Modificar Nota",
-			JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, materias, materias[0]);
+			JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, subjects, subjects[0]);
 
 		if (subjectOpt < 0) return;
 
@@ -329,19 +329,19 @@ public class MainFrame extends JFrame {
 			case 0 -> { subject = "Math"; currentGrades = node.getGradesMath(); }
 			case 1 -> { subject = "Physic"; currentGrades = node.getGradesPhysic(); }
 			case 2 -> { subject = "Algebra"; currentGrades = node.getGradesAlgebra(); }
-			default -> { subject = "Quimic"; currentGrades = node.getGradesQuimic(); }
+			default -> { subject = "Quimic"; currentGrades = node.getGradesChemistry(); }
 		}
 
-		String[] notasItems = new String[currentGrades.length];
+		String[] gradeItems = new String[currentGrades.length];
 		for (int i = 0; i < currentGrades.length; i++) {
-			notasItems[i] = "Nota " + (i + 1) + ": " + currentGrades[i];
+			gradeItems[i] = "Nota " + (i + 1) + ": " + currentGrades[i];
 		}
 
-		String selectedNota = (String) JOptionPane.showInputDialog(null, "Seleccione nota a modificar:",
-			"Notas", JOptionPane.QUESTION_MESSAGE, null, notasItems, notasItems[0]);
+		String selectedGrade = (String) JOptionPane.showInputDialog(null, "Seleccione nota a modificar:",
+			"Notas", JOptionPane.QUESTION_MESSAGE, null, gradeItems, gradeItems[0]);
 
-		if (selectedNota == null) return;
-		int gradeIndex = Integer.parseInt(selectedNota.split(":")[0].replace("Nota ", "")) - 1;
+		if (selectedGrade == null) return;
+		int gradeIndex = Integer.parseInt(selectedGrade.split(":")[0].replace("Nota ", "")) - 1;
 
 		String newGradeStr = JOptionPane.showInputDialog("Nueva nota (0.0 - 10.0):");
 		if (newGradeStr == null || newGradeStr.trim().isEmpty()) return;
@@ -365,8 +365,8 @@ public class MainFrame extends JFrame {
 		JOptionPane.showMessageDialog(this, "Nota modificada exitosamente.");
 	}
 
-	private void consultarNotas() throws Exception {
-		StudentNode selected = seleccionarEstudiante();
+	private void consultGrades() throws Exception {
+		StudentNode selected = selectStudent();
 		if (selected == null) return;
 
 		StudentClass sc = new StudentClass();
@@ -378,10 +378,10 @@ public class MainFrame extends JFrame {
 		JOptionPane.showMessageDialog(this, textArea, "Notas del Estudiante", JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	private void calcularPromedio() throws Exception {
-		String[] opciones = {"Promedios individuales", "Mejor promedio", "Peor promedio"};
+	private void calculateAverage() throws Exception {
+		String[] options = {"Promedios individuales", "Mejor promedio", "Peor promedio"};
 		int sub = JOptionPane.showOptionDialog(null, "Seleccione opción:", "Calcular Promedio",
-			JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
+			JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
 		if (sub < 0) return;
 
@@ -398,7 +398,7 @@ public class MainFrame extends JFrame {
 		JOptionPane.showMessageDialog(this, textArea, "Promedios", JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	private void ordenarEstudiantes() throws Exception {
+	private void sortStudents() throws Exception {
 		if (list.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "No hay estudiantes para ordenar");
 			return;
@@ -420,13 +420,13 @@ public class MainFrame extends JFrame {
 		JOptionPane.showMessageDialog(this, textArea, "Estudiantes Ordenados", JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	private void compararBusquedas() throws Exception {
+	private void compareSearches() throws Exception {
 		if (list.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "No hay estudiantes para comparar");
 			return;
 		}
 
-		StudentNode selected = seleccionarEstudiante();
+		StudentNode selected = selectStudent();
 		if (selected == null) return;
 
 		String result = list.compareSearches(selected.getIdStudent());
@@ -437,7 +437,7 @@ public class MainFrame extends JFrame {
 		JOptionPane.showMessageDialog(this, textArea, "Comparación de Búsquedas", JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	private void mostrarArbol() throws Exception {
+	private void showTree() throws Exception {
 		if (tree.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "El árbol está vacío");
 			return;
@@ -465,14 +465,14 @@ public class MainFrame extends JFrame {
 			sb.append("\nÁlgebra: ");
 			for (float g : node.getGradesAlgebra()) sb.append(g).append(" ");
 			sb.append("\nQuímica: ");
-			for (float g : node.getGradesQuimic()) sb.append(g).append(" ");
+			for (float g : node.getGradesChemistry()) sb.append(g).append(" ");
 			sb.append("\n\n");
 			appendInOrder(node.getRight(), sb);
 		}
 	}
 
-	private void mostrarReportes() throws Exception {
-		String[] opciones = {
+	private void showReports() throws Exception {
+		String[] options = {
 			"Listado completo",
 			"Promedios individuales",
 			"Mejor promedio",
@@ -481,7 +481,7 @@ public class MainFrame extends JFrame {
 		};
 
 		int sub = JOptionPane.showOptionDialog(null, "Seleccione reporte:", "Reportes",
-			JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
+			JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
 		if (sub < 0) return;
 
@@ -501,8 +501,8 @@ public class MainFrame extends JFrame {
 		JScrollPane scrollPane = new JScrollPane(textArea);
 		scrollPane.setPreferredSize(new Dimension(500, 400));
 
-		int exportar = JOptionPane.showConfirmDialog(this, scrollPane, "Reporte", JOptionPane.YES_NO_OPTION);
-		if (exportar == JOptionPane.YES_OPTION) {
+		int exportChoice = JOptionPane.showConfirmDialog(this, scrollPane, "Reporte", JOptionPane.YES_NO_OPTION);
+		if (exportChoice == JOptionPane.YES_OPTION) {
 			reports.exportToTxt(content, fileName);
 			JOptionPane.showMessageDialog(this, "Reporte exportado: " + fileName);
 		}

@@ -6,7 +6,7 @@ public class TreeNode {
 	private Float[] gradesMath;
 	private Float[] gradesPhysic;
 	private Float[] gradesAlgebra;
-	private Float[] gradesQuimic;
+	private Float[] gradesChemistry;
 	private TreeNode left;
 	private TreeNode right;
 
@@ -34,12 +34,12 @@ public class TreeNode {
 		this.gradesAlgebra = gradesAlgebra;
 	}
 
-	public Float[] getGradesQuimic() {
-		return gradesQuimic;
+	public Float[] getGradesChemistry() {
+		return gradesChemistry;
 	}
 
-	public void setGradesQuimic(Float[] gradesQuimic) {
-		this.gradesQuimic = gradesQuimic;
+	public void setGradesChemistry(Float[] gradesChemistry) {
+		this.gradesChemistry = gradesChemistry;
 	}
 
 	public int getIdStudent() {
@@ -73,6 +73,6 @@ public class TreeNode {
 		this.gradesMath = sc.getGradesOfMath();
 		this.gradesPhysic = sc.getGradesOfPhysic();
 		this.gradesAlgebra = sc.getGradesOfAlgebra();
-		this.gradesQuimic = sc.getGradesOfQuimic();
+		this.gradesChemistry = sc.getGradesOfChemistry();
 	}
 }

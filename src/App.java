@@ -3,7 +3,7 @@ import javax.swing.SwingUtilities;
 import BusinessLogic.Menu;
 import UserInterface.MainFrame;
 
-public class app {
+public class App {
 
 	public static void main(String[] args) {
 		// Menu menu = new Menu();

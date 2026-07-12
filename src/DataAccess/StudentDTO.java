@@ -3,15 +3,15 @@ package DataAccess;
 public class StudentDTO {
 	
 	// Datos básicos del estudiante
-    private Integer IdStudent	  ;
-    private String 	Name		  ;
-    private String 	LastName	  ;
-    private Integer IdCard		  ;
-    private String 	Career  ;
-    private String 	Faculty		  ;
-    private String  State         ; 
-    private String  CreationDate  ; 
-    private String  ModifiedDate  ;
+    private Integer idStudent;
+    private String name;
+    private String lastName;
+    private Integer idCard;
+    private String career;
+    private String faculty;
+    private String state;
+    private String creationDate;
+    private String modifiedDate;
    
 
 	// Constructor vacío
@@ -20,96 +20,96 @@ public class StudentDTO {
     // Constructor completo
     public StudentDTO(Integer idStudent, String name, String lastName, Integer idCard, String program, String faculty, String state,
 			String creationDate, String modifiedDate) {
-		IdStudent = idStudent;
-		Name = name;
-		LastName = lastName;
-		IdCard = idCard;
-		Career = program;
-		Faculty = faculty;
-		State = state;
-		CreationDate = creationDate;
-		ModifiedDate = modifiedDate;
+		this.idStudent = idStudent;
+		this.name = name;
+		this.lastName = lastName;
+		this.idCard = idCard;
+		this.career = program;
+		this.faculty = faculty;
+		this.state = state;
+		this.creationDate = creationDate;
+		this.modifiedDate = modifiedDate;
 	}
     
     public StudentDTO(Integer idStudent, String name, String lastName, Integer idCard, String program, String faculty) {
-        this.IdStudent = idStudent;
-        this.Name = name;
-        this.LastName = lastName;
-        this.IdCard = idCard;
-        this.Career = program;
-        this.Faculty = faculty;
+        this.idStudent = idStudent;
+        this.name = name;
+        this.lastName = lastName;
+        this.idCard = idCard;
+        this.career = program;
+        this.faculty = faculty;
     }
 
 	public Integer getIdStudent() {
-		return IdStudent;
+		return idStudent;
 	}
 
 	public void setIdStudent(Integer idStudent) {
-		IdStudent = idStudent;
+		this.idStudent = idStudent;
 	}
 
 	public String getName() {
-		return Name;
+		return name;
 	}
 
 	public void setName(String name) {
-		Name = name;
+		this.name = name;
 	}
 
 	public String getLastName() {
-		return LastName;
+		return lastName;
 	}
 
 	public void setLastName(String lastName) {
-		LastName = lastName;
+		this.lastName = lastName;
 	}
 
 	public Integer getIdCard() {
-		return IdCard;
+		return idCard;
 	}
 
 	public void setIdCard(Integer idCard) {
-		IdCard = idCard;
+		this.idCard = idCard;
 	}
 	
 	public String getCareer() {
-		return Career;
+		return career;
 	}
 
 	public void setCareer(String career) {
-		Career = career;
+		this.career = career;
 	}
 
 	public String getFaculty() {
-		return Faculty;
+		return faculty;
 	}
 
 	public void setFaculty(String faculty) {
-		Faculty = faculty;
+		this.faculty = faculty;
 	}
 
 	public String getState() {
-		return State;
+		return state;
 	}
 
 	public void setState(String state) {
-		State = state;
+		this.state = state;
 	}
 
 	public String getCreationDate() {
-		return CreationDate;
+		return creationDate;
 	}
 
 	public void setCreationDate(String creationDate) {
-		CreationDate = creationDate;
+		this.creationDate = creationDate;
 	}
 
 	public String getModifiedDate() {
-		return ModifiedDate;
+		return modifiedDate;
 	}
 
 	public void setModifiedDate(String modifiedDate) {
-		ModifiedDate = modifiedDate;
+		this.modifiedDate = modifiedDate;
 	}
 
 	@Override

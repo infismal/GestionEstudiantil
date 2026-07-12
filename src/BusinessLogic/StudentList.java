@@ -5,11 +5,11 @@ import Criteria.Criterion;
 
 public class StudentList {
 
-	private StudentNode Top, Bottom;
+	private StudentNode top, bottom;
 	private int count;
 
 	public StudentList() {
-		Top = Bottom = null;
+		top = bottom = null;
 		count = 0;
 	}
 
@@ -18,11 +18,11 @@ public class StudentList {
 	}
 
 	public StudentNode getTop() {
-		return Top;
+		return top;
 	}
 
 	public boolean isEmpty() {
-		return Top == null;
+		return top == null;
 	}
 
 	public void insert(StudentClass sc) throws Exception {
@@ -31,12 +31,12 @@ public class StudentList {
 		}
 
 		if (isEmpty()) {
-			Top = Bottom = new StudentNode(sc);
+			top = bottom = new StudentNode(sc);
 			count++;
 			return;
 		}
 
-		Bottom = Bottom.Next = new StudentNode(sc);
+		bottom = bottom.next = new StudentNode(sc);
 		count++;
 	}
 
@@ -49,7 +49,7 @@ public class StudentList {
 			throw new Exception("No hay estudiantes registrados");
 		}
 
-		StudentNode aux = Top;
+		StudentNode aux = top;
 
 		while (aux != null) {
 			if (idCard.equals(aux.getIdStudent())) {
@@ -57,7 +57,7 @@ public class StudentList {
 				return;
 			}
 
-			aux = aux.Next;
+			aux = aux.next;
 		}
 
 		throw new Exception("Estudiante no encontrado");
@@ -69,13 +69,13 @@ public class StudentList {
 		}
 
 		StudentList list = new StudentList();
-		StudentNode aux = Top;
+		StudentNode aux = top;
 
 		while (aux != null) {
 			StudentClass myStudent = aux.getStudentClass();
 			if (myCriterion.conditionIsSatisfied(myStudent))
 				list.insert(myStudent);
-			aux = aux.Next;
+			aux = aux.next;
 		}
 
 		return list;
@@ -88,31 +88,31 @@ public class StudentList {
 		if (isEmpty())
 			throw new Exception("No se encuentra registrado ningún estudiante");
 
-		if (Top.getIdStudent() == id) {
-			if (Top == Bottom) {
-				Top = Bottom = null;
+		if (top.getIdStudent() == id) {
+			if (top == bottom) {
+				top = bottom = null;
 				count = 0;
 				return;
 			}
 
-			Top = Top.Next;
+			top = top.next;
 			count--;
 			return;
 		}
 
-		StudentNode prev = Top, aux = Top.Next;
+		StudentNode prev = top, aux = top.next;
 
 		while (aux != null) {
 			if (aux.getIdStudent() == id) {
-				prev.Next = aux.Next;
+				prev.next = aux.next;
 				count--;
-				if (aux == Bottom)
-					Bottom = prev;
+				if (aux == bottom)
+					bottom = prev;
 
 				return;
 			}
 			prev = aux;
-			aux = aux.Next;
+			aux = aux.next;
 		}
 
 		throw new Exception("El estudiante requerido no se encuentra registrado");
@@ -124,10 +124,10 @@ public class StudentList {
 		}
 
 		StudentNode[] array = new StudentNode[count];
-		StudentNode aux = Top;
+		StudentNode aux = top;
 		for (int i = 0; i < count; i++) {
 			array[i] = aux;
-			aux = aux.Next;
+			aux = aux.next;
 		}
 		return array;
 	}
@@ -190,7 +190,7 @@ public class StudentList {
 			return "Actualmente no hay estudiantes registrados";
 
 		StringBuilder sb = new StringBuilder();
-		StudentNode aux = Top;
+		StudentNode aux = top;
 
 		while (aux != null) {
 			sb.append("-------------------------------\n")
@@ -218,7 +218,7 @@ public class StudentList {
 					.append(aux.getModifiedDate())
 					.append("\n");
 
-			aux = aux.Next;
+			aux = aux.next;
 		}
 
 		return sb.toString();

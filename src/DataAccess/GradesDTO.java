@@ -9,7 +9,7 @@ public class GradesDTO {
     private Float[] gradesOfMath;
     private Float[] gradesOfPhysic;
     private Float[] gradesOfAlgebra;
-    private Float[] gradesOfQuimic;
+    private Float[] gradesOfChemistry;
 
     public GradesDTO() {
     }
@@ -18,12 +18,12 @@ public class GradesDTO {
     	validateGrades(sc.getGradesOfMath());
     	validateGrades(sc.getGradesOfPhysic());
     	validateGrades(sc.getGradesOfAlgebra());
-    	validateGrades(sc.getGradesOfQuimic());
+    	validateGrades(sc.getGradesOfChemistry());
         this.idStudent = sc.getIdStudent();
         this.gradesOfMath = sc.getGradesOfMath();
         this.gradesOfPhysic = sc.getGradesOfPhysic();
         this.gradesOfAlgebra = sc.getGradesOfAlgebra();
-        this.gradesOfQuimic = sc.getGradesOfQuimic();
+        this.gradesOfChemistry = sc.getGradesOfChemistry();
     }
     private void validateGrades(Float[] grades) throws Exception {
         if (grades == null || grades.length != 5) {
@@ -48,8 +48,8 @@ public class GradesDTO {
         return gradesOfMath;
     }
 
-    public void setGradesOfMath(Float[] gradesOfMate) {
-        this.gradesOfMath = gradesOfMate;
+    public void setGradesOfMath(Float[] gradesOfMath) {
+        this.gradesOfMath = gradesOfMath;
     }
 
     public Float[] getGradesOfPhysic() {
@@ -68,21 +68,21 @@ public class GradesDTO {
         this.gradesOfAlgebra = gradesOfAlgebra;
     }
 
-    public Float[] getGradesOfQuimic() {
-        return gradesOfQuimic;
+    public Float[] getGradesOfChemistry() {
+        return gradesOfChemistry;
     }
 
-    public void setGradesOfQuimic(Float[] gradesOfQuimic) {
-        this.gradesOfQuimic = gradesOfQuimic;
+    public void setGradesOfChemistry(Float[] gradesOfChemistry) {
+        this.gradesOfChemistry = gradesOfChemistry;
     }
     
     @Override
     public String toString() {
         return getClass().getName()
         + "\n IdStudent        : " + getIdStudent()
-        + "\n GradesOfMate     : " + Arrays.toString(getGradesOfMath())
+        + "\n GradesOfMath     : " + Arrays.toString(getGradesOfMath())
         + "\n GradesOfPhysic   : " + Arrays.toString(getGradesOfPhysic())
         + "\n GradesOfAlgebra  : " + Arrays.toString(getGradesOfAlgebra())
-        + "\n GradesOfQuimic   : " + Arrays.toString(getGradesOfQuimic());
+        + "\n GradesOfChemistry: " + Arrays.toString(getGradesOfChemistry());
     }
 }

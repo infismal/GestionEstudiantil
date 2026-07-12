@@ -48,37 +48,37 @@ public class GradesTree {
 		return student.getIdStudent();
 	}
 
-	private TreeNode insertRec(TreeNode actual, StudentClass sc) {
-		if (actual == null) {
+	private TreeNode insertRec(TreeNode current, StudentClass sc) {
+		if (current == null) {
 			return new TreeNode(sc);
 		}
 
-		if (sc.getIdStudent() < actual.getIdStudent()) {
-			actual.setLeft(insertRec(actual.getLeft(), sc));
-		} else if (sc.getIdStudent() > actual.getIdStudent()) {
-			actual.setRight(insertRec(actual.getRight(), sc));
+		if (sc.getIdStudent() < current.getIdStudent()) {
+			current.setLeft(insertRec(current.getLeft(), sc));
+		} else if (sc.getIdStudent() > current.getIdStudent()) {
+			current.setRight(insertRec(current.getRight(), sc));
 		}
 
-		return actual;
+		return current;
 	}
 
 	public TreeNode findNode(int idStudent) {
 		return searchRec(root, idStudent);
 	}
 
-	private TreeNode searchRec(TreeNode actual, int wantedIdStudent) {
-		if (actual == null) {
+	private TreeNode searchRec(TreeNode current, int wantedIdStudent) {
+		if (current == null) {
 			return null;
 		}
 
-		if (actual.getIdStudent() == wantedIdStudent) {
-			return actual;
+		if (current.getIdStudent() == wantedIdStudent) {
+			return current;
 		}
 
-		if (wantedIdStudent < actual.getIdStudent()) {
-			return searchRec(actual.getLeft(), wantedIdStudent);
+		if (wantedIdStudent < current.getIdStudent()) {
+			return searchRec(current.getLeft(), wantedIdStudent);
 		} else {
-			return searchRec(actual.getRight(), wantedIdStudent);
+			return searchRec(current.getRight(), wantedIdStudent);
 		}
 	}
 
@@ -89,40 +89,40 @@ public class GradesTree {
 		root = deleteRec(root, id);
 	}
 
-	private TreeNode deleteRec(TreeNode actual, int idStudentToDlt) {
-		if (actual == null) {
+	private TreeNode deleteRec(TreeNode current, int idStudentToDlt) {
+		if (current == null) {
 			return null;
 		}
 
-		if (idStudentToDlt < actual.getIdStudent()) {
-			actual.setLeft(deleteRec(actual.getLeft(), idStudentToDlt));
+		if (idStudentToDlt < current.getIdStudent()) {
+			current.setLeft(deleteRec(current.getLeft(), idStudentToDlt));
 		} else {
-			if (idStudentToDlt > actual.getIdStudent()) {
-				actual.setRight(deleteRec(actual.getRight(), idStudentToDlt));
+			if (idStudentToDlt > current.getIdStudent()) {
+				current.setRight(deleteRec(current.getRight(), idStudentToDlt));
 			} else {
-				if (actual.getLeft() == null && actual.getRight() == null) {
+				if (current.getLeft() == null && current.getRight() == null) {
 					return null;
 				}
 
-				if (actual.getLeft() == null) {
-					return actual.getRight();
+				if (current.getLeft() == null) {
+					return current.getRight();
 				}
 
-				if (actual.getRight() == null) {
-					return actual.getLeft();
+				if (current.getRight() == null) {
+					return current.getLeft();
 				}
 
-				TreeNode lowerNode = getLowerNode(actual.getRight());
-				actual.setIdStudent(lowerNode.getIdStudent());
-				actual.setGradesMath(lowerNode.getGradesMath());
-				actual.setGradesAlgebra(lowerNode.getGradesAlgebra());
-				actual.setGradesPhysic(lowerNode.getGradesPhysic());
-				actual.setGradesQuimic(lowerNode.getGradesQuimic());
-				actual.setRight(deleteRec(actual.getRight(), lowerNode.getIdStudent()));
+				TreeNode lowerNode = getLowerNode(current.getRight());
+				current.setIdStudent(lowerNode.getIdStudent());
+				current.setGradesMath(lowerNode.getGradesMath());
+				current.setGradesAlgebra(lowerNode.getGradesAlgebra());
+				current.setGradesPhysic(lowerNode.getGradesPhysic());
+				current.setGradesChemistry(lowerNode.getGradesChemistry());
+				current.setRight(deleteRec(current.getRight(), lowerNode.getIdStudent()));
 			}
 		}
 
-		return actual;
+		return current;
 	}
 
 	private TreeNode getLowerNode(TreeNode rightSubTree) {
@@ -152,8 +152,8 @@ public class GradesTree {
 			}
 			IO.println();
 			IO.print("Química: ");
-			for (int i = 0; i < node.getGradesQuimic().length; i++) {
-				IO.print(node.getGradesQuimic()[i] + " ");
+			for (int i = 0; i < node.getGradesChemistry().length; i++) {
+				IO.print(node.getGradesChemistry()[i] + " ");
 			}
 			IO.println();
 
@@ -181,7 +181,7 @@ public class GradesTree {
 				grades.add(temp);
 			}
 			case "Quimic" -> {
-				temp = new StudentGrades(node.getGradesQuimic(), node.getIdStudent());
+				temp = new StudentGrades(node.getGradesChemistry(), node.getIdStudent());
 				grades.add(temp);
 			}
 			case "Physic" -> {
@@ -211,7 +211,7 @@ public class GradesTree {
 			case "Math" -> nodeModified.setGradesMath(grades);
 			case "Algebra" -> nodeModified.setGradesAlgebra(grades);
 			case "Physic" -> nodeModified.setGradesPhysic(grades);
-			case "Quimic" -> nodeModified.setGradesQuimic(grades);
+			case "Quimic" -> nodeModified.setGradesChemistry(grades);
 			default -> throw new IllegalArgumentException("No existe la materia: " + subject);
 		}
 	}

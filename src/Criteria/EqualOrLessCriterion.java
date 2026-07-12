@@ -3,11 +3,11 @@ package Criteria;
 import BusinessLogic.StudentClass;
 // import DataAccess.StudentDTO;
 
-public class equalOrLessCriterion implements Criterion {
+public class EqualOrLessCriterion implements Criterion {
 
 	private Integer referenceValue;
 	
-	public equalOrLessCriterion(Integer referenceValue) {
+	public EqualOrLessCriterion(Integer referenceValue) {
 		
 		this.referenceValue = referenceValue;
 	}

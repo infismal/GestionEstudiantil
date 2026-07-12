@@ -2,21 +2,21 @@ package Enumerable;
 
 public enum Program {
 
-    Ing_Computación(1, "Ing. Computación"),
-    Ing_Software(2, "Ing. Software"),
-    Ing_Sistemas(3, "Ing. Sistemas"),
-    Ing_Ciencia_de_Datos(4, "Ing. Ciencia de Datos"),
-    Ing_Quimica(5, "Ing. Química"),
-    Ing_Agroindustria(6, "Ing. Agroindustria"),
-    Ing_Mecanica(7, "Ing. Mecánica"),
-    Ing_Mecatronica(8, "Ing. Mecatrónica"),
-    Ing_Materiales(9, "Ing. Materiales"),
-    Ing_Civil(10, "Ing. Civil"),
-    Ing_Ambiental(11, "Ing. Ambiental"),
-    Matematica(12, "Matemática"),
-    Física(13, "Física"),
-    Economia(14, "Economía"),
-    Administración_de_Empresas(15, "Administración de Empresas");
+    CS_ENGINEERING(1, "Ing. Computación"),
+    SOFTWARE_ENGINEERING(2, "Ing. Software"),
+    SYSTEMS_ENGINEERING(3, "Ing. Sistemas"),
+    DATA_SCIENCE_ENGINEERING(4, "Ing. Ciencia de Datos"),
+    CHEMICAL_ENGINEERING(5, "Ing. Química"),
+    AGROINDUSTRY_ENGINEERING(6, "Ing. Agroindustria"),
+    MECHANICAL_ENGINEERING(7, "Ing. Mecánica"),
+    MECHATRONICS_ENGINEERING(8, "Ing. Mecatrónica"),
+    MATERIAL_ENGINEERING(9, "Ing. Materiales"),
+    CIVIL_ENGINEERING(10, "Ing. Civil"),
+    ENVIRONMENTAL_ENGINEERING(11, "Ing. Ambiental"),
+    MATHEMATICS(12, "Matemática"),
+    PHYSICS(13, "Física"),
+    ECONOMICS(14, "Economía"),
+    BUSINESS_ADMINISTRATION(15, "Administración de Empresas");
 
     private final int value;
     private final String displayName;

@@ -113,7 +113,7 @@ public class Menu {
 		gDto.setGradesOfMath(new Float[] { 0f, 0f, 0f, 0f, 0f });
 		gDto.setGradesOfPhysic(new Float[] { 0f, 0f, 0f, 0f, 0f });
 		gDto.setGradesOfAlgebra(new Float[] { 0f, 0f, 0f, 0f, 0f });
-		gDto.setGradesOfQuimic(new Float[] { 0f, 0f, 0f, 0f, 0f });
+		gDto.setGradesOfChemistry(new Float[] { 0f, 0f, 0f, 0f, 0f });
 
 		StudentClass sc = new StudentClass(sDto, gDto);
 		sc.createStudent(list, tree);
@@ -151,7 +151,7 @@ public class Menu {
 			case 4 -> {
 				IO.print("Código único: ");
 				int id = readInt();
-				criterion = new equalOrLessCriterion(id);
+				criterion = new EqualOrLessCriterion(id);
 			}
 			case 5 -> criterion = buildAndCriteria();
 			default -> {
@@ -217,7 +217,7 @@ public class Menu {
 						IO.println("El código debe ser mayor a 0");
 						continue;
 					}
-					criteria.add(new equalOrLessCriterion(id));
+					criteria.add(new EqualOrLessCriterion(id));
 				}
 				case 0 -> adding = false;
 				default -> IO.println("Opción no válida");
@@ -272,7 +272,7 @@ public class Menu {
 			}
 			case 4 -> {
 				subject = "Quimic";
-				currentGrades = node.getGradesQuimic();
+				currentGrades = node.getGradesChemistry();
 			}
 			default -> {
 				IO.println("Opción no válida.");

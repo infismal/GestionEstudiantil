@@ -3,125 +3,125 @@ package BusinessLogic;
 
 public class StudentNode {
 
-	protected StudentNode Next;
-	 private Integer IdStudent;
-	 private String  Name;
-	 private String  LastName;
-	 private Integer IdCard;
-	 private String  Career;
-	 private String  Faculty;
-	 private String  State; 
-	 private String  CreationDate; 
-	 private String  ModifiedDate;
+	private StudentNode next;
+	private Integer idStudent;
+	private String name;
+	private String lastName;
+	private Integer idCard;
+	private String career;
+	private String faculty;
+	private String state;
+	private String creationDate;
+	private String modifiedDate;
 	 
 
 
 	 public StudentNode getNext() {
-		 return Next;
+		 return next;
 	 }
 
 	 public void setNext(StudentNode next) {
-		 Next = next;
+		 this.next = next;
 	 }
 
 	 public Integer getIdStudent() {
-		 return IdStudent;
+		 return idStudent;
 	 }
 
 	 public void setIdStudent(Integer idStudent) {
-		 IdStudent = idStudent;
+		 this.idStudent = idStudent;
 	 }
 
 	 public String getName() {
-		 return Name;
+		 return name;
 	 }
 
 	 public void setName(String name) {
-		 Name = name;
+		 this.name = name;
 	 }
 
 	 public String getLastName() {
-		 return LastName;
+		 return lastName;
 	 }
 
 	 public void setLastName(String lastName) {
-		 LastName = lastName;
+		 this.lastName = lastName;
 	 }
 
 	 public Integer getIdCard() {
-		 return IdCard;
+		 return idCard;
 	 }
 
 	 public void setIdCard(Integer idCard) {
-		 IdCard = idCard;
+		 this.idCard = idCard;
 	 }
 
 	 public String getCareer() {
-		 return Career;
+		 return career;
 	 }
 
 	 public void setCareer(String career) {
-		 Career = career;
+		 this.career = career;
 	 }
 
 	 public String getFaculty() {
-		 return Faculty;
+		 return faculty;
 	 }
 
 	 public void setFaculty(String faculty) {
-		 Faculty = faculty;
+		 this.faculty = faculty;
 	 }
 
 	 public String getState() {
-		 return State;
+		 return state;
 	 }
 
 	 public void setState(String state) {
-		 State = state;
+		 this.state = state;
 	 }
 
 	 public String getCreationDate() {
-		 return CreationDate;
+		 return creationDate;
 	 }
 
 	 public void setCreationDate(String creationDate) {
-		 CreationDate = creationDate;
+		 this.creationDate = creationDate;
 	 }
 
 	 public String getModifiedDate() {
-		 return ModifiedDate;
+		 return modifiedDate;
 	 }
 
 	 public void setModifiedDate(String modifiedDate) {
-		 ModifiedDate = modifiedDate;
+		 this.modifiedDate = modifiedDate;
 	 }
 
-	public StudentNode(StudentClass Student) {
-		this.Next = null;
-		this.IdStudent = Student.getIdStudent();
-		this.Name = Student.getName();
-		this.LastName = Student.getLastName();
-		this.IdCard = Student.getIdCard();
-		this.Career = Student.getCareer();
-		this.Faculty = Student.getFaculty();
-		this.State = Student.getState();
-		this.CreationDate = Student.getCreationDate();
-		this.ModifiedDate = Student.getModifiedDate();
+	public StudentNode(StudentClass student) {
+		this.next = null;
+		this.idStudent = student.getIdStudent();
+		this.name = student.getName();
+		this.lastName = student.getLastName();
+		this.idCard = student.getIdCard();
+		this.career = student.getCareer();
+		this.faculty = student.getFaculty();
+		this.state = student.getState();
+		this.creationDate = student.getCreationDate();
+		this.modifiedDate = student.getModifiedDate();
 	}
 	
 	protected StudentClass getStudentClass() {
 		
-		StudentClass  myStudent = new StudentClass();
+		StudentClass myStudent = new StudentClass();
 		
-		myStudent.setIdStudent(IdStudent);
-		myStudent.setName(Name);
-		myStudent.setLastName(LastName);
-		myStudent.setIdCard(IdCard);
-		myStudent.setCareer(Career);
-		myStudent.setFaculty(Faculty);
-		myStudent.setState(State);
-		myStudent.setCreationDate(CreationDate);
-		myStudent.setModifiedDate(ModifiedDate);
+		myStudent.setIdStudent(idStudent);
+		myStudent.setName(name);
+		myStudent.setLastName(lastName);
+		myStudent.setIdCard(idCard);
+		myStudent.setCareer(career);
+		myStudent.setFaculty(faculty);
+		myStudent.setState(state);
+		myStudent.setCreationDate(creationDate);
+		myStudent.setModifiedDate(modifiedDate);
 		
 		return myStudent;
 		
