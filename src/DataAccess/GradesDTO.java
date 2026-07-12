@@ -1,7 +1,7 @@
 package DataAccess;
 
 import java.util.Arrays;
-import BusinessLogic.StudentClass;
+
 public class GradesDTO {
 
     private int idStudent;
@@ -14,28 +14,6 @@ public class GradesDTO {
     public GradesDTO() {
     }
 
-    public GradesDTO(StudentClass sc) throws Exception {
-    	validateGrades(sc.getGradesOfMath());
-    	validateGrades(sc.getGradesOfPhysic());
-    	validateGrades(sc.getGradesOfAlgebra());
-    	validateGrades(sc.getGradesOfChemistry());
-        this.idStudent = sc.getIdStudent();
-        this.gradesOfMath = sc.getGradesOfMath();
-        this.gradesOfPhysic = sc.getGradesOfPhysic();
-        this.gradesOfAlgebra = sc.getGradesOfAlgebra();
-        this.gradesOfChemistry = sc.getGradesOfChemistry();
-    }
-    private void validateGrades(Float[] grades) throws Exception {
-        if (grades == null || grades.length != 5) {
-            throw new IllegalArgumentException("Las notas deben tener exactamente 5 valores.");
-        }
-
-        for (Float grade : grades) {
-            if (grade < 0 || grade > 10) {
-                throw new IllegalArgumentException("Las notas deben estar entre 0 y 10.");
-            }
-        }
-    }
     public int getIdStudent() {
         return idStudent;
     }

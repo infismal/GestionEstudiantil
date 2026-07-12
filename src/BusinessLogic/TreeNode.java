@@ -2,7 +2,8 @@ package BusinessLogic;
 
 public class TreeNode {
 
-	private int idStudent;
+	private int id; // cédula, identificador único de negocio (orden BST)
+	private int idStudent; // solo DB FK
 	private Float[] gradesMath;
 	private Float[] gradesPhysic;
 	private Float[] gradesAlgebra;
@@ -42,6 +43,14 @@ public class TreeNode {
 		this.gradesChemistry = gradesChemistry;
 	}
 
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
 	public int getIdStudent() {
 		return idStudent;
 	}
@@ -69,6 +78,7 @@ public class TreeNode {
 	public TreeNode(StudentClass sc) {
 		this.left = null;
 		this.right = null;
+		this.id = sc.getId();
 		this.idStudent = sc.getIdStudent();
 		this.gradesMath = sc.getGradesOfMath();
 		this.gradesPhysic = sc.getGradesOfPhysic();

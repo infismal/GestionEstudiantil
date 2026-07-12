@@ -20,12 +20,12 @@ public class GradesDAO implements IDAO<GradesDTO> {
 				    m.Grade1 AS Mate1, m.Grade2 AS Mate2, m.Grade3 AS Mate3, m.Grade4 AS Mate4, m.Grade5 AS Mate5,
 				    p.Grade1 AS Physic1, p.Grade2 AS Physic2, p.Grade3 AS Physic3, p.Grade4 AS Physic4, p.Grade5 AS Physic5,
 				    a.Grade1 AS Algebra1, a.Grade2 AS Algebra2, a.Grade3 AS Algebra3, a.Grade4 AS Algebra4, a.Grade5 AS Algebra5,
-				    q.Grade1 AS Quimic1, q.Grade2 AS Quimic2, q.Grade3 AS Quimic3, q.Grade4 AS Quimic4, q.Grade5 AS Quimic5
+				    q.Grade1 AS Chem1, q.Grade2 AS Chem2, q.Grade3 AS Chem3, q.Grade4 AS Chem4, q.Grade5 AS Chem5
 
 				FROM Math m
 				INNER JOIN Physic p ON m.IdGrade = p.IdGrade
 				INNER JOIN Algebra a ON m.IdGrade = a.IdGrade
-				INNER JOIN Quimic q ON m.IdGrade = q.IdGrade
+				INNER JOIN Chemistry q ON m.IdGrade = q.IdGrade
 				""";
 
 		try (
@@ -60,11 +60,11 @@ public class GradesDAO implements IDAO<GradesDTO> {
 				};
 
 				Float[] chemistry = {
-						rs.getFloat("Quimic1"),
-						rs.getFloat("Quimic2"),
-						rs.getFloat("Quimic3"),
-						rs.getFloat("Quimic4"),
-						rs.getFloat("Quimic5")
+						rs.getFloat("Chem1"),
+						rs.getFloat("Chem2"),
+						rs.getFloat("Chem3"),
+						rs.getFloat("Chem4"),
+						rs.getFloat("Chem5")
 				};
 
 				GradesDTO sc = new GradesDTO();
@@ -90,7 +90,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 				+ "VALUES (?,?,?,?,?,?)";
 		String queryAlgebra = "INSERT INTO Algebra (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 				+ "VALUES (?,?,?,?,?,?)";
-		String queryChemistry = "INSERT INTO Quimic (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
+		String queryChemistry = "INSERT INTO Chemistry (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 				+ "VALUES (?,?,?,?,?,?)";
 
 		try (Connection conn = ConnectionDB.connect()) {
@@ -126,33 +126,21 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		}
 	}
 
-	@Override
-	public boolean update(GradesDTO entity) throws Exception {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
 	public boolean update(int id, String subject, Float[] grades) throws Exception {
 		String queryMath = "UPDATE Math SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryPhysic = "UPDATE Physic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryAlgebra = "UPDATE Algebra SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
-		String queryChemistry = "UPDATE Quimic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
+		String queryChemistry = "UPDATE Chemistry SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		try (Connection conn = ConnectionDB.connect()) {
 			switch (subject) {
 				case "Math" -> updateGrades(conn, queryMath, id, grades);
 				case "Physic" -> updateGrades(conn, queryPhysic, id, grades);
 				case "Algebra" -> updateGrades(conn, queryAlgebra, id, grades);
-				case "Quimic" -> updateGrades(conn, queryChemistry, id, grades);
+				case "Chemistry" -> updateGrades(conn, queryChemistry, id, grades);
 				default -> throw new IllegalArgumentException("Materia no válida: " + subject);
 			}
 		}
 		return true;
-	}
-
-	@Override
-	public boolean delete(Integer id) throws Exception {
-		// TODO Auto-generated method stub
-		return false;
 	}
 
 	private void deleteGrades(Connection conn, String query, int idStudent) throws Exception {
@@ -162,25 +150,28 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		}
 	}
 
-	public boolean delete(GradesDTO object, String subject) throws Exception {
+	@Override
+	public boolean delete(Integer id) throws Exception {
 		String queryMath = "UPDATE Math SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
 		String queryPhysic = "UPDATE Physic SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
 		String queryAlgebra = "UPDATE Algebra SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
-		String queryChemistry = "UPDATE Quimic SET State = 'X', ModifiedDate = datetime('now','localtime')"
+		String queryChemistry = "UPDATE Chemistry SET State = 'X', ModifiedDate = datetime('now','localtime')"
 				+ " WHERE IdGrade = ?";
 		try (Connection conn = ConnectionDB.connect()) {
-			switch (subject) {
-				case "Math" -> deleteGrades(conn, queryMath, object.getIdStudent());
-				case "Physic" -> deleteGrades(conn, queryPhysic, object.getIdStudent());
-				case "Algebra" -> deleteGrades(conn, queryAlgebra, object.getIdStudent());
-				case "Quimic" -> deleteGrades(conn, queryChemistry, object.getIdStudent());
-				default -> throw new IllegalArgumentException("Materia no válida: " + subject);
-			}
+			deleteGrades(conn, queryMath, id);
+			deleteGrades(conn, queryPhysic, id);
+			deleteGrades(conn, queryAlgebra, id);
+			deleteGrades(conn, queryChemistry, id);
 		}
 		return true;
+	}
+
+	@Override
+	public boolean update(GradesDTO entity) throws Exception {
+		return false;
 	}
 
 }

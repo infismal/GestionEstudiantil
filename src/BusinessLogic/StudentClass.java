@@ -7,10 +7,10 @@ import DataAccess.StudentDAO;
 
 public class StudentClass {
 
-	private Integer idStudent;
+	private Integer idStudent; // solo DB (FK en tablas de notas)
+	private Integer id; // cédula, identificador único de negocio
 	private String name;
 	private String lastName;
-	private Integer idCard;
 	private String career;
 	private String faculty;
 	private String state;
@@ -21,18 +21,20 @@ public class StudentClass {
 	private Float[] gradesOfAlgebra;
 	private Float[] gradesOfChemistry;
 
-	private GradesDAO gradesDAO;
-	private StudentDAO studentDAO;
-
-	private StudentDTO studentDTO;
-	private GradesDTO gradesDTO;
-
 	public Integer getIdStudent() {
 		return idStudent;
 	}
 
 	public void setIdStudent(Integer idStudent) {
 		this.idStudent = idStudent;
+	}
+
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
 	}
 
 	public String getName() {
@@ -49,14 +51,6 @@ public class StudentClass {
 
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
-	}
-
-	public Integer getIdCard() {
-		return idCard;
-	}
-
-	public void setIdCard(Integer idCard) {
-		this.idCard = idCard;
 	}
 
 	public String getCareer() {
@@ -131,43 +125,11 @@ public class StudentClass {
 		this.gradesOfChemistry = gradesOfChemistry;
 	}
 
-	public GradesDAO getGradesDAO() {
-		return gradesDAO;
-	}
-
-	public void setGradesDAO(GradesDAO gradesDAO) {
-		this.gradesDAO = gradesDAO;
-	}
-
-	public StudentDAO getStudentDAO() {
-		return studentDAO;
-	}
-
-	public void setStudentDAO(StudentDAO studentDAO) {
-		this.studentDAO = studentDAO;
-	}
-
-	public StudentDTO getStudentDTO() {
-		return studentDTO;
-	}
-
-	public void setStudentDTO(StudentDTO studentDTO) {
-		this.studentDTO = studentDTO;
-	}
-
-	public GradesDTO getGradesDTO() {
-		return gradesDTO;
-	}
-
-	public void setGradesDTO(GradesDTO gradesDTO) {
-		this.gradesDTO = gradesDTO;
-	}
-
 	public StudentClass(StudentDTO student, GradesDTO grades) {
 		this.idStudent = student.getIdStudent();
+		this.id = student.getId();
 		this.name = student.getName();
 		this.lastName = student.getLastName();
-		this.idCard = student.getIdCard();
 		this.career = student.getCareer();
 		this.faculty = student.getFaculty();
 		this.creationDate = student.getCreationDate();
@@ -176,49 +138,59 @@ public class StudentClass {
 		this.gradesOfPhysic = grades.getGradesOfPhysic();
 		this.gradesOfAlgebra = grades.getGradesOfAlgebra();
 		this.gradesOfChemistry = grades.getGradesOfChemistry();
-		this.studentDAO = new StudentDAO();
-		this.gradesDAO = new GradesDAO();
-		this.studentDTO = student;
-		this.gradesDTO = grades;
 	}
 
 	public StudentClass() {
-		this.studentDAO = new StudentDAO();
-		this.gradesDAO = new GradesDAO();
 	}
 
 	public void createStudent(StudentList list, GradesTree grades) throws Exception {
+		StudentDAO studentDAO = new StudentDAO();
+		GradesDAO gradesDAO = new GradesDAO();
+
+		// Crear estudiante en la DB y obtener el idStudent generado
+		int generatedIdStudent = studentDAO.createStudent(id, name, lastName, career, faculty);
+		this.idStudent = generatedIdStudent;
+
+		// Insertar en estructuras en memoria
 		list.insert(this);
-		grades.insertNodeFromUser(this);
-		studentDAO.create(studentDTO);
-		gradesDAO.create(gradesDTO);
+		grades.insertNodeFromDB(this);
+
+		// Crear notas en la DB usando el idStudent generado como FK
+		GradesDTO gDto = new GradesDTO();
+		gDto.setIdStudent(generatedIdStudent);
+		gDto.setGradesOfMath(gradesOfMath);
+		gDto.setGradesOfPhysic(gradesOfPhysic);
+		gDto.setGradesOfAlgebra(gradesOfAlgebra);
+		gDto.setGradesOfChemistry(gradesOfChemistry);
+		gradesDAO.create(gDto);
 	}
 
 	public void deleteStudent(int id, StudentList list, GradesTree grades) throws Exception {
+		StudentDAO studentDAO = new StudentDAO();
+		GradesDAO gradesDAO = new GradesDAO();
+		GradesTree gradesTree = new GradesTree();
+
+		TreeNode node = gradesTree.findNode(id);
+		int dbId = (node != null) ? node.getIdStudent() : id;
+
 		list.delete(id);
 		grades.deleteNode(id);
-		studentDAO.delete(id);
-		gradesDAO.delete(id);
-	}
-
-	public void updateStudent(StudentList list, GradesTree grades, int id, String subject, Float[] subjectGrades)
-			throws Exception {
-		studentDAO.update(id);
-		String newDate = studentDAO.updateDate(id);
-		IO.println(newDate);
-		gradesDAO.update(id, subject, subjectGrades);
-		list.updateStudent(id, newDate);
-		grades.update(id, subjectGrades, subject);
+		studentDAO.delete(dbId);
+		gradesDAO.delete(dbId);
 	}
 
 	public void updateGrades(int id, String subject, Float[] newGrades, StudentList list, GradesTree tree)
 			throws Exception {
+		StudentDAO studentDAO = new StudentDAO();
+		GradesDAO gradesDAO = new GradesDAO();
+
 		TreeNode node = tree.findNode(id);
 		if (node == null) throw new Exception("Estudiante no encontrado");
 
-		studentDAO.update(id);
-		String newDate = studentDAO.updateDate(id);
-		gradesDAO.update(id, subject, newGrades);
+		int dbId = node.getIdStudent();
+		studentDAO.update(dbId);
+		String newDate = studentDAO.updateDate(dbId);
+		gradesDAO.update(dbId, subject, newGrades);
 		list.updateStudent(id, newDate);
 		tree.update(id, newGrades, subject);
 	}
@@ -229,13 +201,13 @@ public class StudentClass {
 
 		StringBuilder sb = new StringBuilder();
 		sb.append("Notas del estudiante ID: ").append(id).append("\n");
-		sb.append("Matemática:  ");
+		sb.append("Matematica:  ");
 		for (float g : node.getGradesMath()) sb.append(g).append(" ");
-		sb.append("\nFísica:      ");
+		sb.append("\nFisica:      ");
 		for (float g : node.getGradesPhysic()) sb.append(g).append(" ");
-		sb.append("\nÁlgebra:     ");
+		sb.append("\nAlgebra:     ");
 		for (float g : node.getGradesAlgebra()) sb.append(g).append(" ");
-		sb.append("\nQuímica:     ");
+		sb.append("\nQuimica:     ");
 		for (float g : node.getGradesChemistry()) sb.append(g).append(" ");
 		return sb.toString();
 	}

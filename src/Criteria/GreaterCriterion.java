@@ -16,7 +16,7 @@ public class GreaterCriterion implements Criterion {
 	@Override
 	public boolean conditionIsSatisfied(StudentClass myStudent) {
 		
-		return myStudent.getIdCard().compareTo(referenceValue) > 0;
+		return myStudent.getId().compareTo(referenceValue) > 0;
 	}
 	
 }

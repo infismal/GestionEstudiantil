@@ -26,9 +26,9 @@ public class Reports {
 		StudentNode aux = list.getTop();
 
 		while (aux != null) {
-			TreeNode node = tree.findNode(aux.getIdStudent());
+			TreeNode node = tree.findNode(aux.getId());
 			float avg = calculateAverage(node);
-			sb.append(aux.getIdStudent()).append(" - ")
+			sb.append(aux.getId()).append(" - ")
 			  .append(aux.getName()).append(" ").append(aux.getLastName())
 			  .append(" | Promedio: ").append(String.format("%.2f", avg)).append("\n");
 			aux = aux.getNext();
@@ -51,12 +51,12 @@ public class Reports {
 		int bestId = 0;
 
 		while (aux != null) {
-			TreeNode node = tree.findNode(aux.getIdStudent());
+			TreeNode node = tree.findNode(aux.getId());
 			float avg = calculateAverage(node);
 			if (avg > bestAvg) {
 				bestAvg = avg;
 				bestName = aux.getName() + " " + aux.getLastName();
-				bestId = aux.getIdStudent();
+				bestId = aux.getId();
 			}
 			aux = aux.getNext();
 		}
@@ -84,12 +84,12 @@ public class Reports {
 		int worstId = 0;
 
 		while (aux != null) {
-			TreeNode node = tree.findNode(aux.getIdStudent());
+			TreeNode node = tree.findNode(aux.getId());
 			float avg = calculateAverage(node);
 			if (avg < worstAvg) {
 				worstAvg = avg;
 				worstName = aux.getName() + " " + aux.getLastName();
-				worstId = aux.getIdStudent();
+				worstId = aux.getId();
 			}
 			aux = aux.getNext();
 		}
@@ -115,8 +115,8 @@ public class Reports {
 
 		for (int i = 0; i < array.length - 1; i++) {
 			for (int j = 0; j < array.length - i - 1; j++) {
-				TreeNode nodeA = tree.findNode(array[j].getIdStudent());
-				TreeNode nodeB = tree.findNode(array[j + 1].getIdStudent());
+				TreeNode nodeA = tree.findNode(array[j].getId());
+				TreeNode nodeB = tree.findNode(array[j + 1].getId());
 				if (calculateAverage(nodeA) < calculateAverage(nodeB)) {
 					StudentNode temp = array[j];
 					array[j] = array[j + 1];
@@ -128,9 +128,9 @@ public class Reports {
 		StringBuilder sb = new StringBuilder();
 		sb.append("=== RANKING GENERAL ===\n\n");
 		for (int i = 0; i < array.length; i++) {
-			TreeNode node = tree.findNode(array[i].getIdStudent());
+			TreeNode node = tree.findNode(array[i].getId());
 			sb.append(i + 1).append(". ")
-			  .append(array[i].getIdStudent()).append(" - ")
+			  .append(array[i].getId()).append(" - ")
 			  .append(array[i].getName()).append(" ").append(array[i].getLastName())
 			  .append(" | Promedio: ").append(String.format("%.2f", calculateAverage(node))).append("\n");
 		}

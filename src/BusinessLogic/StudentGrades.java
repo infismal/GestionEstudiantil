@@ -2,24 +2,27 @@ package BusinessLogic;
 
 public class StudentGrades {
 
-	
 	private Float[] grades;
-	private int idStudent;
+	private int id;
+
 	public Float[] getGrades() {
 		return grades;
 	}
+
 	public void setGrades(Float[] grades) {
 		this.grades = grades;
 	}
-	public int getIdStudent() {
-		return idStudent;
+
+	public int getId() {
+		return id;
 	}
-	public void setIdStudent(int idStudent) {
-		this.idStudent = idStudent;
+
+	public void setId(int id) {
+		this.id = id;
 	}
-	
+
 	public StudentGrades(Float[] grades, int id) {
 		this.grades = grades;
-		this.idStudent = id;
+		this.id = id;
 	}
 }

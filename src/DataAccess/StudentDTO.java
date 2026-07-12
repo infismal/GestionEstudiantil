@@ -1,43 +1,40 @@
 package DataAccess;
 
 public class StudentDTO {
-	
-	// Datos básicos del estudiante
+
+	// IdStudent es solo para la DB (auto-increment), id es la cédula (único en lógica)
     private Integer idStudent;
+    private Integer id;
     private String name;
     private String lastName;
-    private Integer idCard;
     private String career;
     private String faculty;
     private String state;
     private String creationDate;
     private String modifiedDate;
-   
 
-	// Constructor vacío
     public StudentDTO() {}
 
-    // Constructor completo
-    public StudentDTO(Integer idStudent, String name, String lastName, Integer idCard, String program, String faculty, String state,
-			String creationDate, String modifiedDate) {
-		this.idStudent = idStudent;
-		this.name = name;
-		this.lastName = lastName;
-		this.idCard = idCard;
-		this.career = program;
-		this.faculty = faculty;
-		this.state = state;
-		this.creationDate = creationDate;
-		this.modifiedDate = modifiedDate;
-	}
-    
-    public StudentDTO(Integer idStudent, String name, String lastName, Integer idCard, String program, String faculty) {
+    public StudentDTO(Integer idStudent, Integer id, String name, String lastName, String career, String faculty) {
         this.idStudent = idStudent;
+        this.id = id;
         this.name = name;
         this.lastName = lastName;
-        this.idCard = idCard;
-        this.career = program;
+        this.career = career;
         this.faculty = faculty;
+    }
+
+    public StudentDTO(Integer idStudent, Integer id, String name, String lastName, String career, String faculty,
+            String state, String creationDate, String modifiedDate) {
+        this.idStudent = idStudent;
+        this.id = id;
+        this.name = name;
+        this.lastName = lastName;
+        this.career = career;
+        this.faculty = faculty;
+        this.state = state;
+        this.creationDate = creationDate;
+        this.modifiedDate = modifiedDate;
     }
 
 	public Integer getIdStudent() {
@@ -46,6 +43,14 @@ public class StudentDTO {
 
 	public void setIdStudent(Integer idStudent) {
 		this.idStudent = idStudent;
+	}
+
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
 	}
 
 	public String getName() {
@@ -64,14 +69,6 @@ public class StudentDTO {
 		this.lastName = lastName;
 	}
 
-	public Integer getIdCard() {
-		return idCard;
-	}
-
-	public void setIdCard(Integer idCard) {
-		this.idCard = idCard;
-	}
-	
 	public String getCareer() {
 		return career;
 	}
@@ -115,15 +112,14 @@ public class StudentDTO {
 	@Override
     public String toString() {
         return getClass().getName()
-        + "\n IdStudent		: "+ getIdStudent        () 
-        + "\n Name        : "+ getName          ()
-        + "\n LastName      : "+ getLastName        ()
-        + "\n IdCard        : "+ getIdCard          ()
-        + "\n Program        : "+ getCareer()
-        + "\n Faculty        : "+ getFaculty()
-        + "\n State        : "+ getState          ()
-        + "\n CreationDate : "+ getCreationDate   ()
-        + "\n ModifiedDate : "+ getModifiedDate   ();
+        + "\n Id          : " + getId()
+        + "\n Name        : " + getName()
+        + "\n LastName    : " + getLastName()
+        + "\n Career      : " + getCareer()
+        + "\n Faculty     : " + getFaculty()
+        + "\n State       : " + getState()
+        + "\n CreationDate: " + getCreationDate()
+        + "\n ModifiedDate: " + getModifiedDate();
     }
 
 }

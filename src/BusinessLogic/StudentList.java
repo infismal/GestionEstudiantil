@@ -1,6 +1,5 @@
 package BusinessLogic;
 
-import DataAccess.StudentDTO;
 import Criteria.Criterion;
 
 public class StudentList {
@@ -36,13 +35,14 @@ public class StudentList {
 			return;
 		}
 
-		bottom = bottom.next = new StudentNode(sc);
+		bottom.setNext(new StudentNode(sc));
+		bottom = bottom.getNext();
 		count++;
 	}
 
-	public void updateStudent(Integer idCard, String date) throws Exception {
-		if (idCard == null || date == null) {
-			throw new IllegalArgumentException("Datos inválidos");
+	public void updateStudent(Integer id, String date) throws Exception {
+		if (id == null || date == null) {
+			throw new IllegalArgumentException("Datos invalidos");
 		}
 
 		if (isEmpty()) {
@@ -52,12 +52,12 @@ public class StudentList {
 		StudentNode aux = top;
 
 		while (aux != null) {
-			if (idCard.equals(aux.getIdStudent())) {
+			if (id.equals(aux.getId())) {
 				aux.setModifiedDate(date);
 				return;
 			}
 
-			aux = aux.next;
+			aux = aux.getNext();
 		}
 
 		throw new Exception("Estudiante no encontrado");
@@ -75,7 +75,7 @@ public class StudentList {
 			StudentClass myStudent = aux.getStudentClass();
 			if (myCriterion.conditionIsSatisfied(myStudent))
 				list.insert(myStudent);
-			aux = aux.next;
+			aux = aux.getNext();
 		}
 
 		return list;
@@ -83,28 +83,28 @@ public class StudentList {
 
 	public void delete(Integer id) throws Exception {
 		if (id == null)
-			throw new IllegalArgumentException("La cédula no puede ser nula.");
+			throw new IllegalArgumentException("La cedula no puede ser nula.");
 
 		if (isEmpty())
-			throw new Exception("No se encuentra registrado ningún estudiante");
+			throw new Exception("No se encuentra registrado ningun estudiante");
 
-		if (top.getIdStudent() == id) {
+		if (top.getId().equals(id)) {
 			if (top == bottom) {
 				top = bottom = null;
 				count = 0;
 				return;
 			}
 
-			top = top.next;
+			top = top.getNext();
 			count--;
 			return;
 		}
 
-		StudentNode prev = top, aux = top.next;
+		StudentNode prev = top, aux = top.getNext();
 
 		while (aux != null) {
-			if (aux.getIdStudent() == id) {
-				prev.next = aux.next;
+			if (aux.getId().equals(id)) {
+				prev.setNext(aux.getNext());
 				count--;
 				if (aux == bottom)
 					bottom = prev;
@@ -112,7 +112,7 @@ public class StudentList {
 				return;
 			}
 			prev = aux;
-			aux = aux.next;
+			aux = aux.getNext();
 		}
 
 		throw new Exception("El estudiante requerido no se encuentra registrado");
@@ -127,7 +127,7 @@ public class StudentList {
 		StudentNode aux = top;
 		for (int i = 0; i < count; i++) {
 			array[i] = aux;
-			aux = aux.next;
+			aux = aux.getNext();
 		}
 		return array;
 	}
@@ -143,9 +143,9 @@ public class StudentList {
 		int left = 0, right = array.length - 1;
 		while (left <= right) {
 			int mid = left + (right - left) / 2;
-			if (array[mid].getIdStudent() == id)
+			if (array[mid].getId() == id)
 				return array[mid];
-			if (array[mid].getIdStudent() < id)
+			if (array[mid].getId() < id)
 				left = mid + 1;
 			else
 				right = mid - 1;
@@ -163,7 +163,8 @@ public class StudentList {
 
 		startLinear = System.nanoTime();
 		for (int i = 0; i < array.length; i++) {
-			if (array[i].getIdStudent() == id) break;
+			if (array[i].getId() == id)
+				break;
 		}
 		endLinear = System.nanoTime();
 
@@ -175,11 +176,11 @@ public class StudentList {
 		long timeBinary = endBinary - startBinary;
 
 		StringBuilder sb = new StringBuilder();
-		sb.append("=== Comparación de búsquedas para ID: ").append(id).append(" ===\n");
+		sb.append("=== Comparacion de busquedas para ID: ").append(id).append(" ===\n");
 		sb.append("Lineal:  ").append(timeLinear).append(" ns\n");
 		sb.append("Binaria: ").append(timeBinary).append(" ns\n");
 		if (timeBinary > 0)
-			sb.append("La binaria fue ").append(timeLinear / timeBinary).append("x más rápida");
+			sb.append("La binaria fue ").append(timeLinear / timeBinary).append("x mas rapida");
 
 		return sb.toString();
 	}
@@ -205,20 +206,17 @@ public class StudentList {
 					.append("Carrera:\t")
 					.append(aux.getCareer())
 					.append("\n")
-					.append("Código Único del Estudiante:\t")
-					.append(aux.getIdStudent())
+					.append("ID del Estudiante:\t")
+					.append(aux.getId())
 					.append("\n")
-					.append("Num de Cédula del Estudiante:\t")
-					.append(aux.getIdCard())
-					.append("\n")
-					.append("Fecha de Creación: ")
+					.append("Fecha de Creacion: ")
 					.append(aux.getCreationDate())
 					.append("\n")
-					.append("Fecha de Modificación: ")
+					.append("Fecha de Modificacion: ")
 					.append(aux.getModifiedDate())
 					.append("\n");
 
-			aux = aux.next;
+			aux = aux.getNext();
 		}
 
 		return sb.toString();

@@ -15,7 +15,7 @@ public class Averages {
 		StudentNode aux = list.getTop();
 
 		while (aux != null) {
-			TreeNode node = tree.findNode(aux.getIdStudent());
+			TreeNode node = tree.findNode(aux.getId());
 			float avg = calculateAverage(node);
 			sb.append(aux.getName()).append(" ").append(aux.getLastName())
 			  .append(" | Promedio: ").append(avg).append("\n");
@@ -37,7 +37,7 @@ public class Averages {
 		float bestAvg = -1;
 
 		while (aux != null) {
-			TreeNode node = tree.findNode(aux.getIdStudent());
+			TreeNode node = tree.findNode(aux.getId());
 			float avg = calculateAverage(node);
 			if (avg > bestAvg) bestAvg = avg;
 			aux = aux.getNext();
@@ -47,7 +47,7 @@ public class Averages {
 		sb.append("Mejor promedio: ").append(bestAvg).append("\n");
 		aux = list.getTop();
 		while (aux != null) {
-			TreeNode node = tree.findNode(aux.getIdStudent());
+			TreeNode node = tree.findNode(aux.getId());
 			float avg = calculateAverage(node);
 			if (avg == bestAvg) {
 				sb.append("- ").append(aux.getName()).append(" ").append(aux.getLastName()).append("\n");
@@ -70,7 +70,7 @@ public class Averages {
 		float worstAvg = 999;
 
 		while (aux != null) {
-			TreeNode node = tree.findNode(aux.getIdStudent());
+			TreeNode node = tree.findNode(aux.getId());
 			float avg = calculateAverage(node);
 			if (avg < worstAvg) worstAvg = avg;
 			aux = aux.getNext();
@@ -80,7 +80,7 @@ public class Averages {
 		sb.append("Peor promedio: ").append(worstAvg).append("\n");
 		aux = list.getTop();
 		while (aux != null) {
-			TreeNode node = tree.findNode(aux.getIdStudent());
+			TreeNode node = tree.findNode(aux.getId());
 			float avg = calculateAverage(node);
 			if (avg == worstAvg) {
 				sb.append("- ").append(aux.getName()).append(" ").append(aux.getLastName()).append("\n");

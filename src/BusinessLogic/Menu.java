@@ -94,22 +94,19 @@ public class Menu {
 	}
 
 	private void registerStudent() throws Exception {
-		IO.print("ID del estudiante: ");
+		IO.print("Cedula del estudiante: ");
 		int id = readInt();
 		IO.print("Nombre: ");
 		String name = scanner.nextLine();
 		IO.print("Apellido: ");
 		String lastName = scanner.nextLine();
-		IO.print("Cédula: ");
-		int idCard = readInt();
 		IO.print("Carrera: ");
 		String career = scanner.nextLine();
 		IO.print("Facultad: ");
 		String faculty = scanner.nextLine();
 
-		StudentDTO sDto = new StudentDTO(id, name, lastName, idCard, career, faculty);
+		StudentDTO sDto = new StudentDTO(0, id, name, lastName, career, faculty);
 		GradesDTO gDto = new GradesDTO();
-		gDto.setIdStudent(id);
 		gDto.setGradesOfMath(new Float[] { 0f, 0f, 0f, 0f, 0f });
 		gDto.setGradesOfPhysic(new Float[] { 0f, 0f, 0f, 0f, 0f });
 		gDto.setGradesOfAlgebra(new Float[] { 0f, 0f, 0f, 0f, 0f });
@@ -271,7 +268,7 @@ public class Menu {
 				currentGrades = node.getGradesAlgebra();
 			}
 			case 4 -> {
-				subject = "Quimic";
+				subject = "Chemistry";
 				currentGrades = node.getGradesChemistry();
 			}
 			default -> {
@@ -342,7 +339,7 @@ public class Menu {
 		long end = System.nanoTime();
 		IO.println("Ordenados por bubble sort en " + (end - start) + " ns:");
 		for (int i = 0; i < array.length; i++) {
-			IO.println(array[i].getIdStudent() + " - " + array[i].getName() + " " + array[i].getLastName());
+			IO.println(array[i].getId() + " - " + array[i].getName() + " " + array[i].getLastName());
 		}
 	}
 

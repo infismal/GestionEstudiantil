@@ -15,7 +15,7 @@ public class EqualOrLessCriterion implements Criterion {
 	@Override
 	public boolean conditionIsSatisfied(StudentClass myStudent) {
 		
-		return myStudent.getIdCard().equals(referenceValue) || myStudent.getIdCard().compareTo(referenceValue) < 0;
+		return myStudent.getId().equals(referenceValue) || myStudent.getId().compareTo(referenceValue) < 0;
 	}
 
 }
