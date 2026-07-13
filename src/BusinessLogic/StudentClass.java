@@ -187,7 +187,7 @@ public class StudentClass {
 		TreeNode node = tree.findNode(id);
 		if (node == null) throw new Exception("Estudiante no encontrado");
 
-		int dbId = node.getIdStudent();
+		int dbId = node.getId();
 		studentDAO.update(dbId);
 		String newDate = studentDAO.updateDate(dbId);
 		gradesDAO.update(dbId, subject, newGrades);

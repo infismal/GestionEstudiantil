@@ -41,8 +41,11 @@ public class StudentList {
 	}
 
 	public void updateStudent(Integer id, String date) throws Exception {
-		if (id == null || date == null) {
-			throw new IllegalArgumentException("Datos invalidos");
+		if (id == null) {
+			throw new IllegalArgumentException("ID INVALIDO");
+		}
+		else if(date == null){
+			throw new IllegalArgumentException("FECHA INVALIDA");
 		}
 
 		if (isEmpty()) {

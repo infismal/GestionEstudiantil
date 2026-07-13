@@ -66,19 +66,18 @@ public class StudentDAO implements IDAO<StudentDTO> {
 	}
 
 	public String updateDate(int id) throws Exception {
-		String query = "SELECT ModifiedDate FROM Student WHERE IdStudent = ? AND State = 'A'";
+		String query = "SELECT ModifiedDate FROM Student WHERE IdCard = ? AND State = 'A'";
 		try (Connection conn = ConnectionDB.connect();
 			 PreparedStatement stmt = conn.prepareStatement(query)) {
 			stmt.setInt(1, id);
 			try (ResultSet rs = stmt.executeQuery()) {
-				if (rs.next()) return rs.getString("ModifiedDate");
-				return null;
+				return rs.getString("ModifiedDate");
 			}
 		}
 	}
 
 	public boolean update(int id) throws Exception {
-		String sql = "UPDATE Student SET ModifiedDate = datetime('now','localtime') WHERE IdStudent = ?";
+		String sql = "UPDATE Student SET ModifiedDate = datetime('now','localtime') WHERE IdCard = ?";
 		try (Connection conn = ConnectionDB.connect();
 			 PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setInt(1, id);
@@ -88,7 +87,7 @@ public class StudentDAO implements IDAO<StudentDTO> {
 
 	@Override
 	public boolean delete(Integer id) throws Exception {
-		String sql = "UPDATE Student SET State = 'X', ModifiedDate = datetime('now','localtime') WHERE IdStudent = ?";
+		String sql = "UPDATE Student SET State = 'X', ModifiedDate = datetime('now','localtime') WHERE IdCard = ?";
 		try (Connection conn = ConnectionDB.connect();
 			 PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setInt(1, id);

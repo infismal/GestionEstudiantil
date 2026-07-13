@@ -152,13 +152,13 @@ public class GradesDAO implements IDAO<GradesDTO> {
 
 	@Override
 	public boolean delete(Integer id) throws Exception {
-		String queryMath = "UPDATE Math SET State = 'X', ModifiedDate = datetime('now','localtime')"
+		String queryMath = "UPDATE Math SET State = 'X'"
 				+ " WHERE IdGrade = ?";
-		String queryPhysic = "UPDATE Physic SET State = 'X', ModifiedDate = datetime('now','localtime')"
+		String queryPhysic = "UPDATE Physic SET State = 'X'"
 				+ " WHERE IdGrade = ?";
-		String queryAlgebra = "UPDATE Algebra SET State = 'X', ModifiedDate = datetime('now','localtime')"
+		String queryAlgebra = "UPDATE Algebra SET State = 'X'"
 				+ " WHERE IdGrade = ?";
-		String queryChemistry = "UPDATE Chemistry SET State = 'X', ModifiedDate = datetime('now','localtime')"
+		String queryChemistry = "UPDATE Chemistry SET State = 'X'"
 				+ " WHERE IdGrade = ?";
 		try (Connection conn = ConnectionDB.connect()) {
 			deleteGrades(conn, queryMath, id);

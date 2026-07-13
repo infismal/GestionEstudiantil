@@ -1,6 +1,7 @@
 import javax.swing.SwingUtilities;
 
 import BusinessLogic.Menu;
+import DataAccess.StudentDAO;
 import UserInterface.MainFrame;
 
 public class App {
@@ -12,6 +13,5 @@ public class App {
 			MainFrame frame = new MainFrame();
 			frame.setVisible(true);
 		});
-
 	}
 }
