@@ -2,14 +2,14 @@ package BusinessLogic;
 
 public class StudentGrades {
 
-	private Float[] grades;
+	private Double[] grades;
 	private int id;
 
-	public Float[] getGrades() {
+	public Double[] getGrades() {
 		return grades;
 	}
 
-	public void setGrades(Float[] grades) {
+	public void setGrades(Double[] grades) {
 		this.grades = grades;
 	}
 
@@ -21,7 +21,7 @@ public class StudentGrades {
 		this.id = id;
 	}
 
-	public StudentGrades(Float[] grades, int id) {
+	public StudentGrades(Double[] grades, int id) {
 		this.grades = grades;
 		this.id = id;
 	}

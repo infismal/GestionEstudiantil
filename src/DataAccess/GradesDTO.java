@@ -6,10 +6,10 @@ public class GradesDTO {
 
     private int idStudent;
 
-    private Float[] gradesOfMath;
-    private Float[] gradesOfPhysic;
-    private Float[] gradesOfAlgebra;
-    private Float[] gradesOfChemistry;
+    private Double[] gradesOfMath;
+    private Double[] gradesOfPhysic;
+    private Double[] gradesOfAlgebra;
+    private Double[] gradesOfChemistry;
 
     public GradesDTO() {
     }
@@ -22,35 +22,35 @@ public class GradesDTO {
         this.idStudent = idStudent;
     }
 
-    public Float[] getGradesOfMath() {
+    public Double[] getGradesOfMath() {
         return gradesOfMath;
     }
 
-    public void setGradesOfMath(Float[] gradesOfMath) {
+    public void setGradesOfMath(Double[] gradesOfMath) {
         this.gradesOfMath = gradesOfMath;
     }
 
-    public Float[] getGradesOfPhysic() {
+    public Double[] getGradesOfPhysic() {
         return gradesOfPhysic;
     }
 
-    public void setGradesOfPhysic(Float[] gradesOfPhysic) {
+    public void setGradesOfPhysic(Double[] gradesOfPhysic) {
         this.gradesOfPhysic = gradesOfPhysic;
     }
 
-    public Float[] getGradesOfAlgebra() {
+    public Double[] getGradesOfAlgebra() {
         return gradesOfAlgebra;
     }
 
-    public void setGradesOfAlgebra(Float[] gradesOfAlgebra) {
+    public void setGradesOfAlgebra(Double[] gradesOfAlgebra) {
         this.gradesOfAlgebra = gradesOfAlgebra;
     }
 
-    public Float[] getGradesOfChemistry() {
+    public Double[] getGradesOfChemistry() {
         return gradesOfChemistry;
     }
 
-    public void setGradesOfChemistry(Float[] gradesOfChemistry) {
+    public void setGradesOfChemistry(Double[] gradesOfChemistry) {
         this.gradesOfChemistry = gradesOfChemistry;
     }
     

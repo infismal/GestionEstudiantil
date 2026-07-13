@@ -3,43 +3,42 @@ package BusinessLogic;
 public class TreeNode {
 
 	private int id; // cédula, identificador único de negocio (orden BST)
-	private int idStudent; // solo DB FK
-	private Float[] gradesMath;
-	private Float[] gradesPhysic;
-	private Float[] gradesAlgebra;
-	private Float[] gradesChemistry;
+	private Double[] gradesMath;
+	private Double[] gradesPhysic;
+	private Double[] gradesAlgebra;
+	private Double[] gradesChemistry;
 	private TreeNode left;
 	private TreeNode right;
 
-	public Float[] getGradesMath() {
+	public Double[] getGradesMath() {
 		return gradesMath;
 	}
 
-	public void setGradesMath(Float[] gradesMath) {
+	public void setGradesMath(Double[] gradesMath) {
 		this.gradesMath = gradesMath;
 	}
 
-	public Float[] getGradesPhysic() {
+	public Double[] getGradesPhysic() {
 		return gradesPhysic;
 	}
 
-	public void setGradesPhysic(Float[] gradesPhysic) {
+	public void setGradesPhysic(Double[] gradesPhysic) {
 		this.gradesPhysic = gradesPhysic;
 	}
 
-	public Float[] getGradesAlgebra() {
+	public Double[] getGradesAlgebra() {
 		return gradesAlgebra;
 	}
 
-	public void setGradesAlgebra(Float[] gradesAlgebra) {
+	public void setGradesAlgebra(Double[] gradesAlgebra) {
 		this.gradesAlgebra = gradesAlgebra;
 	}
 
-	public Float[] getGradesChemistry() {
+	public Double[] getGradesChemistry() {
 		return gradesChemistry;
 	}
 
-	public void setGradesChemistry(Float[] gradesChemistry) {
+	public void setGradesChemistry(Double[] gradesChemistry) {
 		this.gradesChemistry = gradesChemistry;
 	}
 
@@ -49,14 +48,6 @@ public class TreeNode {
 
 	public void setId(int id) {
 		this.id = id;
-	}
-
-	public int getIdStudent() {
-		return idStudent;
-	}
-
-	public void setIdStudent(int idStudent) {
-		this.idStudent = idStudent;
 	}
 
 	public TreeNode getLeft() {
@@ -79,7 +70,6 @@ public class TreeNode {
 		this.left = null;
 		this.right = null;
 		this.id = sc.getId();
-		this.idStudent = sc.getIdStudent();
 		this.gradesMath = sc.getGradesOfMath();
 		this.gradesPhysic = sc.getGradesOfPhysic();
 		this.gradesAlgebra = sc.getGradesOfAlgebra();

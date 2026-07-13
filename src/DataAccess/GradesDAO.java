@@ -4,13 +4,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.util.List;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
 public class GradesDAO implements IDAO<GradesDTO> {
 
 	@Override
-	public List<GradesDTO> readAll() throws Exception {
+	public List<GradesDTO> readAll() throws SQLException {
 		List<GradesDTO> list = new ArrayList<>();
 
 		String query = """
@@ -35,36 +36,36 @@ public class GradesDAO implements IDAO<GradesDTO> {
 			while (rs.next()) {
 				int idGrade = rs.getInt("IdGrade");
 
-				Float[] math = {
-						rs.getFloat("Mate1"),
-						rs.getFloat("Mate2"),
-						rs.getFloat("Mate3"),
-						rs.getFloat("Mate4"),
-						rs.getFloat("Mate5")
+				Double[] math = {
+						rs.getDouble("Mate1"),
+						rs.getDouble("Mate2"),
+						rs.getDouble("Mate3"),
+						rs.getDouble("Mate4"),
+						rs.getDouble("Mate5")
 				};
 
-				Float[] physic = {
-						rs.getFloat("Physic1"),
-						rs.getFloat("Physic2"),
-						rs.getFloat("Physic3"),
-						rs.getFloat("Physic4"),
-						rs.getFloat("Physic5")
+				Double[] physic = {
+						rs.getDouble("Physic1"),
+						rs.getDouble("Physic2"),
+						rs.getDouble("Physic3"),
+						rs.getDouble("Physic4"),
+						rs.getDouble("Physic5")
 				};
 
-				Float[] algebra = {
-						rs.getFloat("Algebra1"),
-						rs.getFloat("Algebra2"),
-						rs.getFloat("Algebra3"),
-						rs.getFloat("Algebra4"),
-						rs.getFloat("Algebra5")
+				Double[] algebra = {
+						rs.getDouble("Algebra1"),
+						rs.getDouble("Algebra2"),
+						rs.getDouble("Algebra3"),
+						rs.getDouble("Algebra4"),
+						rs.getDouble("Algebra5")
 				};
 
-				Float[] chemistry = {
-						rs.getFloat("Chem1"),
-						rs.getFloat("Chem2"),
-						rs.getFloat("Chem3"),
-						rs.getFloat("Chem4"),
-						rs.getFloat("Chem5")
+				Double[] chemistry = {
+						rs.getDouble("Chem1"),
+						rs.getDouble("Chem2"),
+						rs.getDouble("Chem3"),
+						rs.getDouble("Chem4"),
+						rs.getDouble("Chem5")
 				};
 
 				GradesDTO sc = new GradesDTO();
@@ -83,7 +84,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	}
 
 	@Override
-	public boolean create(GradesDTO object) throws Exception {
+	public boolean create(GradesDTO object) throws SQLException {
 		String queryMath = "INSERT INTO Math (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
 				+ "VALUES (?,?,?,?,?,?)";
 		String queryPhysic = "INSERT INTO Physic (IdGrade,Grade1,Grade2,Grade3,Grade4,Grade5) "
@@ -103,30 +104,30 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		return true;
 	}
 
-	private void insertGrades(Connection conn, String query, int idStudent, Float[] grades) throws Exception {
+	private void insertGrades(Connection conn, String query, int idStudent, Double[] grades) throws SQLException {
 		try (PreparedStatement pt = conn.prepareStatement(query)) {
 			pt.setInt(1, idStudent);
 
 			for (int i = 0; i < grades.length; i++) {
-				pt.setFloat(i + 2, grades[i]);
+				pt.setDouble(i + 2, grades[i]);
 			}
 
 			pt.executeUpdate();
 		}
 	}
 
-	private void updateGrades(Connection conn, String query, int idStudent, Float[] grades) throws Exception {
+	private void updateGrades(Connection conn, String query, int idStudent, Double[] grades) throws SQLException {
 		try (PreparedStatement pt = conn.prepareStatement(query)) {
 			pt.setInt(6, idStudent);
 			for (int i = 0; i < grades.length; i++) {
-				pt.setFloat(i + 1, grades[i]);
+				pt.setDouble(i + 1, grades[i]);
 			}
 
 			pt.executeUpdate();
 		}
 	}
 
-	public boolean update(int id, String subject, Float[] grades) throws Exception {
+	public boolean update(int id, String subject, Double[] grades) throws SQLException, IllegalArgumentException {
 		String queryMath = "UPDATE Math SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryPhysic = "UPDATE Physic SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
 		String queryAlgebra = "UPDATE Algebra SET Grade1 = ?, Grade2 = ?, Grade3 = ?, Grade4 = ?, Grade5 = ? WHERE IdGrade = ?";
@@ -143,7 +144,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		return true;
 	}
 
-	private void deleteGrades(Connection conn, String query, int idStudent) throws Exception {
+	private void deleteGrades(Connection conn, String query, int idStudent) throws SQLException {
 		try (PreparedStatement pt = conn.prepareStatement(query)) {
 			pt.setInt(1, idStudent);
 			pt.executeUpdate();
@@ -151,7 +152,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	}
 
 	@Override
-	public boolean delete(Integer id) throws Exception {
+	public boolean delete(Integer id) throws SQLException {
 		String queryMath = "UPDATE Math SET State = 'X'"
 				+ " WHERE IdGrade = ?";
 		String queryPhysic = "UPDATE Physic SET State = 'X'"
@@ -170,7 +171,7 @@ public class GradesDAO implements IDAO<GradesDTO> {
 	}
 
 	@Override
-	public boolean update(GradesDTO entity) throws Exception {
+	public boolean update(GradesDTO entity) throws SQLException {
 		return false;
 	}
 

@@ -1,18 +1,19 @@
 package BusinessLogic;
 
 import java.io.FileWriter;
+import java.io.IOException;
 import java.io.PrintWriter;
 
 public class Reports {
 
-	public String report1(StudentList list) throws Exception {
+	public String report1(StudentList list) throws IllegalArgumentException {
 		if (list == null) {
 			throw new IllegalArgumentException("La lista no puede ser nula");
 		}
 		return list.toString();
 	}
 
-	public String report2(StudentList list, GradesTree tree) throws Exception {
+	public String report2(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
 		}
@@ -27,16 +28,16 @@ public class Reports {
 
 		while (aux != null) {
 			TreeNode node = tree.findNode(aux.getId());
-			float avg = calculateAverage(node);
+			double avg = calculateAverage(node);
 			sb.append(aux.getId()).append(" - ")
-			  .append(aux.getName()).append(" ").append(aux.getLastName())
-			  .append(" | Promedio: ").append(String.format("%.2f", avg)).append("\n");
+					.append(aux.getName()).append(" ").append(aux.getLastName())
+					.append(" | Promedio: ").append(String.format("%.2f", avg)).append("\n");
 			aux = aux.getNext();
 		}
 		return sb.toString();
 	}
 
-	public String report3(StudentList list, GradesTree tree) throws Exception {
+	public String report3(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
 		}
@@ -46,13 +47,13 @@ public class Reports {
 		}
 
 		StudentNode aux = list.getTop();
-		float bestAvg = -1;
+		double bestAvg = -1;
 		String bestName = "";
 		int bestId = 0;
 
 		while (aux != null) {
 			TreeNode node = tree.findNode(aux.getId());
-			float avg = calculateAverage(node);
+			double avg = calculateAverage(node);
 			if (avg > bestAvg) {
 				bestAvg = avg;
 				bestName = aux.getName() + " " + aux.getLastName();
@@ -69,7 +70,7 @@ public class Reports {
 		return sb.toString();
 	}
 
-	public String report4(StudentList list, GradesTree tree) throws Exception {
+	public String report4(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
 		}
@@ -79,13 +80,13 @@ public class Reports {
 		}
 
 		StudentNode aux = list.getTop();
-		float worstAvg = 999;
+		double worstAvg = 999;
 		String worstName = "";
 		int worstId = 0;
 
 		while (aux != null) {
 			TreeNode node = tree.findNode(aux.getId());
-			float avg = calculateAverage(node);
+			double avg = calculateAverage(node);
 			if (avg < worstAvg) {
 				worstAvg = avg;
 				worstName = aux.getName() + " " + aux.getLastName();
@@ -102,7 +103,7 @@ public class Reports {
 		return sb.toString();
 	}
 
-	public String report5(StudentList list, GradesTree tree) throws Exception {
+	public String report5(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
 		}
@@ -130,14 +131,14 @@ public class Reports {
 		for (int i = 0; i < array.length; i++) {
 			TreeNode node = tree.findNode(array[i].getId());
 			sb.append(i + 1).append(". ")
-			  .append(array[i].getId()).append(" - ")
-			  .append(array[i].getName()).append(" ").append(array[i].getLastName())
-			  .append(" | Promedio: ").append(String.format("%.2f", calculateAverage(node))).append("\n");
+					.append(array[i].getId()).append(" - ")
+					.append(array[i].getName()).append(" ").append(array[i].getLastName())
+					.append(" | Promedio: ").append(String.format("%.2f", calculateAverage(node))).append("\n");
 		}
 		return sb.toString();
 	}
 
-	public void exportToTxt(String content, String fileName) throws Exception {
+	public void exportToTxt(String content, String fileName) throws IllegalArgumentException, IOException {
 		if (content == null || content.isEmpty()) {
 			throw new IllegalArgumentException("El contenido no puede ser nulo o vacío");
 		}
@@ -151,26 +152,31 @@ public class Reports {
 		writer.close();
 	}
 
-	private float calculateAverage(TreeNode node) {
-		if (node == null) return 0;
+	private double calculateAverage(TreeNode node) {
+		if (node == null)
+			return 0;
 
-		float sum = 0;
+		double sum = 0;
 		int count = 0;
 
 		if (node.getGradesMath() != null) {
-			for (float g : node.getGradesMath()) sum += g;
+			for (double g : node.getGradesMath())
+				sum += g;
 			count++;
 		}
 		if (node.getGradesPhysic() != null) {
-			for (float g : node.getGradesPhysic()) sum += g;
+			for (double g : node.getGradesPhysic())
+				sum += g;
 			count++;
 		}
 		if (node.getGradesAlgebra() != null) {
-			for (float g : node.getGradesAlgebra()) sum += g;
+			for (double g : node.getGradesAlgebra())
+				sum += g;
 			count++;
 		}
 		if (node.getGradesChemistry() != null) {
-			for (float g : node.getGradesChemistry()) sum += g;
+			for (double g : node.getGradesChemistry())
+				sum += g;
 			count++;
 		}
 

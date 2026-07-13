@@ -17,7 +17,7 @@ public class GradesTree {
 		return root == null;
 	}
 
-	public int insertNodeFromDB(StudentClass student) throws Exception {
+	public int insertNodeFromDB(StudentClass student) throws IllegalArgumentException {
 		if (student == null) {
 			throw new IllegalArgumentException("No se puede insertar un estudiante nulo");
 		}
@@ -59,9 +59,9 @@ public class GradesTree {
 		}
 	}
 
-	public void deleteNode(int id) throws Exception {
+	public void deleteNode(int id) throws IllegalArgumentException {
 		if (isEmpty()) {
-			throw new Exception("No hay estudiantes en el arbol");
+			throw new IllegalArgumentException("No hay estudiantes en el arbol");
 		}
 		root = deleteRec(root, id);
 	}
@@ -91,7 +91,6 @@ public class GradesTree {
 
 				TreeNode lowerNode = getLowerNode(current.getRight());
 				current.setId(lowerNode.getId());
-				current.setIdStudent(lowerNode.getIdStudent());
 				current.setGradesMath(lowerNode.getGradesMath());
 				current.setGradesAlgebra(lowerNode.getGradesAlgebra());
 				current.setGradesPhysic(lowerNode.getGradesPhysic());
@@ -139,7 +138,8 @@ public class GradesTree {
 		}
 	}
 
-	public List<StudentGrades> inOrderGetGrades(TreeNode node, String subject, List<StudentGrades> grades) throws Exception {
+	public List<StudentGrades> inOrderGetGrades(TreeNode node, String subject, List<StudentGrades> grades)
+			throws IllegalArgumentException {
 		if (subject == null || subject.isEmpty()) {
 			throw new IllegalArgumentException("La materia no puede ser nula o vacia");
 		}
@@ -173,7 +173,7 @@ public class GradesTree {
 		return grades;
 	}
 
-	public void update(int id, Float[] grades, String subject) throws Exception {
+	public void update(int id, Double[] grades, String subject) throws IllegalArgumentException {
 		if (grades == null) {
 			throw new IllegalArgumentException("Las notas no pueden ser nulas");
 		}
@@ -183,7 +183,8 @@ public class GradesTree {
 		}
 
 		TreeNode nodeModified = findNode(id);
-		if (nodeModified == null) throw new Exception("Estudiante no encontrado en el arbol");
+		if (nodeModified == null)
+			throw new IllegalArgumentException("Estudiante no encontrado en el arbol");
 
 		switch (subject) {
 			case "Math" -> nodeModified.setGradesMath(grades);

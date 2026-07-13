@@ -7,7 +7,7 @@ import java.util.List;
 public class StudentDAO implements IDAO<StudentDTO> {
 
 	@Override
-	public boolean create(StudentDTO st) throws Exception {
+	public boolean create(StudentDTO st) throws SQLException {
 		String sql = "INSERT INTO Student (Name, LastName, IdCard, Career, Faculty) VALUES (?, ?, ?, ?, ?)";
 		try (Connection conn = ConnectionDB.connect();
 			 PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -18,31 +18,29 @@ public class StudentDAO implements IDAO<StudentDTO> {
 			stmt.setString(5, st.getFaculty());
 			stmt.executeUpdate();
 			try (ResultSet keys = stmt.getGeneratedKeys()) {
-				if (keys.next()) st.setIdStudent(keys.getInt(1));
+				if (keys.next())
+					st.setIdStudent(keys.getInt(1));
 			}
 			return true;
 		}
 	}
 
-	public int createStudent(Integer id, String name, String lastName, String career, String faculty) throws Exception {
+	public int createStudent(Integer id, String name, String lastName, String career, String faculty) throws SQLException {
 		String sql = "INSERT INTO Student (Name, LastName, IdCard, Career, Faculty) VALUES (?, ?, ?, ?, ?)";
 		try (Connection conn = ConnectionDB.connect();
-			 PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+			 PreparedStatement stmt = conn.prepareStatement(sql)) {
 			stmt.setString(1, name);
 			stmt.setString(2, lastName);
 			stmt.setInt(3, id);
 			stmt.setString(4, career);
 			stmt.setString(5, faculty);
 			stmt.executeUpdate();
-			try (ResultSet keys = stmt.getGeneratedKeys()) {
-				if (keys.next()) return keys.getInt(1);
-			}
-			throw new Exception("No se pudo obtener el ID generado");
+			return id;
 		}
 	}
 
 	@Override
-	public List<StudentDTO> readAll() throws Exception {
+	public List<StudentDTO> readAll() throws SQLException {
 		List<StudentDTO> lista = new ArrayList<>();
 		String sql = "SELECT * FROM Student WHERE State = 'A'";
 		try (Connection conn = ConnectionDB.connect();
@@ -65,18 +63,19 @@ public class StudentDAO implements IDAO<StudentDTO> {
 		return lista;
 	}
 
-	public String updateDate(int id) throws Exception {
+	public String updateDate(int id) throws SQLException {
 		String query = "SELECT ModifiedDate FROM Student WHERE IdCard = ? AND State = 'A'";
 		try (Connection conn = ConnectionDB.connect();
 			 PreparedStatement stmt = conn.prepareStatement(query)) {
 			stmt.setInt(1, id);
 			try (ResultSet rs = stmt.executeQuery()) {
-				return rs.getString("ModifiedDate");
+				if (rs.next()) return rs.getString("ModifiedDate");
+				return null;
 			}
 		}
 	}
 
-	public boolean update(int id) throws Exception {
+	public boolean update(int id) throws SQLException {
 		String sql = "UPDATE Student SET ModifiedDate = datetime('now','localtime') WHERE IdCard = ?";
 		try (Connection conn = ConnectionDB.connect();
 			 PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -86,7 +85,7 @@ public class StudentDAO implements IDAO<StudentDTO> {
 	}
 
 	@Override
-	public boolean delete(Integer id) throws Exception {
+	public boolean delete(Integer id) throws SQLException {
 		String sql = "UPDATE Student SET State = 'X', ModifiedDate = datetime('now','localtime') WHERE IdCard = ?";
 		try (Connection conn = ConnectionDB.connect();
 			 PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -96,7 +95,7 @@ public class StudentDAO implements IDAO<StudentDTO> {
 	}
 
 	@Override
-	public boolean update(StudentDTO entity) throws Exception {
+	public boolean update(StudentDTO entity) throws SQLException {
 		return false;
 	}
 

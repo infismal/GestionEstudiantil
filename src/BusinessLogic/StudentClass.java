@@ -16,10 +16,10 @@ public class StudentClass {
 	private String state;
 	private String creationDate;
 	private String modifiedDate;
-	private Float[] gradesOfMath;
-	private Float[] gradesOfPhysic;
-	private Float[] gradesOfAlgebra;
-	private Float[] gradesOfChemistry;
+	private Double[] gradesOfMath;
+	private Double[] gradesOfPhysic;
+	private Double[] gradesOfAlgebra;
+	private Double[] gradesOfChemistry;
 
 	public Integer getIdStudent() {
 		return idStudent;
@@ -93,35 +93,35 @@ public class StudentClass {
 		this.modifiedDate = modifiedDate;
 	}
 
-	public Float[] getGradesOfMath() {
+	public Double[] getGradesOfMath() {
 		return gradesOfMath;
 	}
 
-	public void setGradesOfMath(Float[] gradesOfMath) {
+	public void setGradesOfMath(Double[] gradesOfMath) {
 		this.gradesOfMath = gradesOfMath;
 	}
 
-	public Float[] getGradesOfPhysic() {
+	public Double[] getGradesOfPhysic() {
 		return gradesOfPhysic;
 	}
 
-	public void setGradesOfPhysic(Float[] gradesOfPhysic) {
+	public void setGradesOfPhysic(Double[] gradesOfPhysic) {
 		this.gradesOfPhysic = gradesOfPhysic;
 	}
 
-	public Float[] getGradesOfAlgebra() {
+	public Double[] getGradesOfAlgebra() {
 		return gradesOfAlgebra;
 	}
 
-	public void setGradesOfAlgebra(Float[] gradesOfAlgebra) {
+	public void setGradesOfAlgebra(Double[] gradesOfAlgebra) {
 		this.gradesOfAlgebra = gradesOfAlgebra;
 	}
 
-	public Float[] getGradesOfChemistry() {
+	public Double[] getGradesOfChemistry() {
 		return gradesOfChemistry;
 	}
 
-	public void setGradesOfChemistry(Float[] gradesOfChemistry) {
+	public void setGradesOfChemistry(Double[] gradesOfChemistry) {
 		this.gradesOfChemistry = gradesOfChemistry;
 	}
 
@@ -171,7 +171,7 @@ public class StudentClass {
 		GradesTree gradesTree = new GradesTree();
 
 		TreeNode node = gradesTree.findNode(id);
-		int dbId = (node != null) ? node.getIdStudent() : id;
+		int dbId = (node != null) ? node.getId() : id;
 
 		list.delete(id);
 		grades.deleteNode(id);
@@ -179,13 +179,14 @@ public class StudentClass {
 		gradesDAO.delete(dbId);
 	}
 
-	public void updateGrades(int id, String subject, Float[] newGrades, StudentList list, GradesTree tree)
+	public void updateGrades(int id, String subject, Double[] newGrades, StudentList list, GradesTree tree)
 			throws Exception {
 		StudentDAO studentDAO = new StudentDAO();
 		GradesDAO gradesDAO = new GradesDAO();
 
 		TreeNode node = tree.findNode(id);
-		if (node == null) throw new Exception("Estudiante no encontrado");
+		if (node == null)
+			throw new IllegalArgumentException("Estudiante no encontrado");
 
 		int dbId = node.getId();
 		studentDAO.update(dbId);
@@ -197,18 +198,23 @@ public class StudentClass {
 
 	public String consultGrades(int id, GradesTree tree) throws Exception {
 		TreeNode node = tree.findNode(id);
-		if (node == null) throw new Exception("Estudiante no encontrado");
+		if (node == null)
+			throw new IllegalArgumentException("Estudiante no encontrado");
 
 		StringBuilder sb = new StringBuilder();
 		sb.append("Notas del estudiante ID: ").append(id).append("\n");
 		sb.append("Matematica:  ");
-		for (float g : node.getGradesMath()) sb.append(g).append(" ");
+		for (double g : node.getGradesMath())
+			sb.append(g).append(" ");
 		sb.append("\nFisica:      ");
-		for (float g : node.getGradesPhysic()) sb.append(g).append(" ");
+		for (double g : node.getGradesPhysic())
+			sb.append(g).append(" ");
 		sb.append("\nAlgebra:     ");
-		for (float g : node.getGradesAlgebra()) sb.append(g).append(" ");
+		for (double g : node.getGradesAlgebra())
+			sb.append(g).append(" ");
 		sb.append("\nQuimica:     ");
-		for (float g : node.getGradesChemistry()) sb.append(g).append(" ");
+		for (double g : node.getGradesChemistry())
+			sb.append(g).append(" ");
 		return sb.toString();
 	}
 }

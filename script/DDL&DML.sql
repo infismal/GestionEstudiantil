@@ -1,4 +1,6 @@
 -- database: ../dataBase/estudiante.sqlite
+
+PRAGMA foreign_keys = OFF;
 DROP TABLE IF EXISTS Math;
 DROP TABLE IF EXISTS Physic;
 DROP TABLE IF EXISTS Algebra;
@@ -167,6 +169,7 @@ INSERT INTO Chemistry (IdGrade, Grade1, Grade2, Grade3, Grade4, Grade5) VALUES
 (1739187245, 7.8,  8.2, 7.5,  8.0, 7.6),
 (1710462538, 8.5,  9.0, 8.2,  8.8, 8.4);
 
+PRAGMA foreign_keys = ON;
 SELECT ModifiedDate FROM Student WHERE IdCard = 1715438926 AND State = 'A';
 SELECT * FROM Student;
 SELECT * FROM Math;

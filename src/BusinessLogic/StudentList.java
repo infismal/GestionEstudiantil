@@ -24,7 +24,7 @@ public class StudentList {
 		return top == null;
 	}
 
-	public void insert(StudentClass sc) throws Exception {
+	public void insert(StudentClass sc) throws IllegalArgumentException {
 		if (sc == null) {
 			throw new IllegalArgumentException("No se puede insertar un estudiante nulo");
 		}
@@ -40,7 +40,7 @@ public class StudentList {
 		count++;
 	}
 
-	public void updateStudent(Integer id, String date) throws Exception {
+	public void updateStudent(Integer id, String date) throws IllegalArgumentException {
 		if (id == null) {
 			throw new IllegalArgumentException("ID INVALIDO");
 		}
@@ -49,7 +49,7 @@ public class StudentList {
 		}
 
 		if (isEmpty()) {
-			throw new Exception("No hay estudiantes registrados");
+			throw new IllegalArgumentException("No hay estudiantes registrados");
 		}
 
 		StudentNode aux = top;
@@ -63,10 +63,10 @@ public class StudentList {
 			aux = aux.getNext();
 		}
 
-		throw new Exception("Estudiante no encontrado");
+		throw new IllegalArgumentException("Estudiante no encontrado");
 	}
 
-	public StudentList search(Criterion myCriterion) throws Exception {
+	public StudentList search(Criterion myCriterion) throws IllegalArgumentException {
 		if (myCriterion == null) {
 			throw new IllegalArgumentException("El criterio no puede ser nulo");
 		}
@@ -84,12 +84,12 @@ public class StudentList {
 		return list;
 	}
 
-	public void delete(Integer id) throws Exception {
+	public void delete(Integer id) throws IllegalArgumentException {
 		if (id == null)
 			throw new IllegalArgumentException("La cedula no puede ser nula.");
 
 		if (isEmpty())
-			throw new Exception("No se encuentra registrado ningun estudiante");
+			throw new IllegalArgumentException("No se encuentra registrado ningun estudiante");
 
 		if (top.getId().equals(id)) {
 			if (top == bottom) {
@@ -118,10 +118,10 @@ public class StudentList {
 			aux = aux.getNext();
 		}
 
-		throw new Exception("El estudiante requerido no se encuentra registrado");
+		throw new IllegalArgumentException("El estudiante requerido no se encuentra registrado");
 	}
 
-	public StudentNode[] toArray() throws Exception {
+	public StudentNode[] toArray() {
 		if (isEmpty()) {
 			return new StudentNode[0];
 		}
@@ -135,7 +135,7 @@ public class StudentList {
 		return array;
 	}
 
-	public StudentNode binarySearch(int id) throws Exception {
+	public StudentNode binarySearch(int id) throws IllegalArgumentException {
 		if (isEmpty()) {
 			return null;
 		}
@@ -154,38 +154,6 @@ public class StudentList {
 				right = mid - 1;
 		}
 		return null;
-	}
-
-	public String compareSearches(int id) throws Exception {
-		if (isEmpty()) {
-			return "No hay estudiantes para comparar";
-		}
-
-		long startLinear, endLinear, startBinary, endBinary;
-		StudentNode[] array = toArray();
-
-		startLinear = System.nanoTime();
-		for (int i = 0; i < array.length; i++) {
-			if (array[i].getId() == id)
-				break;
-		}
-		endLinear = System.nanoTime();
-
-		startBinary = System.nanoTime();
-		binarySearch(id);
-		endBinary = System.nanoTime();
-
-		long timeLinear = endLinear - startLinear;
-		long timeBinary = endBinary - startBinary;
-
-		StringBuilder sb = new StringBuilder();
-		sb.append("=== Comparacion de busquedas para ID: ").append(id).append(" ===\n");
-		sb.append("Lineal:  ").append(timeLinear).append(" ns\n");
-		sb.append("Binaria: ").append(timeBinary).append(" ns\n");
-		if (timeBinary > 0)
-			sb.append("La binaria fue ").append(timeLinear / timeBinary).append("x mas rapida");
-
-		return sb.toString();
 	}
 
 	@Override

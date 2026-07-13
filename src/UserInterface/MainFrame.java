@@ -6,6 +6,8 @@ import Criteria.*;
 import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -15,16 +17,19 @@ import java.util.Set;
 
 public class MainFrame extends JFrame {
 
-	private static final Color BG_MAIN = new Color(248, 250, 252);
+	private static final Color BG_MAIN = new Color(241, 245, 249);
 	private static final Color BG_SIDEBAR = new Color(15, 23, 42);
+	private static final Color BG_SIDEBAR_BOTTOM = new Color(30, 41, 59);
 	private static final Color BG_CARD = new Color(255, 255, 255);
 	private static final Color BORDER_LIGHT = new Color(226, 232, 240);
 	private static final Color TEXT_ON_DARK = new Color(226, 232, 240);
 	private static final Color TEXT_MUTED = new Color(148, 163, 184);
 	private static final Color TEXT_DARK = new Color(30, 41, 59);
-	private static final Color TEXT_CARD_TITLE = new Color(51, 65, 85);
 	private static final Color ACCENT = new Color(59, 130, 246);
+	private static final Color ACCENT_PURPLE = new Color(139, 92, 246);
 	private static final Color SIDEBAR_HOVER = new Color(30, 41, 59);
+	private static final Color SIDEBAR_ACTIVE = new Color(59, 130, 246);
+	private static final Color SHADOW = new Color(0, 0, 0, 25);
 
 	private StudentList list;
 	private GradesTree tree;
@@ -34,6 +39,7 @@ public class MainFrame extends JFrame {
 	private Averages averages;
 	private JLabel statusLabel;
 	private JPanel contentArea;
+	private int activeOption = -1;
 
 	public MainFrame() {
 		list = new StudentList();
@@ -44,7 +50,7 @@ public class MainFrame extends JFrame {
 		averages = new Averages();
 
 		setTitle("Sistema de Gestion Estudiantil");
-		setSize(900, 620);
+		setSize(920, 640);
 		setMinimumSize(new Dimension(780, 520));
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
@@ -62,20 +68,30 @@ public class MainFrame extends JFrame {
 	}
 
 	private JPanel createSidebar() {
-		JPanel sidebar = new JPanel();
-		sidebar.setBackground(BG_SIDEBAR);
-		sidebar.setPreferredSize(new Dimension(220, 0));
+		JPanel sidebar = new JPanel() {
+			@Override
+			protected void paintComponent(Graphics g) {
+				Graphics2D g2 = (Graphics2D) g.create();
+				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+				GradientPaint gp = new GradientPaint(0, 0, BG_SIDEBAR, 0, getHeight(), BG_SIDEBAR_BOTTOM);
+				g2.setPaint(gp);
+				g2.fillRect(0, 0, getWidth(), getHeight());
+				g2.dispose();
+			}
+		};
+		sidebar.setOpaque(false);
+		sidebar.setPreferredSize(new Dimension(224, 0));
 		sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
-		sidebar.setBorder(new EmptyBorder(0, 0, 0, 0));
 
+		// Brand
 		JPanel brand = new JPanel();
-		brand.setBackground(BG_SIDEBAR);
+		brand.setOpaque(false);
 		brand.setLayout(new BoxLayout(brand, BoxLayout.Y_AXIS));
-		brand.setBorder(new EmptyBorder(24, 20, 24, 20));
-		brand.setMaximumSize(new Dimension(220, 100));
+		brand.setBorder(new EmptyBorder(24, 20, 20, 20));
+		brand.setMaximumSize(new Dimension(224, 100));
 
 		JLabel logo = new JLabel("\u25C6");
-		logo.setFont(new Font("SansSerif", Font.PLAIN, 24));
+		logo.setFont(new Font("SansSerif", Font.PLAIN, 26));
 		logo.setForeground(ACCENT);
 		logo.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -84,8 +100,8 @@ public class MainFrame extends JFrame {
 		appName.setForeground(TEXT_ON_DARK);
 		appName.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-		JLabel appSub = new JLabel("EPN");
-		appSub.setFont(new Font("SansSerif", Font.PLAIN, 11));
+		JLabel appSub = new JLabel("Escuela Politecnica Nacional");
+		appSub.setFont(new Font("SansSerif", Font.PLAIN, 10));
 		appSub.setForeground(TEXT_MUTED);
 		appSub.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -96,70 +112,123 @@ public class MainFrame extends JFrame {
 		brand.add(appSub);
 		sidebar.add(brand);
 
-		JSeparator sep1 = new JSeparator();
-		sep1.setMaximumSize(new Dimension(220, 1));
-		sep1.setForeground(new Color(51, 65, 85));
-		sidebar.add(sep1);
-		sidebar.add(Box.createVerticalStrut(12));
+		sidebar.add(createSidebarSeparator());
+		sidebar.add(Box.createVerticalStrut(8));
 
-		String[][] menuItems = {
-			{"\u2795  Registrar", "1"},
-			{"\u2795  Mostrar lista", "2"},
-			{"\u2795  Buscar", "3"},
-			{"\u2795  Eliminar", "4"},
-			{"", ""},
-			{"\u270E  Modificar nota", "5"},
-			{"\u270E  Consultar notas", "6"},
-			{"\u270E  Calcular promedio", "7"},
-			{"", ""},
-			{"\u2699  Ordenar", "8"},
-			{"\u2699  Comparar busquedas", "9"},
-			{"", ""},
-			{"\u25A3  Ver arbol", "10"},
-			{"\u25A3  Reportes", "11"}
-		};
+		// Section: Gestion
+		sidebar.add(createSectionLabel("GESTION"));
+		sidebar.add(Box.createVerticalStrut(4));
+		sidebar.add(createSidebarButton("  Registrar", 1));
+		sidebar.add(Box.createVerticalStrut(2));
+		sidebar.add(createSidebarButton("  Mostrar lista", 2));
+		sidebar.add(Box.createVerticalStrut(2));
+		sidebar.add(createSidebarButton("  Buscar", 3));
+		sidebar.add(Box.createVerticalStrut(2));
+		sidebar.add(createSidebarButton("  Eliminar", 4));
 
-		for (String[] item : menuItems) {
-			if (item[0].isEmpty()) {
-				JSeparator sep = new JSeparator();
-				sep.setMaximumSize(new Dimension(220, 1));
-				sep.setForeground(new Color(51, 65, 85));
-				sidebar.add(sep);
-				sidebar.add(Box.createVerticalStrut(6));
-				continue;
-			}
-			int idx = Integer.parseInt(item[1]);
-			sidebar.add(createSidebarButton(item[0], idx));
-			sidebar.add(Box.createVerticalStrut(2));
-		}
+		sidebar.add(Box.createVerticalStrut(8));
+		sidebar.add(createSidebarSeparator());
+		sidebar.add(Box.createVerticalStrut(8));
+
+		// Section: Notas
+		sidebar.add(createSectionLabel("NOTAS"));
+		sidebar.add(Box.createVerticalStrut(4));
+		sidebar.add(createSidebarButton("  Modificar nota", 5));
+		sidebar.add(Box.createVerticalStrut(2));
+		sidebar.add(createSidebarButton("  Consultar notas", 6));
+		sidebar.add(Box.createVerticalStrut(2));
+		sidebar.add(createSidebarButton("  Calcular promedio", 7));
+
+		sidebar.add(Box.createVerticalStrut(8));
+		sidebar.add(createSidebarSeparator());
+		sidebar.add(Box.createVerticalStrut(8));
+
+		// Section: Herramientas
+		sidebar.add(createSectionLabel("HERRAMIENTAS"));
+		sidebar.add(Box.createVerticalStrut(4));
+		sidebar.add(createSidebarButton("  Ordenar", 8));
+		sidebar.add(Box.createVerticalStrut(2));
+		sidebar.add(createSidebarButton("  Comparar ordenamientos", 9));
+
+		sidebar.add(Box.createVerticalStrut(8));
+		sidebar.add(createSidebarSeparator());
+		sidebar.add(Box.createVerticalStrut(8));
+
+		// Section: Datos
+		sidebar.add(createSectionLabel("DATOS"));
+		sidebar.add(Box.createVerticalStrut(4));
+		sidebar.add(createSidebarButton("  Ver arbol", 10));
+		sidebar.add(Box.createVerticalStrut(2));
+		sidebar.add(createSidebarButton("  Reportes", 11));
 
 		sidebar.add(Box.createVerticalGlue());
 
-		JSeparator sep2 = new JSeparator();
-		sep2.setMaximumSize(new Dimension(220, 1));
-		sep2.setForeground(new Color(51, 65, 85));
-		sidebar.add(sep2);
+		sidebar.add(createSidebarSeparator());
 
 		statusLabel = new JLabel("  " + list.getCount() + " estudiantes");
 		statusLabel.setFont(new Font("SansSerif", Font.PLAIN, 11));
 		statusLabel.setForeground(TEXT_MUTED);
 		statusLabel.setBorder(new EmptyBorder(12, 16, 12, 16));
-		statusLabel.setMaximumSize(new Dimension(220, 40));
+		statusLabel.setMaximumSize(new Dimension(224, 40));
 		sidebar.add(statusLabel);
 
 		return sidebar;
 	}
 
+	private JSeparator createSidebarSeparator() {
+		JSeparator sep = new JSeparator();
+		sep.setMaximumSize(new Dimension(224, 1));
+		sep.setForeground(new Color(51, 65, 85));
+		return sep;
+	}
+
+	private JLabel createSectionLabel(String text) {
+		JLabel label = new JLabel(text);
+		label.setFont(new Font("SansSerif", Font.BOLD, 9));
+		label.setForeground(new Color(100, 116, 139));
+		label.setBorder(new EmptyBorder(0, 20, 0, 0));
+		label.setAlignmentX(Component.LEFT_ALIGNMENT);
+		label.setMaximumSize(new Dimension(224, 16));
+		return label;
+	}
+
 	private JButton createSidebarButton(String text, int optionIndex) {
 		JButton btn = new JButton(text) {
+			private boolean hovering = false;
+
+			{
+				addMouseListener(new MouseAdapter() {
+					@Override
+					public void mouseEntered(MouseEvent e) {
+						hovering = true;
+						repaint();
+					}
+
+					@Override
+					public void mouseExited(MouseEvent e) {
+						hovering = false;
+						repaint();
+					}
+				});
+			}
+
 			@Override
 			protected void paintComponent(Graphics g) {
 				Graphics2D g2 = (Graphics2D) g.create();
 				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-				if (getModel().isRollover() || getModel().isPressed()) {
+
+				boolean isActive = optionIndex == activeOption;
+
+				if (isActive) {
+					g2.setColor(new Color(59, 130, 246, 30));
+					g2.fillRoundRect(4, 2, getWidth() - 8, getHeight() - 4, 8, 8);
+					g2.setColor(SIDEBAR_ACTIVE);
+					g2.fillRoundRect(0, 6, 3, getHeight() - 12, 2, 2);
+				} else if (hovering) {
 					g2.setColor(SIDEBAR_HOVER);
-					g2.fillRoundRect(4, 0, getWidth() - 8, getHeight(), 6, 6);
+					g2.fillRoundRect(4, 2, getWidth() - 8, getHeight() - 4, 8, 8);
 				}
+
 				g2.dispose();
 				super.paintComponent(g);
 			}
@@ -172,10 +241,13 @@ public class MainFrame extends JFrame {
 		btn.setContentAreaFilled(false);
 		btn.setOpaque(false);
 		btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-		btn.setMaximumSize(new Dimension(220, 34));
-		btn.setPreferredSize(new Dimension(220, 34));
+		btn.setMaximumSize(new Dimension(224, 34));
+		btn.setPreferredSize(new Dimension(224, 34));
 		btn.setBorder(new EmptyBorder(0, 16, 0, 16));
-		btn.addActionListener(e -> executeOption(optionIndex));
+		btn.addActionListener(e -> {
+			activeOption = optionIndex;
+			executeOption(optionIndex);
+		});
 		return btn;
 	}
 
@@ -188,7 +260,7 @@ public class MainFrame extends JFrame {
 		contentArea = new JPanel();
 		contentArea.setBackground(BG_MAIN);
 		contentArea.setLayout(new GridBagLayout());
-		contentArea.setBorder(new EmptyBorder(16, 20, 20, 20));
+		contentArea.setBorder(new EmptyBorder(16, 24, 24, 24));
 		showDashboard();
 		main.add(contentArea, BorderLayout.CENTER);
 
@@ -206,7 +278,7 @@ public class MainFrame extends JFrame {
 		title.setForeground(TEXT_DARK);
 		bar.add(title, BorderLayout.WEST);
 
-		JLabel version = new JLabel("v1.0  ");
+		JLabel version = new JLabel("v1.6 Alpha  ");
 		version.setFont(new Font("SansSerif", Font.PLAIN, 11));
 		version.setForeground(TEXT_MUTED);
 		bar.add(version, BorderLayout.EAST);
@@ -218,14 +290,54 @@ public class MainFrame extends JFrame {
 		contentArea.removeAll();
 		contentArea.setLayout(new GridBagLayout());
 		GridBagConstraints gbc = new GridBagConstraints();
+
+		// Title
 		gbc.gridx = 0;
 		gbc.gridy = 0;
+		gbc.gridwidth = 4;
 		gbc.weightx = 1;
-		gbc.weighty = 1;
-		gbc.anchor = GridBagConstraints.CENTER;
-		contentArea.add(createInfoCard("\u2139", "Estudiantes registrados", String.valueOf(list.getCount()), ACCENT), gbc);
+		gbc.fill = GridBagConstraints.HORIZONTAL;
+		gbc.anchor = GridBagConstraints.NORTHWEST;
+		gbc.insets = new Insets(0, 0, 16, 0);
+		JLabel dashTitle = new JLabel("Resumen");
+		dashTitle.setFont(new Font("SansSerif", Font.BOLD, 18));
+		dashTitle.setForeground(TEXT_DARK);
+		contentArea.add(dashTitle, gbc);
+
+		// Cards vertical
+		gbc.gridwidth = 1;
+		gbc.gridy = 1;
+		gbc.gridx = 0;
+		gbc.weightx = 1;
+		gbc.insets = new Insets(0, 0, 12, 0);
+		gbc.fill = GridBagConstraints.HORIZONTAL;
+		contentArea.add(wrapWithShadow(createInfoCard(
+				"\u2795", "Estudiantes registrados", String.valueOf(list.getCount()), ACCENT)), gbc);
+
+		gbc.gridy = 2;
+		gbc.insets = new Insets(0, 0, 0, 0);
+		contentArea.add(wrapWithShadow(createAveragesCard()), gbc);
+
 		contentArea.revalidate();
 		contentArea.repaint();
+	}
+
+	private JPanel wrapWithShadow(JPanel card) {
+		JPanel wrapper = new JPanel() {
+			@Override
+			protected void paintComponent(Graphics g) {
+				Graphics2D g2 = (Graphics2D) g.create();
+				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+				g2.setColor(SHADOW);
+				g2.fill(new RoundRectangle2D.Float(3, 5, getWidth() - 6, getHeight() - 4, 12, 12));
+				g2.dispose();
+			}
+		};
+		wrapper.setOpaque(false);
+		wrapper.setLayout(new BorderLayout());
+		wrapper.setBorder(new EmptyBorder(4, 4, 4, 4));
+		wrapper.add(card, BorderLayout.CENTER);
+		return wrapper;
 	}
 
 	private JPanel createInfoCard(String icon, String label, String value, Color accent) {
@@ -244,7 +356,7 @@ public class MainFrame extends JFrame {
 		card.setOpaque(false);
 		card.setLayout(new BorderLayout());
 		card.setBorder(new EmptyBorder(16, 18, 16, 16));
-		card.setPreferredSize(new Dimension(200, 90));
+		card.setPreferredSize(new Dimension(200, 110));
 
 		JLabel iconLbl = new JLabel(icon);
 		iconLbl.setFont(new Font("SansSerif", Font.PLAIN, 18));
@@ -255,14 +367,14 @@ public class MainFrame extends JFrame {
 		textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS));
 		textPanel.setOpaque(false);
 
-		JLabel valLbl = new JLabel(value);
-		valLbl.setFont(new Font("SansSerif", Font.BOLD, 20));
+		JLabel valLbl = new JLabel(label);
+		valLbl.setFont(new Font("SansSerif", Font.BOLD, 16));
 		valLbl.setForeground(TEXT_DARK);
 		valLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-		JLabel lblLbl = new JLabel(label);
-		lblLbl.setFont(new Font("SansSerif", Font.PLAIN, 11));
-		lblLbl.setForeground(TEXT_MUTED);
+		JLabel lblLbl = new JLabel(value);
+		lblLbl.setFont(new Font("SansSerif", Font.PLAIN, 22));
+		lblLbl.setForeground(accent);
 		lblLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
 
 		textPanel.add(valLbl);
@@ -271,6 +383,103 @@ public class MainFrame extends JFrame {
 		card.add(textPanel, BorderLayout.CENTER);
 
 		return card;
+	}
+
+	private JPanel createAveragesCard() {
+		String[][] data = calculateSubjectAverages();
+
+		JPanel card = new JPanel() {
+			@Override
+			protected void paintComponent(Graphics g) {
+				Graphics2D g2 = (Graphics2D) g.create();
+				g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+				g2.setColor(BG_CARD);
+				g2.fill(new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), 10, 10));
+				g2.setColor(ACCENT_PURPLE);
+				g2.fillRoundRect(0, 0, 4, getHeight(), 2, 2);
+				g2.dispose();
+			}
+		};
+		card.setOpaque(false);
+		card.setLayout(new BorderLayout());
+		card.setBorder(new EmptyBorder(16, 18, 16, 16));
+		card.setPreferredSize(new Dimension(340, 140));
+
+		JPanel textPanel = new JPanel();
+		textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS));
+		textPanel.setOpaque(false);
+
+		JLabel title = new JLabel("PROMEDIO POR MATERIA");
+		title.setFont(new Font("SansSerif", Font.BOLD, 16));
+		title.setForeground(TEXT_DARK);
+		title.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+		JPanel listPanel = new JPanel();
+		listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
+		listPanel.setOpaque(false);
+
+		String[] colors = { "\u25CF ", "\u25CF ", "\u25CF ", "\u25CF " };
+		Color[] itemColors = { ACCENT_PURPLE, ACCENT, new Color(245, 158, 11), ACCENT };
+
+		for (int i = 0; i < data.length; i++) {
+			JLabel item = new JLabel(data[i][0] + "  " + data[i][1]);
+			item.setFont(new Font("SansSerif", Font.PLAIN, 13));
+			item.setForeground(TEXT_DARK);
+			item.setAlignmentX(Component.LEFT_ALIGNMENT);
+			listPanel.add(item);
+			listPanel.add(Box.createVerticalStrut(4));
+		}
+
+		textPanel.add(title);
+		textPanel.add(Box.createVerticalStrut(10));
+		textPanel.add(listPanel);
+		card.add(textPanel, BorderLayout.CENTER);
+
+		return card;
+	}
+
+	private String[][] calculateSubjectAverages() {
+		double sumMath = 0, sumPhysic = 0, sumAlgebra = 0, sumChemistry = 0;
+		int countMath = 0, countPhysic = 0, countAlgebra = 0, countChemistry = 0;
+
+		StudentNode aux = list.getTop();
+		while (aux != null) {
+			TreeNode node = tree.findNode(aux.getId());
+			if (node != null) {
+				if (node.getGradesMath() != null) {
+					double avg = 0;
+					for (double g : node.getGradesMath()) avg += g;
+					sumMath += avg / node.getGradesMath().length;
+					countMath++;
+				}
+				if (node.getGradesPhysic() != null) {
+					double avg = 0;
+					for (double g : node.getGradesPhysic()) avg += g;
+					sumPhysic += avg / node.getGradesPhysic().length;
+					countPhysic++;
+				}
+				if (node.getGradesAlgebra() != null) {
+					double avg = 0;
+					for (double g : node.getGradesAlgebra()) avg += g;
+					sumAlgebra += avg / node.getGradesAlgebra().length;
+					countAlgebra++;
+				}
+				if (node.getGradesChemistry() != null) {
+					double avg = 0;
+					for (double g : node.getGradesChemistry()) avg += g;
+					sumChemistry += avg / node.getGradesChemistry().length;
+					countChemistry++;
+				}
+			}
+			aux = aux.getNext();
+		}
+
+		return new String[][] {
+			{ "Matematica", countMath > 0 ? String.format("%.2f", sumMath / countMath) : "--" },
+			{ "Fisica", countPhysic > 0 ? String.format("%.2f", sumPhysic / countPhysic) : "--" },
+			{ "Algebra", countAlgebra > 0 ? String.format("%.2f", sumAlgebra / countAlgebra) : "--" },
+			{ "Quimica", countChemistry > 0 ? String.format("%.2f", sumChemistry / countChemistry) : "--" }
+		};
 	}
 
 	private void loadData() throws Exception {
@@ -361,16 +570,17 @@ public class MainFrame extends JFrame {
 
 	private Map<String, String[]> getFacultiesCareersEPN() {
 		Map<String, String[]> map = new HashMap<>();
-		map.put("Ciencias", new String[]{"Economia", "Fisica", "Matematica", "Matematica Aplicada"});
-		map.put("Ciencias Administrativas", new String[]{"Administracion de Empresas", "Ingenieria de la Produccion"});
-		map.put("Geologia y Petroleos", new String[]{"Geologia", "Petroleos"});
-		map.put("Ingenieria Civil y Ambiental", new String[]{"Ingenieria Ambiental", "Ingenieria Civil"});
-		map.put("Ingenieria Electrica y Electronica", new String[]{"Electricidad", "Electronica y Automatizacion",
-				"Tecnologias de la Informacion", "Telecomunicaciones"});
-		map.put("Ingenieria Mecanica", new String[]{"Materiales", "Mecanica", "Mecatronica"});
-		map.put("Ingenieria Quimica y Agroindustria", new String[]{"Agroindustria", "Ingenieria Quimica"});
-		map.put("Ingenieria de Sistemas", new String[]{"Computacion", "Ciencia de Datos e Inteligencia Artificial",
-				"Software", "Sistemas de Informacion"});
+		map.put("Ciencias", new String[] { "Economia", "Fisica", "Matematica", "Matematica Aplicada" });
+		map.put("Ciencias Administrativas",
+				new String[] { "Administracion de Empresas", "Ingenieria de la Produccion" });
+		map.put("Geologia y Petroleos", new String[] { "Geologia", "Petroleos" });
+		map.put("Ingenieria Civil y Ambiental", new String[] { "Ingenieria Ambiental", "Ingenieria Civil" });
+		map.put("Ingenieria Electrica y Electronica", new String[] { "Electricidad", "Electronica y Automatizacion",
+				"Tecnologias de la Informacion", "Telecomunicaciones" });
+		map.put("Ingenieria Mecanica", new String[] { "Materiales", "Mecanica", "Mecatronica" });
+		map.put("Ingenieria Quimica y Agroindustria", new String[] { "Agroindustria", "Ingenieria Quimica" });
+		map.put("Ingenieria de Sistemas", new String[] { "Computacion", "Ciencia de Datos e Inteligencia Artificial",
+				"Software", "Sistemas de Informacion" });
 		return map;
 	}
 
@@ -385,7 +595,7 @@ public class MainFrame extends JFrame {
 				case 6 -> consultGrades();
 				case 7 -> calculateAverage();
 				case 8 -> sortStudents();
-				case 9 -> compareSearches();
+				case 9 -> compareSorts();
 				case 10 -> showTree();
 				case 11 -> showReports();
 			}
@@ -395,10 +605,9 @@ public class MainFrame extends JFrame {
 	}
 
 	private void registerStudent() throws Exception {
-		JTextField idField = new JTextField();
+		JTextField idCardField = new JTextField();
 		JTextField nameField = new JTextField();
 		JTextField lastNameField = new JTextField();
-		JTextField idCardField = new JTextField();
 
 		Map<String, String[]> facultiesCareers = getFacultiesCareersEPN();
 		String[] faculties = facultiesCareers.keySet().toArray(new String[0]);
@@ -416,31 +625,47 @@ public class MainFrame extends JFrame {
 		});
 
 		Object[] message = {
-			"Cedula:", idCardField,
-			"Nombre:", nameField,
-			"Apellido:", lastNameField,
-			"Facultad:", facultyCombo,
-			"Carrera:", careerCombo
+				"Cedula:", idCardField,
+				"Nombre:", nameField,
+				"Apellido:", lastNameField,
+				"Facultad:", facultyCombo,
+				"Carrera:", careerCombo
 		};
 
 		int option = JOptionPane.showConfirmDialog(this, message, "Registrar Estudiante", JOptionPane.OK_CANCEL_OPTION);
 		if (option == JOptionPane.OK_OPTION) {
+			String cedulaStr = idCardField.getText().trim();
+			String name = nameField.getText().trim();
+			String lastName = lastNameField.getText().trim();
+
+			if (name.isEmpty() || lastName.isEmpty()) {
+				throw new IllegalArgumentException("El nombre y el apellido no pueden ser vacios");
+			}
+
+			if (!name.matches("[a-zA-Z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]+") || !lastName.matches("[a-zA-Z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]+")) {
+				throw new IllegalArgumentException("El nombre y el apellido solo deben contener letras");
+			}
+
 			int id;
 			try {
-				id = Integer.parseInt(idCardField.getText().trim());
+				id = Integer.parseInt(cedulaStr);
 			} catch (NumberFormatException e) {
-				throw new Exception("La cedula debe ser un numero entero valido");
+				throw new IllegalArgumentException("La cedula debe ser un numero entero valido");
+			}
+
+			if (cedulaStr.length() != 10) {
+				throw new IllegalArgumentException("La cedula debe tener exactamente 10 digitos");
 			}
 
 			String career = careerCombo.getSelectedItem().toString();
 			String faculty = facultyCombo.getSelectedItem().toString();
 
-			StudentDTO sDto = new StudentDTO(0, id, nameField.getText(), lastNameField.getText(), career, faculty);
+			StudentDTO sDto = new StudentDTO(0, id, name, lastName, career, faculty);
 			GradesDTO gDto = new GradesDTO();
-			gDto.setGradesOfMath(new Float[]{0f, 0f, 0f, 0f, 0f});
-			gDto.setGradesOfPhysic(new Float[]{0f, 0f, 0f, 0f, 0f});
-			gDto.setGradesOfAlgebra(new Float[]{0f, 0f, 0f, 0f, 0f});
-			gDto.setGradesOfChemistry(new Float[]{0f, 0f, 0f, 0f, 0f});
+			gDto.setGradesOfMath(new Double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
+			gDto.setGradesOfPhysic(new Double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
+			gDto.setGradesOfAlgebra(new Double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
+			gDto.setGradesOfChemistry(new Double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
 
 			StudentClass sc = new StudentClass(sDto, gDto);
 			sc.createStudent(list, tree);
@@ -462,22 +687,24 @@ public class MainFrame extends JFrame {
 	}
 
 	private void searchStudent() throws Exception {
-		String[] options = {"Por facultad", "Por carrera", "Por ID"};
+		String[] options = { "Por facultad", "Por carrera", "Por ID" };
 		int type = JOptionPane.showOptionDialog(this, "Seleccione tipo de busqueda:", "Buscar Estudiante",
 				JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
-		if (type < 0) return;
+		if (type < 0)
+			return;
 
 		if (type == 2) {
 			String input = JOptionPane.showInputDialog(this, "Ingrese el ID (cedula):", "Buscar por ID",
 					JOptionPane.QUESTION_MESSAGE);
-			if (input == null || input.trim().isEmpty()) return;
+			if (input == null || input.trim().isEmpty())
+				return;
 
 			int id;
 			try {
 				id = Integer.parseInt(input.trim());
 			} catch (NumberFormatException e) {
-				throw new Exception("El ID debe ser un numero entero valido");
+				throw new IllegalArgumentException("El ID debe ser un numero entero valido");
 			}
 
 			StudentNode result = list.binarySearch(id);
@@ -499,12 +726,14 @@ public class MainFrame extends JFrame {
 		switch (type) {
 			case 0 -> {
 				String faculty = selectFaculty();
-				if (faculty == null) return;
+				if (faculty == null)
+					return;
 				criterion = new FacultyCriterion(faculty);
 			}
 			case 1 -> {
 				String career = selectCareer();
-				if (career == null) return;
+				if (career == null)
+					return;
 				criterion = new ProgramCriterion(career);
 			}
 		}
@@ -524,12 +753,14 @@ public class MainFrame extends JFrame {
 
 	private void deleteStudent() throws Exception {
 		StudentNode selected = selectStudent();
-		if (selected == null) return;
+		if (selected == null)
+			return;
 
 		int confirm = JOptionPane.showConfirmDialog(this,
 				"Eliminar a " + selected.getName() + " " + selected.getLastName() + "?",
 				"Confirmar eliminacion", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-		if (confirm != JOptionPane.YES_OPTION) return;
+		if (confirm != JOptionPane.YES_OPTION)
+			return;
 
 		StudentClass sc = new StudentClass();
 		sc.deleteStudent(selected.getId(), list, tree);
@@ -541,7 +772,8 @@ public class MainFrame extends JFrame {
 
 	private void updateGrade() throws Exception {
 		StudentNode selected = selectStudent();
-		if (selected == null) return;
+		if (selected == null)
+			return;
 
 		TreeNode node = tree.findNode(selected.getId());
 		if (node == null) {
@@ -549,19 +781,32 @@ public class MainFrame extends JFrame {
 			return;
 		}
 
-		String[] subjects = {"Matematica", "Fisica", "Algebra", "Quimica"};
+		String[] subjects = { "Matematica", "Fisica", "Algebra", "Quimica" };
 		int subjectOpt = JOptionPane.showOptionDialog(this, "Seleccione materia:", "Modificar Nota",
 				JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, subjects, subjects[0]);
 
-		if (subjectOpt < 0) return;
+		if (subjectOpt < 0)
+			return;
 
 		String subject;
-		Float[] currentGrades;
+		Double[] currentGrades;
 		switch (subjectOpt) {
-			case 0 -> { subject = "Math"; currentGrades = node.getGradesMath(); }
-			case 1 -> { subject = "Physic"; currentGrades = node.getGradesPhysic(); }
-			case 2 -> { subject = "Algebra"; currentGrades = node.getGradesAlgebra(); }
-			default -> { subject = "Chemistry"; currentGrades = node.getGradesChemistry(); }
+			case 0 -> {
+				subject = "Math";
+				currentGrades = node.getGradesMath();
+			}
+			case 1 -> {
+				subject = "Physic";
+				currentGrades = node.getGradesPhysic();
+			}
+			case 2 -> {
+				subject = "Algebra";
+				currentGrades = node.getGradesAlgebra();
+			}
+			default -> {
+				subject = "Chemistry";
+				currentGrades = node.getGradesChemistry();
+			}
 		}
 
 		String[] gradeItems = new String[currentGrades.length];
@@ -572,24 +817,26 @@ public class MainFrame extends JFrame {
 		String selectedGrade = (String) JOptionPane.showInputDialog(this, "Seleccione nota a modificar:",
 				"Notas", JOptionPane.QUESTION_MESSAGE, null, gradeItems, gradeItems[0]);
 
-		if (selectedGrade == null) return;
+		if (selectedGrade == null)
+			return;
 		int gradeIndex = Integer.parseInt(selectedGrade.split(":")[0].replace("Nota ", "")) - 1;
 
 		String newGradeStr = JOptionPane.showInputDialog(this, "Nueva nota (0.0 - 10.0):");
-		if (newGradeStr == null || newGradeStr.trim().isEmpty()) return;
+		if (newGradeStr == null || newGradeStr.trim().isEmpty())
+			return;
 
-		float newGrade;
+		double newGrade;
 		try {
-			newGrade = Float.parseFloat(newGradeStr.trim());
+			newGrade = Double.parseDouble(newGradeStr.trim());
 		} catch (NumberFormatException e) {
-			throw new Exception("Debe ingresar un numero valido");
+			throw new IllegalArgumentException("Debe ingresar un numero valido");
 		}
 
 		if (newGrade < 0.0 || newGrade > 10.0) {
 			throw new IllegalArgumentException("La nota debe estar entre 0.0 y 10.0");
 		}
 
-		Float[] updatedGrades = currentGrades.clone();
+		Double[] updatedGrades = currentGrades.clone();
 		updatedGrades[gradeIndex] = newGrade;
 
 		StudentClass sc = new StudentClass();
@@ -599,7 +846,8 @@ public class MainFrame extends JFrame {
 
 	private void consultGrades() throws Exception {
 		StudentNode selected = selectStudent();
-		if (selected == null) return;
+		if (selected == null)
+			return;
 
 		StudentClass sc = new StudentClass();
 		String result = sc.consultGrades(selected.getId(), tree);
@@ -611,11 +859,12 @@ public class MainFrame extends JFrame {
 	}
 
 	private void calculateAverage() throws Exception {
-		String[] options = {"Promedios individuales", "Mejor promedio", "Peor promedio"};
+		String[] options = { "Promedios individuales", "Mejor promedio", "Peor promedio" };
 		int sub = JOptionPane.showOptionDialog(this, "Seleccione opcion:", "Calcular Promedio",
 				JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
-		if (sub < 0) return;
+		if (sub < 0)
+			return;
 
 		String result;
 		switch (sub) {
@@ -654,21 +903,142 @@ public class MainFrame extends JFrame {
 		JOptionPane.showMessageDialog(this, textArea, "Estudiantes Ordenados", JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	private void compareSearches() throws Exception {
+	private void compareSorts() throws Exception {
 		if (list.isEmpty()) {
 			JOptionPane.showMessageDialog(this, "No hay estudiantes para comparar");
 			return;
 		}
 
-		StudentNode selected = selectStudent();
-		if (selected == null) return;
+		String[] sortOptions = { "Promedio general", "Por materia" };
+		int sortType = JOptionPane.showOptionDialog(this, "Seleccione tipo de promedio:", "Comparar Ordenamientos",
+				JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, sortOptions, sortOptions[0]);
 
-		String result = list.compareSearches(selected.getId());
+		if (sortType < 0)
+			return;
 
-		JTextArea textArea = new JTextArea(result);
+		String subject = null;
+		if (sortType == 1) {
+			String[] subjects = { "Matematica", "Fisica", "Algebra", "Quimica" };
+			int subjectOpt = JOptionPane.showOptionDialog(this, "Seleccione materia:", "Comparar Ordenamientos",
+					JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, subjects, subjects[0]);
+			if (subjectOpt < 0)
+				return;
+			subject = subjects[subjectOpt];
+		}
+
+		StudentNode[] nodes = list.toArray();
+		int n = nodes.length;
+		int[] ids = new int[n];
+		double[] avgs = new double[n];
+
+		for (int i = 0; i < n; i++) {
+			ids[i] = nodes[i].getId();
+			TreeNode node = tree.findNode(ids[i]);
+			if (node == null) {
+				avgs[i] = 0;
+				continue;
+			}
+			if (sortType == 0) {
+				avgs[i] = calculateGeneralAverage(node);
+			} else {
+				avgs[i] = calculateSubjectAverage(node, subject);
+			}
+		}
+
+		double[] arrBubble = avgs.clone();
+		double[] arrQuick = avgs.clone();
+
+		long startBubble = System.nanoTime();
+		SortedMethod.bubbleSort(arrBubble);
+		long endBubble = System.nanoTime();
+		long timeBubble = endBubble - startBubble;
+
+		long startQuick = System.nanoTime();
+		SortedMethod.quickSort(arrQuick);
+		long endQuick = System.nanoTime();
+		long timeQuick = endQuick - startQuick;
+
+		StringBuilder sb = new StringBuilder();
+		sb.append("=== Comparacion de ordenamientos ===\n");
+		sb.append("Tipo: ").append(sortType == 0 ? "Promedio general" : subject).append("\n\n");
+
+		sb.append("Bubble Sort:  ").append(timeBubble).append(" ns\n");
+		sb.append("Quick Sort:   ").append(timeQuick).append(" ns\n\n");
+
+		if (timeQuick > 0)
+			sb.append("Quick Sort fue ").append(timeBubble / timeQuick).append("x mas rapido\n\n");
+
+		sb.append("--- Orden Bubble Sort (mayor a menor) ---\n");
+		for (int i = arrBubble.length - 1; i >= 0; i--) {
+			for (int j = 0; j < n; j++) {
+				if (avgs[j] == arrBubble[i]) {
+					sb.append(ids[j]).append(" | Promedio: ").append(arrBubble[i]).append("\n");
+					break;
+				}
+			}
+		}
+
+		sb.append("\n--- Orden Quick Sort (mayor a menor) ---\n");
+		for (int i = arrQuick.length - 1; i >= 0; i--) {
+			for (int j = 0; j < n; j++) {
+				if (avgs[j] == arrQuick[i]) {
+					sb.append(ids[j]).append(" | Promedio: ").append(arrQuick[i]).append("\n");
+					break;
+				}
+			}
+		}
+
+		JTextArea textArea = new JTextArea(sb.toString());
 		textArea.setEditable(false);
 		textArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
-		JOptionPane.showMessageDialog(this, textArea, "Comparacion de Busquedas", JOptionPane.INFORMATION_MESSAGE);
+		JScrollPane scrollPane = new JScrollPane(textArea);
+		scrollPane.setPreferredSize(new Dimension(500, 400));
+		JOptionPane.showMessageDialog(this, scrollPane, "Comparacion de Ordenamientos",
+				JOptionPane.INFORMATION_MESSAGE);
+	}
+
+	private double calculateGeneralAverage(TreeNode node) {
+		double sum = 0;
+		int count = 0;
+
+		if (node.getGradesMath() != null) {
+			for (double g : node.getGradesMath())
+				sum += g;
+			count++;
+		}
+		if (node.getGradesPhysic() != null) {
+			for (double g : node.getGradesPhysic())
+				sum += g;
+			count++;
+		}
+		if (node.getGradesAlgebra() != null) {
+			for (double g : node.getGradesAlgebra())
+				sum += g;
+			count++;
+		}
+		if (node.getGradesChemistry() != null) {
+			for (double g : node.getGradesChemistry())
+				sum += g;
+			count++;
+		}
+
+		return (count > 0) ? sum / (count * 5) : 0;
+	}
+
+	private double calculateSubjectAverage(TreeNode node, String subject) {
+		Double[] grades = null;
+		switch (subject) {
+			case "Matematica" -> grades = node.getGradesMath();
+			case "Fisica" -> grades = node.getGradesPhysic();
+			case "Algebra" -> grades = node.getGradesAlgebra();
+			case "Quimica" -> grades = node.getGradesChemistry();
+		}
+		if (grades == null)
+			return 0;
+		double sum = 0;
+		for (double g : grades)
+			sum += g;
+		return sum / grades.length;
 	}
 
 	private void showTree() throws Exception {
@@ -693,13 +1063,17 @@ public class MainFrame extends JFrame {
 			appendInOrder(node.getLeft(), sb);
 			sb.append("ID: ").append(node.getId()).append("\n");
 			sb.append("Matematica: ");
-			for (float g : node.getGradesMath()) sb.append(g).append(" ");
+			for (double g : node.getGradesMath())
+				sb.append(g).append(" ");
 			sb.append("\nFisica: ");
-			for (float g : node.getGradesPhysic()) sb.append(g).append(" ");
+			for (double g : node.getGradesPhysic())
+				sb.append(g).append(" ");
 			sb.append("\nAlgebra: ");
-			for (float g : node.getGradesAlgebra()) sb.append(g).append(" ");
+			for (double g : node.getGradesAlgebra())
+				sb.append(g).append(" ");
 			sb.append("\nQuimica: ");
-			for (float g : node.getGradesChemistry()) sb.append(g).append(" ");
+			for (double g : node.getGradesChemistry())
+				sb.append(g).append(" ");
 			sb.append("\n\n");
 			appendInOrder(node.getRight(), sb);
 		}
@@ -707,26 +1081,42 @@ public class MainFrame extends JFrame {
 
 	private void showReports() throws Exception {
 		String[] options = {
-			"Listado completo",
-			"Promedios individuales",
-			"Mejor promedio",
-			"Peor promedio",
-			"Ranking general"
+				"Listado completo",
+				"Promedios individuales",
+				"Mejor promedio",
+				"Peor promedio",
+				"Ranking general"
 		};
 
 		int sub = JOptionPane.showOptionDialog(this, "Seleccione reporte:", "Reportes",
 				JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
-		if (sub < 0) return;
+		if (sub < 0)
+			return;
 
 		String content;
 		String fileName;
 		switch (sub) {
-			case 0 -> { content = reports.report1(list); fileName = "reporte1_listado_completo.txt"; }
-			case 1 -> { content = reports.report2(list, tree); fileName = "reporte2_promedios.txt"; }
-			case 2 -> { content = reports.report3(list, tree); fileName = "reporte3_mejor.txt"; }
-			case 3 -> { content = reports.report4(list, tree); fileName = "reporte4_peor.txt"; }
-			default -> { content = reports.report5(list, tree); fileName = "reporte5_ranking.txt"; }
+			case 0 -> {
+				content = reports.report1(list);
+				fileName = "reporte1_listado_completo.txt";
+			}
+			case 1 -> {
+				content = reports.report2(list, tree);
+				fileName = "reporte2_promedios.txt";
+			}
+			case 2 -> {
+				content = reports.report3(list, tree);
+				fileName = "reporte3_mejor.txt";
+			}
+			case 3 -> {
+				content = reports.report4(list, tree);
+				fileName = "reporte4_peor.txt";
+			}
+			default -> {
+				content = reports.report5(list, tree);
+				fileName = "reporte5_ranking.txt";
+			}
 		}
 
 		JTextArea textArea = new JTextArea(content);
@@ -735,8 +1125,18 @@ public class MainFrame extends JFrame {
 		JScrollPane scrollPane = new JScrollPane(textArea);
 		scrollPane.setPreferredSize(new Dimension(500, 400));
 
-		int exportChoice = JOptionPane.showConfirmDialog(this, scrollPane, "Reporte", JOptionPane.YES_NO_OPTION);
-		if (exportChoice == JOptionPane.YES_OPTION) {
+		JLabel questionLabel = new JLabel("Desea exportar el reporte a un archivo .txt?");
+		questionLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
+		questionLabel.setBorder(new EmptyBorder(8, 0, 8, 0));
+
+		JPanel panel = new JPanel(new BorderLayout());
+		panel.add(questionLabel, BorderLayout.NORTH);
+		panel.add(scrollPane, BorderLayout.CENTER);
+
+		String[] exportOptions = { "Si", "No" };
+		int exportChoice = JOptionPane.showOptionDialog(this, panel, "Reporte",
+				JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, exportOptions, exportOptions[0]);
+		if (exportChoice == 0) {
 			reports.exportToTxt(content, fileName);
 			JOptionPane.showMessageDialog(this, "Reporte exportado: " + fileName);
 		}

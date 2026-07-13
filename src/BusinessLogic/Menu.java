@@ -84,7 +84,6 @@ public class Menu {
 			case 6 -> consultGrades();
 			case 7 -> showAverages();
 			case 8 -> sortStudents();
-			case 9 -> compareSearches();
 			case 10 -> tree.inOrderPrint(tree.getRoot());
 			case 11 -> showReports();
 			case 0 -> {
@@ -107,10 +106,10 @@ public class Menu {
 
 		StudentDTO sDto = new StudentDTO(0, id, name, lastName, career, faculty);
 		GradesDTO gDto = new GradesDTO();
-		gDto.setGradesOfMath(new Float[] { 0f, 0f, 0f, 0f, 0f });
-		gDto.setGradesOfPhysic(new Float[] { 0f, 0f, 0f, 0f, 0f });
-		gDto.setGradesOfAlgebra(new Float[] { 0f, 0f, 0f, 0f, 0f });
-		gDto.setGradesOfChemistry(new Float[] { 0f, 0f, 0f, 0f, 0f });
+		gDto.setGradesOfMath(new Double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
+		gDto.setGradesOfPhysic(new Double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
+		gDto.setGradesOfAlgebra(new Double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
+		gDto.setGradesOfChemistry(new Double[] { 0.0, 0.0, 0.0, 0.0, 0.0 });
 
 		StudentClass sc = new StudentClass(sDto, gDto);
 		sc.createStudent(list, tree);
@@ -253,7 +252,7 @@ public class Menu {
 		int subjectOpt = readInt();
 
 		String subject;
-		Float[] currentGrades;
+		Double[] currentGrades;
 		switch (subjectOpt) {
 			case 1 -> {
 				subject = "Math";
@@ -290,14 +289,14 @@ public class Menu {
 		}
 
 		IO.print("Nueva nota: ");
-		Float newGrade = scanner.nextFloat();
+		Double newGrade = scanner.nextDouble();
 		scanner.nextLine();
 
 		if (newGrade < 0.0 || newGrade > 10.0) {
 			throw new IllegalArgumentException("La nota debe estar entre 0.0 y 10.0");
 		}
 
-		Float[] updatedGrades = currentGrades.clone();
+		Double[] updatedGrades = currentGrades.clone();
 		updatedGrades[gradeIndex] = newGrade;
 
 		StudentClass sc = new StudentClass();
@@ -341,18 +340,6 @@ public class Menu {
 		for (int i = 0; i < array.length; i++) {
 			IO.println(array[i].getId() + " - " + array[i].getName() + " " + array[i].getLastName());
 		}
-	}
-
-	private void compareSearches() throws Exception {
-		if (list.isEmpty()) {
-			IO.println("No hay estudiantes para comparar");
-			return;
-		}
-
-		IO.print("ID del estudiante: ");
-		int id = readInt();
-		String result = list.compareSearches(id);
-		IO.println(result);
 	}
 
 	private void showReports() throws Exception {
