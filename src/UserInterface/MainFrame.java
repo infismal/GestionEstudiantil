@@ -91,7 +91,7 @@ public class MainFrame extends JFrame {
 		brand.setMaximumSize(new Dimension(224, 100));
 
 		JLabel logo = new JLabel("\u25C6");
-		logo.setFont(new Font("SansSerif", Font.PLAIN, 26));
+		logo.setFont(new Font("SansSerif", Font.PLAIN, 24));
 		logo.setForeground(ACCENT);
 		logo.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -312,7 +312,7 @@ public class MainFrame extends JFrame {
 		gbc.insets = new Insets(0, 0, 12, 0);
 		gbc.fill = GridBagConstraints.HORIZONTAL;
 		contentArea.add(wrapWithShadow(createInfoCard(
-				"\u2795", "Estudiantes registrados", String.valueOf(list.getCount()), ACCENT)), gbc);
+				"Estudiantes registrados", String.valueOf(list.getCount()), ACCENT)), gbc);
 
 		gbc.gridy = 2;
 		gbc.insets = new Insets(0, 0, 0, 0);
@@ -340,7 +340,7 @@ public class MainFrame extends JFrame {
 		return wrapper;
 	}
 
-	private JPanel createInfoCard(String icon, String label, String value, Color accent) {
+	private JPanel createInfoCard(String label, String value, Color accent) {
 		JPanel card = new JPanel() {
 			@Override
 			protected void paintComponent(Graphics g) {
@@ -357,11 +357,6 @@ public class MainFrame extends JFrame {
 		card.setLayout(new BorderLayout());
 		card.setBorder(new EmptyBorder(16, 18, 16, 16));
 		card.setPreferredSize(new Dimension(200, 110));
-
-		JLabel iconLbl = new JLabel(icon);
-		iconLbl.setFont(new Font("SansSerif", Font.PLAIN, 18));
-		iconLbl.setForeground(accent);
-		card.add(iconLbl, BorderLayout.WEST);
 
 		JPanel textPanel = new JPanel();
 		textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS));
