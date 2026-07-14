@@ -95,7 +95,7 @@ public class MainFrame extends JFrame {
 		logo.setForeground(ACCENT);
 		logo.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-		JLabel appName = new JLabel("Gestion Estudiantil");
+		JLabel appName = new JLabel("POLI-GESTION");
 		appName.setFont(new Font("SansSerif", Font.BOLD, 15));
 		appName.setForeground(TEXT_ON_DARK);
 		appName.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -118,9 +118,9 @@ public class MainFrame extends JFrame {
 		// Section: Gestion
 		sidebar.add(createSectionLabel("GESTION"));
 		sidebar.add(Box.createVerticalStrut(4));
-		sidebar.add(createSidebarButton("  Registrar", 1));
+		sidebar.add(createSidebarButton("  Nuevo Estudiante", 1));
 		sidebar.add(Box.createVerticalStrut(2));
-		sidebar.add(createSidebarButton("  Mostrar lista", 2));
+		sidebar.add(createSidebarButton("  Listar Estudiantes", 2));
 		sidebar.add(Box.createVerticalStrut(2));
 		sidebar.add(createSidebarButton("  Buscar", 3));
 		sidebar.add(Box.createVerticalStrut(2));
@@ -137,18 +137,18 @@ public class MainFrame extends JFrame {
 		sidebar.add(Box.createVerticalStrut(2));
 		sidebar.add(createSidebarButton("  Consultar notas", 6));
 		sidebar.add(Box.createVerticalStrut(2));
-		sidebar.add(createSidebarButton("  Calcular promedio", 7));
+		sidebar.add(createSidebarButton("  Calcular promedios", 7));
 
 		sidebar.add(Box.createVerticalStrut(8));
 		sidebar.add(createSidebarSeparator());
 		sidebar.add(Box.createVerticalStrut(8));
 
 		// Section: Herramientas
-		sidebar.add(createSectionLabel("HERRAMIENTAS"));
+		sidebar.add(createSectionLabel("ORDENAMIENTOS"));
 		sidebar.add(Box.createVerticalStrut(4));
 		sidebar.add(createSidebarButton("  Ordenar", 8));
 		sidebar.add(Box.createVerticalStrut(2));
-		sidebar.add(createSidebarButton("  Comparar ordenamientos", 9));
+		sidebar.add(createSidebarButton("  Mostrar Ranking", 9));
 
 		sidebar.add(Box.createVerticalStrut(8));
 		sidebar.add(createSidebarSeparator());
@@ -159,7 +159,7 @@ public class MainFrame extends JFrame {
 		sidebar.add(Box.createVerticalStrut(4));
 		sidebar.add(createSidebarButton("  Ver arbol", 10));
 		sidebar.add(Box.createVerticalStrut(2));
-		sidebar.add(createSidebarButton("  Reportes", 11));
+		sidebar.add(createSidebarButton("  Exportar reportes", 11));
 
 		sidebar.add(Box.createVerticalGlue());
 
@@ -680,7 +680,7 @@ public class MainFrame extends JFrame {
 	}
 
 	private void showStudents() throws Exception {
-		String content = reports.report1(list);
+		String content = reports.listAllStudents(list);
 		JTextArea textArea = new JTextArea(content);
 		textArea.setEditable(false);
 		textArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
@@ -1081,16 +1081,16 @@ public class MainFrame extends JFrame {
 			sb.append("ID: ").append(node.getId()).append("\n");
 			sb.append("Matematica: ");
 			for (double g : node.getGradesMath())
-				sb.append(g).append(" ");
+				sb.append(String.format("%.2f", g)).append(" ");
 			sb.append("\nFisica: ");
 			for (double g : node.getGradesPhysic())
-				sb.append(g).append(" ");
+				sb.append(String.format("%.2f", g)).append(" ");
 			sb.append("\nAlgebra: ");
 			for (double g : node.getGradesAlgebra())
-				sb.append(g).append(" ");
+				sb.append(String.format("%.2f", g)).append(" ");
 			sb.append("\nQuimica: ");
 			for (double g : node.getGradesChemistry())
-				sb.append(g).append(" ");
+				sb.append(String.format("%.2f", g)).append(" ");
 			sb.append("\n\n");
 			appendInOrder(node.getRight(), sb);
 		}
@@ -1115,23 +1115,23 @@ public class MainFrame extends JFrame {
 		String fileName;
 		switch (sub) {
 			case 0 -> {
-				content = reports.report1(list);
+				content = reports.listAllStudents(list);
 				fileName = "reporte1_listado_completo.txt";
 			}
 			case 1 -> {
-				content = reports.report2(list, tree);
+				content = reports.individualAverages(list, tree);
 				fileName = "reporte2_promedios.txt";
 			}
 			case 2 -> {
-				content = reports.report3(list, tree);
+				content = reports.bestAverage(list, tree);
 				fileName = "reporte3_mejor.txt";
 			}
 			case 3 -> {
-				content = reports.report4(list, tree);
+				content = reports.worstAverage(list, tree);
 				fileName = "reporte4_peor.txt";
 			}
 			default -> {
-				content = reports.report5(list, tree);
+				content = reports.rankingByAverage(list, tree);
 				fileName = "reporte5_ranking.txt";
 			}
 		}

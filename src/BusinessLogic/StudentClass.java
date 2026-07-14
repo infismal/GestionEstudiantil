@@ -205,16 +205,16 @@ public class StudentClass {
 		sb.append("Notas del estudiante ID: ").append(id).append("\n");
 		sb.append("Matematica:  ");
 		for (double g : node.getGradesMath())
-			sb.append(g).append(" ");
+			sb.append(String.format("%.2f", g)).append(" |  ");
 		sb.append("\nFisica:      ");
 		for (double g : node.getGradesPhysic())
-			sb.append(g).append(" ");
+			sb.append(String.format("%.2f", g)).append(" |  ");
 		sb.append("\nAlgebra:     ");
 		for (double g : node.getGradesAlgebra())
-			sb.append(g).append(" ");
+			sb.append(String.format("%.2f", g)).append(" |  ");
 		sb.append("\nQuimica:     ");
 		for (double g : node.getGradesChemistry())
-			sb.append(g).append(" ");
+			sb.append(String.format("%.2f", g)).append(" |  ");
 		return sb.toString();
 	}
 }

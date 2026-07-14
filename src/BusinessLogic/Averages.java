@@ -18,7 +18,7 @@ public class Averages {
 			TreeNode node = tree.findNode(aux.getId());
 			double avg = calculateAverage(node);
 			sb.append(aux.getName()).append(" ").append(aux.getLastName())
-					.append(" | Promedio: ").append(avg).append("\n");
+					.append(" | Promedio: ").append(String.format("%.2f", avg)).append("\n");
 			aux = aux.getNext();
 		}
 		return sb.toString();
@@ -45,7 +45,7 @@ public class Averages {
 		}
 
 		StringBuilder sb = new StringBuilder();
-		sb.append("Mejor promedio: ").append(bestAvg).append("\n");
+		sb.append("Mejor promedio: ").append(String.format("%.2f", bestAvg)).append("\n");
 		aux = list.getTop();
 		while (aux != null) {
 			TreeNode node = tree.findNode(aux.getId());
@@ -79,7 +79,7 @@ public class Averages {
 		}
 
 		StringBuilder sb = new StringBuilder();
-		sb.append("Peor promedio: ").append(worstAvg).append("\n");
+		sb.append("Peor promedio: ").append(String.format("%.2f", worstAvg)).append("\n");
 		aux = list.getTop();
 		while (aux != null) {
 			TreeNode node = tree.findNode(aux.getId());

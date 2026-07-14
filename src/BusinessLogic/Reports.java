@@ -6,14 +6,14 @@ import java.io.PrintWriter;
 
 public class Reports {
 
-	public String report1(StudentList list) throws IllegalArgumentException {
+	public String listAllStudents(StudentList list) throws IllegalArgumentException {
 		if (list == null) {
 			throw new IllegalArgumentException("La lista no puede ser nula");
 		}
 		return list.toString();
 	}
 
-	public String report2(StudentList list, GradesTree tree) throws IllegalArgumentException {
+	public String individualAverages(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
 		}
@@ -37,7 +37,7 @@ public class Reports {
 		return sb.toString();
 	}
 
-	public String report3(StudentList list, GradesTree tree) throws IllegalArgumentException {
+	public String bestAverage(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
 		}
@@ -70,7 +70,7 @@ public class Reports {
 		return sb.toString();
 	}
 
-	public String report4(StudentList list, GradesTree tree) throws IllegalArgumentException {
+	public String worstAverage(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
 		}
@@ -103,7 +103,7 @@ public class Reports {
 		return sb.toString();
 	}
 
-	public String report5(StudentList list, GradesTree tree) throws IllegalArgumentException {
+	public String rankingByAverage(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
 		}

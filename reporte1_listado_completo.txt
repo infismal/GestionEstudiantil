@@ -1,0 +1,154 @@
+-------------------------------
+Estudiante:	Carlos Mendoza
+Facultad:	Ingenieria de Sistemas
+Carrera:	Computacion
+ID del Estudiante:	1715438926
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Andrea Suarez
+Facultad:	Ciencias
+Carrera:	Fisica
+ID del Estudiante:	1738214570
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Luis Ramirez
+Facultad:	Ingenieria Civil y Ambiental
+Carrera:	Ingenieria Civil
+ID del Estudiante:	1702958461
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Diana Castañeda
+Facultad:	Ingenieria Mecanica
+Carrera:	Mecatronica
+ID del Estudiante:	1746732819
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Marco Valencia
+Facultad:	Ciencias Administrativas
+Carrera:	Administracion de Empresas
+ID del Estudiante:	1721059384
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Laura Herrera
+Facultad:	Ingenieria Quimica y Agroindustria
+Carrera:	Ingenieria Quimica
+ID del Estudiante:	1734826750
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Esteban Morales
+Facultad:	Geologia y Petroleos
+Carrera:	Petroleos
+ID del Estudiante:	1709174263
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Paola Viteri
+Facultad:	Ingenieria de Sistemas
+Carrera:	Software
+ID del Estudiante:	1752368049
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Javier Cornejo
+Facultad:	Ingenieria Electrica y Electronica
+Carrera:	Electronica y Automatizacion
+ID del Estudiante:	1718605392
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Maria Salazar
+Facultad:	Ciencias
+Carrera:	Matematica
+ID del Estudiante:	1743182607
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Ricardo Chacon
+Facultad:	Ingenieria Electrica y Electronica
+Carrera:	Telecomunicaciones
+ID del Estudiante:	1706547931
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Veronica Borja
+Facultad:	Ingenieria Civil y Ambiental
+Carrera:	Ingenieria Ambiental
+ID del Estudiante:	1729836105
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Sebastian Paredes
+Facultad:	Ciencias Administrativas
+Carrera:	Ingenieria de la Produccion
+ID del Estudiante:	1751473820
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Camila Reinoso
+Facultad:	Ingenieria Quimica y Agroindustria
+Carrera:	Agroindustria
+ID del Estudiante:	1713769458
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Diego Lopez
+Facultad:	Ciencias
+Carrera:	Economia
+ID del Estudiante:	1736295017
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Natalia Guerrero
+Facultad:	Ingenieria de Sistemas
+Carrera:	Ciencia de Datos e Inteligencia Artificial
+ID del Estudiante:	1748521683
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Andres Chavez
+Facultad:	Geologia y Petroleos
+Carrera:	Geologia
+ID del Estudiante:	1725608394
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Isabel Medina
+Facultad:	Ingenieria Mecanica
+Carrera:	Materiales
+ID del Estudiante:	1707354826
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Oscar Ponce
+Facultad:	Ingenieria Electrica y Electronica
+Carrera:	Electricidad
+ID del Estudiante:	1739187245
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Tatiana Gomez
+Facultad:	Ingenieria de Sistemas
+Carrera:	Sistemas de Informacion
+ID del Estudiante:	1710462538
+Fecha de Creacion: 2026-07-13 16:56:35
+Fecha de Modificacion: 2026-07-13 16:56:35
+-------------------------------
+Estudiante:	Stephanie Lozada
+Facultad:	Ingenieria de Sistemas
+Carrera:	Computacion
+ID del Estudiante:	1805147301
+Fecha de Creacion: 2026-07-13 16:57:05
+Fecha de Modificacion: 2026-07-13 16:58:03
+-------------------------------
+Estudiante:	Ismael Heredia
+Facultad:	Ingenieria de Sistemas
+Carrera:	Computacion
+ID del Estudiante:	1726754706
+Fecha de Creacion: 2026-07-14 11:32:07
+Fecha de Modificacion: 2026-07-14 11:33:38
