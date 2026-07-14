@@ -20,6 +20,10 @@ public class SortedMethod {
 	}
 
 	public static void bubbleSort(double[] array) throws IllegalArgumentException {
+		bubbleSort(array, null);
+	}
+
+	public static void bubbleSort(double[] array, int[] counter) throws IllegalArgumentException {
 		if (array == null) {
 			throw new IllegalArgumentException("El array no puede ser nulo");
 		}
@@ -27,6 +31,7 @@ public class SortedMethod {
 		int n = array.length;
 		for (int i = 0; i < n - 1; i++) {
 			for (int j = 0; j < n - i - 1; j++) {
+				if (counter != null) counter[0]++;
 				if (array[j] > array[j + 1]) {
 					double aux = array[j];
 					array[j] = array[j + 1];
@@ -37,25 +42,30 @@ public class SortedMethod {
 	}
 
 	public static void quickSort(double[] array) throws IllegalArgumentException {
+		quickSort(array, null);
+	}
+
+	public static void quickSort(double[] array, int[] counter) throws IllegalArgumentException {
 		if (array == null) {
 			throw new IllegalArgumentException("El array no puede ser nulo");
 		}
-		quickSort(array, 0, array.length - 1);
+		quickSort(array, 0, array.length - 1, counter);
 	}
 
-	private static void quickSort(double[] array, int low, int high) {
+	private static void quickSort(double[] array, int low, int high, int[] counter) {
 		if (low < high) {
-			int pivotIndex = partition(array, low, high);
-			quickSort(array, low, pivotIndex - 1);
-			quickSort(array, pivotIndex + 1, high);
+			int pivotIndex = partition(array, low, high, counter);
+			quickSort(array, low, pivotIndex - 1, counter);
+			quickSort(array, pivotIndex + 1, high, counter);
 		}
 	}
 
-	private static int partition(double[] array, int low, int high) {
+	private static int partition(double[] array, int low, int high, int[] counter) {
 		double pivot = array[high];
 		int i = low - 1;
 
 		for (int j = low; j < high; j++) {
+			if (counter != null) counter[0]++;
 			if (array[j] <= pivot) {
 				i++;
 				double temp = array[i];

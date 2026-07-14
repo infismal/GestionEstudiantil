@@ -929,10 +929,12 @@ public class MainFrame extends JFrame {
 		StudentNode[] nodes = list.toArray();
 		int n = nodes.length;
 		int[] ids = new int[n];
+		String[] names = new String[n];
 		double[] avgs = new double[n];
 
 		for (int i = 0; i < n; i++) {
 			ids[i] = nodes[i].getId();
+			names[i] = nodes[i].getName() + " " + nodes[i].getLastName();
 			TreeNode node = tree.findNode(ids[i]);
 			if (node == null) {
 				avgs[i] = 0;
@@ -947,14 +949,16 @@ public class MainFrame extends JFrame {
 
 		double[] arrBubble = avgs.clone();
 		double[] arrQuick = avgs.clone();
+		int[] compBubble = { 0 };
+		int[] compQuick = { 0 };
 
 		long startBubble = System.nanoTime();
-		SortedMethod.bubbleSort(arrBubble);
+		SortedMethod.bubbleSort(arrBubble, compBubble);
 		long endBubble = System.nanoTime();
 		long timeBubble = endBubble - startBubble;
 
 		long startQuick = System.nanoTime();
-		SortedMethod.quickSort(arrQuick);
+		SortedMethod.quickSort(arrQuick, compQuick);
 		long endQuick = System.nanoTime();
 		long timeQuick = endQuick - startQuick;
 
@@ -962,17 +966,25 @@ public class MainFrame extends JFrame {
 		sb.append("=== Comparacion de ordenamientos ===\n");
 		sb.append("Tipo: ").append(sortType == 0 ? "Promedio general" : subject).append("\n\n");
 
-		sb.append("Bubble Sort:  ").append(timeBubble).append(" ns\n");
-		sb.append("Quick Sort:   ").append(timeQuick).append(" ns\n\n");
+		sb.append("Bubble Sort:\n");
+		sb.append("  Tiempo:       ").append(timeBubble).append(" ns\n");
+		sb.append("  Comparaciones: ").append(compBubble[0]).append("\n\n");
+
+		sb.append("Quick Sort:\n");
+		sb.append("  Tiempo:       ").append(timeQuick).append(" ns\n");
+		sb.append("  Comparaciones: ").append(compQuick[0]).append("\n\n");
 
 		if (timeQuick > 0)
-			sb.append("Quick Sort fue ").append(timeBubble / timeQuick).append("x mas rapido\n\n");
+			sb.append("Quick Sort fue ").append(timeBubble / timeQuick).append("x mas rapido\n");
+		if (compBubble[0] > 0)
+			sb.append("Bubble Sort hizo ").append(compBubble[0] / Math.max(compQuick[0], 1)).append("x mas comparaciones\n");
 
 		sb.append("--- Orden Bubble Sort (mayor a menor) ---\n");
 		for (int i = arrBubble.length - 1; i >= 0; i--) {
 			for (int j = 0; j < n; j++) {
 				if (avgs[j] == arrBubble[i]) {
-					sb.append(ids[j]).append(" | Promedio: ").append(arrBubble[i]).append("\n");
+					sb.append(ids[j]).append(" - ").append(names[j])
+							.append(" | Promedio: ").append(String.format("%.2f", arrBubble[i])).append("\n");
 					break;
 				}
 			}
@@ -982,7 +994,8 @@ public class MainFrame extends JFrame {
 		for (int i = arrQuick.length - 1; i >= 0; i--) {
 			for (int j = 0; j < n; j++) {
 				if (avgs[j] == arrQuick[i]) {
-					sb.append(ids[j]).append(" | Promedio: ").append(arrQuick[i]).append("\n");
+					sb.append(ids[j]).append(" - ").append(names[j])
+							.append(" | Promedio: ").append(String.format("%.2f", arrQuick[i])).append("\n");
 					break;
 				}
 			}

@@ -24,19 +24,6 @@ public class StudentDTO {
         this.faculty = faculty;
     }
 
-    public StudentDTO(Integer idStudent, Integer id, String name, String lastName, String career, String faculty,
-            String state, String creationDate, String modifiedDate) {
-        this.idStudent = idStudent;
-        this.id = id;
-        this.name = name;
-        this.lastName = lastName;
-        this.career = career;
-        this.faculty = faculty;
-        this.state = state;
-        this.creationDate = creationDate;
-        this.modifiedDate = modifiedDate;
-    }
-
 	public Integer getIdStudent() {
 		return idStudent;
 	}

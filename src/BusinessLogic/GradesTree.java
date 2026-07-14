@@ -1,7 +1,5 @@
 package BusinessLogic;
 
-import java.util.List;
-
 public class GradesTree {
 	private TreeNode root;
 
@@ -107,70 +105,6 @@ public class GradesTree {
 			rightSubTree = rightSubTree.getLeft();
 		}
 		return rightSubTree;
-	}
-
-	public void inOrderPrint(TreeNode node) {
-		if (node != null) {
-			inOrderPrint(node.getLeft());
-			IO.println("ID: " + node.getId() + " | NOTAS: ");
-			IO.print("Matematica: ");
-			for (int i = 0; i < node.getGradesMath().length; i++) {
-				IO.print(node.getGradesMath()[i] + " ");
-			}
-			IO.println();
-			IO.print("Fisica: ");
-			for (int i = 0; i < node.getGradesPhysic().length; i++) {
-				IO.print(node.getGradesPhysic()[i] + " ");
-			}
-			IO.println();
-			IO.print("Algebra: ");
-			for (int i = 0; i < node.getGradesAlgebra().length; i++) {
-				IO.print(node.getGradesAlgebra()[i] + " ");
-			}
-			IO.println();
-			IO.print("Quimica: ");
-			for (int i = 0; i < node.getGradesChemistry().length; i++) {
-				IO.print(node.getGradesChemistry()[i] + " ");
-			}
-			IO.println();
-
-			inOrderPrint(node.getRight());
-		}
-	}
-
-	public List<StudentGrades> inOrderGetGrades(TreeNode node, String subject, List<StudentGrades> grades)
-			throws IllegalArgumentException {
-		if (subject == null || subject.isEmpty()) {
-			throw new IllegalArgumentException("La materia no puede ser nula o vacia");
-		}
-
-		StudentGrades temp;
-		if (node == null) {
-			return grades;
-		}
-		inOrderGetGrades(node.getLeft(), subject, grades);
-		switch (subject) {
-			case "Math" -> {
-				temp = new StudentGrades(node.getGradesMath(), node.getId());
-				grades.add(temp);
-			}
-			case "Algebra" -> {
-				temp = new StudentGrades(node.getGradesAlgebra(), node.getId());
-				grades.add(temp);
-			}
-			case "Chemistry" -> {
-				temp = new StudentGrades(node.getGradesChemistry(), node.getId());
-				grades.add(temp);
-			}
-			case "Physic" -> {
-				temp = new StudentGrades(node.getGradesPhysic(), node.getId());
-				grades.add(temp);
-			}
-			default -> throw new IllegalArgumentException("Materia invalida: " + subject);
-		}
-		inOrderGetGrades(node.getRight(), subject, grades);
-
-		return grades;
 	}
 
 	public void update(int id, Double[] grades, String subject) throws IllegalArgumentException {

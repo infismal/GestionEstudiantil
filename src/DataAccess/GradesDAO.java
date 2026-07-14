@@ -170,9 +170,4 @@ public class GradesDAO implements IDAO<GradesDTO> {
 		return true;
 	}
 
-	@Override
-	public boolean update(GradesDTO entity) throws SQLException {
-		return false;
-	}
-
 }
