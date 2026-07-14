@@ -418,9 +418,6 @@ public class MainFrame extends JFrame {
 		listPanel.setLayout(new BoxLayout(listPanel, BoxLayout.Y_AXIS));
 		listPanel.setOpaque(false);
 
-		String[] colors = { "\u25CF ", "\u25CF ", "\u25CF ", "\u25CF " };
-		Color[] itemColors = { ACCENT_PURPLE, ACCENT, new Color(245, 158, 11), ACCENT };
-
 		for (int i = 0; i < data.length; i++) {
 			JLabel item = new JLabel(data[i][0] + "  " + data[i][1]);
 			item.setFont(new Font("SansSerif", Font.PLAIN, 13));
@@ -448,25 +445,29 @@ public class MainFrame extends JFrame {
 			if (node != null) {
 				if (node.getGradesMath() != null) {
 					double avg = 0;
-					for (double g : node.getGradesMath()) avg += g;
+					for (double g : node.getGradesMath())
+						avg += g;
 					sumMath += avg / node.getGradesMath().length;
 					countMath++;
 				}
 				if (node.getGradesPhysic() != null) {
 					double avg = 0;
-					for (double g : node.getGradesPhysic()) avg += g;
+					for (double g : node.getGradesPhysic())
+						avg += g;
 					sumPhysic += avg / node.getGradesPhysic().length;
 					countPhysic++;
 				}
 				if (node.getGradesAlgebra() != null) {
 					double avg = 0;
-					for (double g : node.getGradesAlgebra()) avg += g;
+					for (double g : node.getGradesAlgebra())
+						avg += g;
 					sumAlgebra += avg / node.getGradesAlgebra().length;
 					countAlgebra++;
 				}
 				if (node.getGradesChemistry() != null) {
 					double avg = 0;
-					for (double g : node.getGradesChemistry()) avg += g;
+					for (double g : node.getGradesChemistry())
+						avg += g;
 					sumChemistry += avg / node.getGradesChemistry().length;
 					countChemistry++;
 				}
@@ -475,10 +476,10 @@ public class MainFrame extends JFrame {
 		}
 
 		return new String[][] {
-			{ "Matematica", countMath > 0 ? String.format("%.2f", sumMath / countMath) : "--" },
-			{ "Fisica", countPhysic > 0 ? String.format("%.2f", sumPhysic / countPhysic) : "--" },
-			{ "Algebra", countAlgebra > 0 ? String.format("%.2f", sumAlgebra / countAlgebra) : "--" },
-			{ "Quimica", countChemistry > 0 ? String.format("%.2f", sumChemistry / countChemistry) : "--" }
+				{ "Matematica", countMath > 0 ? String.format("%.2f", sumMath / countMath) : "--" },
+				{ "Fisica", countPhysic > 0 ? String.format("%.2f", sumPhysic / countPhysic) : "--" },
+				{ "Algebra", countAlgebra > 0 ? String.format("%.2f", sumAlgebra / countAlgebra) : "--" },
+				{ "Quimica", countChemistry > 0 ? String.format("%.2f", sumChemistry / countChemistry) : "--" }
 		};
 	}
 
@@ -642,7 +643,9 @@ public class MainFrame extends JFrame {
 				throw new IllegalArgumentException("El nombre y el apellido no pueden ser vacios");
 			}
 
-			if (!name.matches("[a-zA-Z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]+") || !lastName.matches("[a-zA-Z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]+")) {
+			if (!name.matches("[a-zA-Z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]+")
+					|| !lastName.matches(
+							"[a-zA-Z\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]+")) {
 				throw new IllegalArgumentException("El nombre y el apellido solo deben contener letras");
 			}
 
@@ -977,7 +980,8 @@ public class MainFrame extends JFrame {
 		if (timeQuick > 0)
 			sb.append("Quick Sort fue ").append(timeBubble / timeQuick).append("x mas rapido\n");
 		if (compBubble[0] > 0)
-			sb.append("Bubble Sort hizo ").append(compBubble[0] / Math.max(compQuick[0], 1)).append("x mas comparaciones\n");
+			sb.append("Bubble Sort hizo ").append(compBubble[0] / Math.max(compQuick[0], 1))
+					.append("x mas comparaciones\n");
 
 		sb.append("--- Orden Bubble Sort (mayor a menor) ---\n");
 		for (int i = arrBubble.length - 1; i >= 0; i--) {
