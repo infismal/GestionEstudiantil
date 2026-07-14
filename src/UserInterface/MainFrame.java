@@ -398,7 +398,7 @@ public class MainFrame extends JFrame {
 		card.setOpaque(false);
 		card.setLayout(new BorderLayout());
 		card.setBorder(new EmptyBorder(16, 18, 16, 16));
-		card.setPreferredSize(new Dimension(340, 140));
+		card.setPreferredSize(new Dimension(400, 170));
 
 		JPanel textPanel = new JPanel();
 		textPanel.setLayout(new BoxLayout(textPanel, BoxLayout.Y_AXIS));
