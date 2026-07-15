@@ -125,6 +125,12 @@ public class StudentClass {
 		this.gradesOfChemistry = gradesOfChemistry;
 	}
 
+	/**
+	 * Constructor que crea un StudentClass a partir de DTOs de estudiante y notas.
+	 *
+	 * @param student el DTO con los datos del estudiante
+	 * @param grades  el DTO con las notas del estudiante
+	 */
 	public StudentClass(StudentDTO student, GradesDTO grades) {
 		this.idStudent = student.getIdStudent();
 		this.id = student.getId();
@@ -140,9 +146,19 @@ public class StudentClass {
 		this.gradesOfChemistry = grades.getGradesOfChemistry();
 	}
 
+	/**
+	 * Constructor por defecto que crea un StudentClass sin inicializar.
+	 */
 	public StudentClass() {
 	}
 
+	/**
+	 * Crea un estudiante en la base de datos y lo inserta en las estructuras en memoria.
+	 *
+	 * @param list  la lista de estudiantes en memoria donde se insertara
+	 * @param grades el arbol de notas en memoria donde se insertara
+	 * @throws Exception si ocurre un error al acceder a la base de datos
+	 */
 	public void createStudent(StudentList list, GradesTree grades) throws Exception {
 		StudentDAO studentDAO = new StudentDAO();
 		GradesDAO gradesDAO = new GradesDAO();
@@ -165,6 +181,14 @@ public class StudentClass {
 		gradesDAO.create(gDto);
 	}
 
+	/**
+	 * Elimina un estudiante de la base de datos y de las estructuras en memoria.
+	 *
+	 * @param id    la cedula del estudiante a eliminar
+	 * @param list  la lista de estudiantes en memoria
+	 * @param grades el arbol de notas en memoria
+	 * @throws Exception si ocurre un error al acceder a la base de datos
+	 */
 	public void deleteStudent(int id, StudentList list, GradesTree grades) throws Exception {
 		StudentDAO studentDAO = new StudentDAO();
 		GradesDAO gradesDAO = new GradesDAO();
@@ -179,6 +203,17 @@ public class StudentClass {
 		gradesDAO.delete(dbId);
 	}
 
+	/**
+	 * Actualiza las notas de una materia especifica de un estudiante.
+	 *
+	 * @param id        la cedula del estudiante
+	 * @param subject   el nombre de la materia (Math, Physic, Algebra, Chemistry)
+	 * @param newGrades el nuevo arreglo de notas a asignar
+	 * @param list      la lista de estudiantes en memoria
+	 * @param tree      el arbol de notas en memoria
+	 * @throws Exception si ocurre un error al acceder a la base de datos
+	 * @throws IllegalArgumentException si el estudiante no es encontrado
+	 */
 	public void updateGrades(int id, String subject, Double[] newGrades, StudentList list, GradesTree tree)
 			throws Exception {
 		StudentDAO studentDAO = new StudentDAO();
@@ -196,6 +231,15 @@ public class StudentClass {
 		tree.update(id, newGrades, subject);
 	}
 
+	/**
+	 * Consulta y retorna las notas de todas las materias de un estudiante.
+	 *
+	 * @param id   la cedula del estudiante a consultar
+	 * @param tree el arbol de notas en memoria
+	 * @return un String con las notas formateadas de todas las materias
+	 * @throws Exception si ocurre un error al buscar el nodo
+	 * @throws IllegalArgumentException si el estudiante no es encontrado
+	 */
 	public String consultGrades(int id, GradesTree tree) throws Exception {
 		TreeNode node = tree.findNode(id);
 		if (node == null)

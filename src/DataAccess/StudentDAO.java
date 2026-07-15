@@ -6,6 +6,17 @@ import java.util.List;
 
 public class StudentDAO implements IDAO<StudentDTO> {
 
+	/**
+	 * Crea un nuevo registro de estudiante en la base de datos.
+	 *
+	 * @param id      la cedula del estudiante
+	 * @param name    el nombre del estudiante
+	 * @param lastName el apellido del estudiante
+	 * @param career  la carrera del estudiante
+	 * @param faculty la facultad del estudiante
+	 * @return la cedula del estudiante insertado
+	 * @throws SQLException si ocurre un error al acceder a la base de datos
+	 */
 	public int createStudent(Integer id, String name, String lastName, String career, String faculty)
 			throws SQLException {
 		String sql = "INSERT INTO Student (Name, LastName, IdCard, Career, Faculty) VALUES (?, ?, ?, ?, ?)";

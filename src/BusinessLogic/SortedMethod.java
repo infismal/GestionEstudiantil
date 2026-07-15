@@ -2,6 +2,12 @@ package BusinessLogic;
 
 public class SortedMethod {
 
+	/**
+	 * Ordena un arreglo de StudentNode por ID usando el algoritmo Bubble Sort.
+	 *
+	 * @param array el arreglo de nodos de estudiante a ordenar
+	 * @throws IllegalArgumentException si el arreglo es null
+	 */
 	public static void bubbleSort(StudentNode[] array) throws IllegalArgumentException {
 		if (array == null) {
 			throw new IllegalArgumentException("El array no puede ser nulo");
@@ -19,10 +25,24 @@ public class SortedMethod {
 		}
 	}
 
+	/**
+	 * Ordena un arreglo de valores double usando el algoritmo Bubble Sort.
+	 *
+	 * @param array el arreglo de valores a ordenar
+	 * @throws IllegalArgumentException si el arreglo es null
+	 */
 	public static void bubbleSort(double[] array) throws IllegalArgumentException {
 		bubbleSort(array, null);
 	}
 
+	/**
+	 * Ordena un arreglo de valores double usando Bubble Sort, contando las comparaciones.
+	 *
+	 * @param array   el arreglo de valores a ordenar
+	 * @param counter arreglo de un elemento donde se acumula el conteo de comparaciones,
+	 *                puede ser null si no se desea contar
+	 * @throws IllegalArgumentException si el arreglo es null
+	 */
 	public static void bubbleSort(double[] array, int[] counter) throws IllegalArgumentException {
 		if (array == null) {
 			throw new IllegalArgumentException("El array no puede ser nulo");
@@ -41,10 +61,24 @@ public class SortedMethod {
 		}
 	}
 
+	/**
+	 * Ordena un arreglo de valores double usando el algoritmo Quick Sort.
+	 *
+	 * @param array el arreglo de valores a ordenar
+	 * @throws IllegalArgumentException si el arreglo es null
+	 */
 	public static void quickSort(double[] array) throws IllegalArgumentException {
 		quickSort(array, null);
 	}
 
+	/**
+	 * Ordena un arreglo de valores double usando Quick Sort, contando las comparaciones.
+	 *
+	 * @param array   el arreglo de valores a ordenar
+	 * @param counter arreglo de un elemento donde se acumula el conteo de comparaciones,
+	 *                puede ser null si no se desea contar
+	 * @throws IllegalArgumentException si el arreglo es null
+	 */
 	public static void quickSort(double[] array, int[] counter) throws IllegalArgumentException {
 		if (array == null) {
 			throw new IllegalArgumentException("El array no puede ser nulo");

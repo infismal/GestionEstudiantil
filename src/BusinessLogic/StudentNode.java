@@ -53,6 +53,11 @@ public class StudentNode {
 		this.modifiedDate = modifiedDate;
 	}
 
+	/**
+	 * Constructor que crea un nodo de estudiante a partir de un objeto StudentClass.
+	 *
+	 * @param student el objeto StudentClass con los datos del estudiante
+	 */
 	public StudentNode(StudentClass student) {
 		this.next = null;
 		this.idStudent = student.getIdStudent();

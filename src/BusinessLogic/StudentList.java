@@ -7,23 +7,47 @@ public class StudentList {
 	private StudentNode top, bottom;
 	private int count;
 
+	/**
+	 * Constructor que inicializa una lista de estudiantes vacia.
+	 */
 	public StudentList() {
 		top = bottom = null;
 		count = 0;
 	}
 
+	/**
+	 * Obtiene la cantidad de estudiantes en la lista.
+	 *
+	 * @return el numero total de estudiantes almacenados
+	 */
 	public int getCount() {
 		return count;
 	}
 
+	/**
+	 * Obtiene el nodo superior (cabeza) de la lista de estudiantes.
+	 *
+	 * @return el primer nodo de la lista, o null si esta vacia
+	 */
 	public StudentNode getTop() {
 		return top;
 	}
 
+	/**
+	 * Verifica si la lista de estudiantes esta vacia.
+	 *
+	 * @return true si la lista no contiene estudiantes, false de lo contrario
+	 */
 	public boolean isEmpty() {
 		return top == null;
 	}
 
+	/**
+	 * Inserta un nuevo estudiante al final de la lista.
+	 *
+	 * @param sc el objeto StudentClass con los datos del estudiante a insertar
+	 * @throws IllegalArgumentException si el parametro sc es null
+	 */
 	public void insert(StudentClass sc) throws IllegalArgumentException {
 		if (sc == null) {
 			throw new IllegalArgumentException("No se puede insertar un estudiante nulo");
@@ -40,6 +64,14 @@ public class StudentList {
 		count++;
 	}
 
+	/**
+	 * Actualiza la fecha de modificacion de un estudiante identificado por su ID.
+	 *
+	 * @param id   la cedula del estudiante a actualizar
+	 * @param date la nueva fecha de modificacion en formato de cadena
+	 * @throws IllegalArgumentException si el id es null, la fecha es null,
+	 *         si la lista esta vacia o si el estudiante no fue encontrado
+	 */
 	public void updateStudent(Integer id, String date) throws IllegalArgumentException {
 		if (id == null) {
 			throw new IllegalArgumentException("ID INVALIDO");
@@ -66,6 +98,13 @@ public class StudentList {
 		throw new IllegalArgumentException("Estudiante no encontrado");
 	}
 
+	/**
+	 * Busca estudiantes que cumplan con el criterio especificado.
+	 *
+	 * @param myCriterion el criterio de busqueda a aplicar
+	 * @return una nueva StudentList con los estudiantes que satisfacen el criterio
+	 * @throws IllegalArgumentException si el criterio es null
+	 */
 	public StudentList search(Criterion myCriterion) throws IllegalArgumentException {
 		if (myCriterion == null) {
 			throw new IllegalArgumentException("El criterio no puede ser nulo");
@@ -84,6 +123,13 @@ public class StudentList {
 		return list;
 	}
 
+	/**
+	 * Elimina un estudiante de la lista por su identificador (cedula).
+	 *
+	 * @param id la cedula del estudiante a eliminar
+	 * @throws IllegalArgumentException si el id es null, la lista esta vacia
+	 *         o si el estudiante no se encuentra registrado
+	 */
 	public void delete(Integer id) throws IllegalArgumentException {
 		if (id == null)
 			throw new IllegalArgumentException("La cedula no puede ser nula.");
@@ -121,6 +167,12 @@ public class StudentList {
 		throw new IllegalArgumentException("El estudiante requerido no se encuentra registrado");
 	}
 
+	/**
+	 * Convierte la lista de estudiantes en un arreglo de nodos.
+	 *
+	 * @return un arreglo de StudentNode con todos los estudiantes,
+	 *         o un arreglo vacio si la lista esta vacia
+	 */
 	public StudentNode[] toArray() {
 		if (isEmpty()) {
 			return new StudentNode[0];
@@ -135,6 +187,13 @@ public class StudentList {
 		return array;
 	}
 
+	/**
+	 * Realiza una busqueda binaria de un estudiante por su ID.
+	 * Internamente ordena el arreglo usando bubble sort antes de buscar.
+	 *
+	 * @param id la cedula del estudiante a buscar
+	 * @return el StudentNode encontrado, o null si no se encuentra
+	 */
 	public StudentNode binarySearch(int id) throws IllegalArgumentException {
 		if (isEmpty()) {
 			return null;
@@ -156,6 +215,12 @@ public class StudentList {
 		return null;
 	}
 
+	/**
+	 * Genera una representacion en texto de todos los estudiantes en la lista.
+	 *
+	 * @return un String con la informacion formateada de cada estudiante,
+	 *         o un mensaje indicando que no hay estudiantes registrados
+	 */
 	@Override
 	public String toString() {
 		if (isEmpty())

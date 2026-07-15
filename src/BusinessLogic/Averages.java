@@ -2,6 +2,15 @@ package BusinessLogic;
 
 public class Averages {
 
+	/**
+	 * Calcula y retorna los promedios individuales de todos los estudiantes.
+	 *
+	 * @param list la lista de estudiantes en memoria
+	 * @param tree el arbol de notas en memoria
+	 * @return un String con el nombre y promedio de cada estudiante,
+	 *         o un mensaje indicando que no hay estudiantes registrados
+	 * @throws IllegalArgumentException si la lista o el arbol son null
+	 */
 	public String individualAverages(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
@@ -24,6 +33,15 @@ public class Averages {
 		return sb.toString();
 	}
 
+	/**
+	 * Obtiene el mejor promedio entre todos los estudiantes registrados.
+	 *
+	 * @param list la lista de estudiantes en memoria
+	 * @param tree el arbol de notas en memoria
+	 * @return un String con el mejor promedio y los nombres de los estudiantes que lo alcanzaron,
+	 *         o un mensaje indicando que no hay estudiantes registrados
+	 * @throws IllegalArgumentException si la lista o el arbol son null
+	 */
 	public String bestAverage(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
@@ -58,6 +76,15 @@ public class Averages {
 		return sb.toString();
 	}
 
+	/**
+	 * Obtiene el peor promedio entre todos los estudiantes registrados.
+	 *
+	 * @param list la lista de estudiantes en memoria
+	 * @param tree el arbol de notas en memoria
+	 * @return un String con el peor promedio y los nombres de los estudiantes que lo obtuvieron,
+	 *         o un mensaje indicando que no hay estudiantes registrados
+	 * @throws IllegalArgumentException si la lista o el arbol son null
+	 */
 	public String worstAverage(StudentList list, GradesTree tree) throws IllegalArgumentException {
 		if (list == null || tree == null) {
 			throw new IllegalArgumentException("La lista y el árbol no pueden ser nulos");
